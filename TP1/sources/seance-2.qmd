@@ -188,10 +188,9 @@ Pour le bogie, $b_1 \times t_1$ est la plaque de recouvrement ($240 \times 19$ m
 
 ### La poutre sur le plan de symétrie
 
-La poutre 51 (PBAR 15) est une « demi-poutre » de calcul : ses propriétés valent la moitié de celles d'une S 460 × 81, et elle reprend la moitié des efforts. Pour obtenir les contraintes dans la **vraie** poutre, au milieu de la structure, faites l'une ou l'autre de ces deux choses :
+La poutre 51 est coupée en deux par le plan de symétrie : le modèle n'en contient qu'une moitié, qui reprend la moitié des efforts. Pour obtenir les contraintes dans la vraie poutre, gardez les efforts du `.F06` et **divisez par 2 les propriétés de section** $A$, $I_z$ et $J$ de la S 460 × 81.
 
-- multipliez par 2 les efforts donnés par le logiciel, puis utilisez les propriétés d'une S 460 × 81 complète ;
-- ou gardez les efforts, et utilisez les propriétés de section divisées par 2.
+Dans le chiffrier, recopiez simplement $A$, $I_z$ et $J$ de la carte `PBAR 15` : ces valeurs sont déjà divisées par 2. Ne divisez pas $Q$, les épaisseurs ni les points de calcul des contraintes : ce sont les mêmes que pour la poutre 50.
 
 ### La procédure
 
