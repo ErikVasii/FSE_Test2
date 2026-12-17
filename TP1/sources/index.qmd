@@ -95,11 +95,6 @@ Les nœuds 11 et 14 sont les appuis de la structure. Les nœuds 27, 33 et 43 son
 
 ![Poutres remplies de béton (en gris)](figures/poutres_beton.png){#fig-beton width=75%}
 
-::: {.callout-important}
-## Valeurs simplifiées imposées
-En toute rigueur, la masse non structurale et le moment équivalent dépendent des dimensions exactes du profilé MC 460. Ne refaites pas ces calculs : utilisez les valeurs déjà inscrites dans le fichier de départ. Ces simplifications limitent les risques d'erreur et facilitent la correction.
-:::
-
 ## Données du design étudié
 
 Le TP porte sur une version modifiée du design original. Tous les étudiants utilisent les mêmes valeurs :
