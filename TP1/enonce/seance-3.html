@@ -3101,7 +3101,8 @@ vertical-align: -.125em;
   <ul class="collapse">
   <li><a href="#le-principe" id="toc-le-principe" class="nav-link" data-scroll-target="#le-principe"><span class="header-section-number">4.1.1</span> Le principe</a></li>
   <li><a href="#la-démarche-systématique" id="toc-la-démarche-systématique" class="nav-link" data-scroll-target="#la-démarche-systématique"><span class="header-section-number">4.1.2</span> La démarche systématique</a></li>
-  <li><a href="#avec-mystran-deux-calculs" id="toc-avec-mystran-deux-calculs" class="nav-link" data-scroll-target="#avec-mystran-deux-calculs"><span class="header-section-number">4.1.3</span> Avec MYSTRAN : deux calculs</a></li>
+  <li><a href="#deux-calculs" id="toc-deux-calculs" class="nav-link" data-scroll-target="#deux-calculs"><span class="header-section-number">4.1.3</span> Deux calculs</a></li>
+  <li><a href="#combiner-les-résultats" id="toc-combiner-les-résultats" class="nav-link" data-scroll-target="#combiner-les-résultats"><span class="header-section-number">4.1.4</span> Combiner les résultats</a></li>
   </ul></li>
   <li><a href="#étape-2-contraintes-dans-chaque-moitié" id="toc-étape-2-contraintes-dans-chaque-moitié" class="nav-link" data-scroll-target="#étape-2-contraintes-dans-chaque-moitié"><span class="header-section-number">4.2</span> Étape 2 – Contraintes dans chaque moitié</a></li>
   </ul></li>
@@ -3362,15 +3363,14 @@ Figure 5: Décomposition pour la moitié à une dalle : on regarde la structure
 </div>
 <p>Chaque dalle isolée est la demi-somme d’un cas symétrique et d’un cas antisymétrique, comme <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>5</mn><mo>×</mo><mtext mathvariant="normal">LC1</mtext><mo>+</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>×</mo><mtext mathvariant="normal">LC2</mtext></mrow><annotation encoding="application/x-tex">0{,}5 \times \text{LC1} + 0{,}5 \times \text{LC2}</annotation></semantics></math> sur la <a href="#fig-decomposition-g" class="quarto-xref">Figure 4</a>. À vous de trouver la combinaison complète pour chaque moitié.</p>
 </section>
-<section id="avec-mystran-deux-calculs" class="level3" data-number="4.1.3">
-<h3 data-number="4.1.3" class="anchored" data-anchor-id="avec-mystran-deux-calculs"><span class="header-section-number">4.1.3</span> Avec MYSTRAN : deux calculs</h3>
-<p>MYSTRAN n’accepte qu’<strong>un seul ensemble de conditions aux limites par calcul</strong>, et ne lit pas les cartes de combinaison <code>SUBCOM</code>. On fait donc deux calculs :</p>
+<section id="deux-calculs" class="level3" data-number="4.1.3">
+<h3 data-number="4.1.3" class="anchored" data-anchor-id="deux-calculs"><span class="header-section-number">4.1.3</span> Deux calculs</h3>
+<p>L’exercice demande deux ensembles de conditions aux limites : symétrie et antisymétrie. Or MYSTRAN n’en accepte qu’<strong>un seul par calcul</strong>. On fait donc deux calculs, puis on combine leurs résultats dans un tableur :</p>
 <ol type="1">
 <li><strong>Calcul symétrique</strong> : conditions de symétrie (<code>SPC = 100</code>), et une carte <code>LOAD</code> qui combine, avec vos pondérations, la partie symétrique de toutes les charges.</li>
 <li><strong>Calcul antisymétrique</strong> : un nouvel ensemble de conditions aux limites qui impose l’antisymétrie sur le plan (et garde les appuis 11 et 14), et une carte <code>LOAD</code> qui combine la partie antisymétrique des charges.</li>
-<li><strong>Combinaison</strong> : dans un tableur, additionnez les résultats des deux calculs (déplacements, efforts) pour la moitié à trois dalles, et soustrayez-les pour la moitié à une dalle.</li>
 </ol>
-<p>La carte <code>LOAD</code> permet de pondérer les ensembles de charges existants sans les réécrire :</p>
+<p>La carte <code>LOAD</code> permet de pondérer les ensembles de charges existants sans les réécrire.</p>
 <p>Format de la carte <code>LOAD</code> :</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>LOAD, SID, S, S1, L1, S2, L2, …</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
@@ -3395,6 +3395,75 @@ Figure 5: Décomposition pour la moitié à une dalle : on regarde la structure
 </tr>
 </tbody>
 </table>
+<p>Par exemple, la carte suivante crée l’ensemble 210, égal à <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> fois l’ensemble 201 plus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> fois l’ensemble 202. Les pondérations <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, à remplacer par des réels, viennent de votre décomposition :</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>LOAD, 210, 1.0, a, 201, b, 202</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>N’oubliez pas d’activer cet ensemble dans le <em>case control</em> (<code>LOAD = 210</code>), ainsi que les bonnes conditions aux limites (<code>SPC</code>).</p>
+</section>
+<section id="combiner-les-résultats" class="level3" data-number="4.1.4">
+<h3 data-number="4.1.4" class="anchored" data-anchor-id="combiner-les-résultats"><span class="header-section-number">4.1.4</span> Combiner les résultats</h3>
+<p><strong>Le principe.</strong> La réponse à un chargement combiné est la somme pondérée des réponses à chaque cas :</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>a</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><msub><mi>R</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">R = \sum_i a_i\,R_i</annotation></semantics></math></p>
+<p>où <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>i</mi></msub><annotation encoding="application/x-tex">R_i</annotation></semantics></math> est un résultat du cas <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> (déplacement, réaction ou effort) et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math> sa pondération. Certains logiciels font cette somme eux-mêmes : c’est le rôle de la commande <code>SUBCOM</code> de Nastran. MYSTRAN ne l’a pas, donc vous la faites vous-mêmes.</p>
+<p><strong>Dans notre cas.</strong> Vos pondérations sont déjà dans les cartes <code>LOAD</code>. Il ne reste que deux résultats à combiner, avec les coefficients <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> :</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mtext mathvariant="normal">3 dalles</mtext></msub><mo>=</mo><msub><mi>R</mi><mtext mathvariant="normal">sym</mtext></msub><mo>+</mo><msub><mi>R</mi><mtext mathvariant="normal">antisym</mtext></msub><mspace width="2.0em"></mspace><mspace width="2.0em"></mspace><msub><mi>R</mi><mtext mathvariant="normal">1 dalle</mtext></msub><mo>=</mo><msub><mi>R</mi><mtext mathvariant="normal">sym</mtext></msub><mo>−</mo><msub><mi>R</mi><mtext mathvariant="normal">antisym</mtext></msub></mrow><annotation encoding="application/x-tex">R_\text{3 dalles} = R_\text{sym} + R_\text{antisym} \qquad\qquad R_\text{1 dalle} = R_\text{sym} - R_\text{antisym}</annotation></semantics></math></p>
+<p>La partie symétrique est la même dans les deux moitiés. La partie antisymétrique y est opposée : c’est ce qui explique le signe moins.</p>
+<p><strong>Dans le tableur.</strong> Le calcul se fait <strong>terme à terme</strong>, en gardant les signes :</p>
+<ol type="1">
+<li>Collez le tableau des efforts du calcul symétrique dans une première feuille, et celui du calcul antisymétrique dans une deuxième. Vérifiez que les éléments sont dans le même ordre.</li>
+<li>Dans une troisième feuille, additionnez les deux tableaux, cellule par cellule : c’est la moitié à trois dalles.</li>
+<li>Dans une quatrième feuille, soustrayez-les : c’est la moitié à une dalle.</li>
+<li>Faites de même avec les déplacements.</li>
+</ol>
+<p>Voici un exemple pour une poutre, avec des <strong>valeurs fictives</strong> :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Résultat</th>
+<th>Symétrique</th>
+<th>Antisymétrique</th>
+<th>3 dalles (somme)</th>
+<th>1 dalle (différence)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Moment à l’extrémité A (kN·m)</td>
+<td>−100</td>
+<td>−20</td>
+<td>−120</td>
+<td>−80</td>
+</tr>
+<tr class="even">
+<td>Moment à l’extrémité B (kN·m)</td>
+<td>150</td>
+<td>30</td>
+<td>180</td>
+<td>120</td>
+</tr>
+<tr class="odd">
+<td>Effort tranchant (kN)</td>
+<td>−80</td>
+<td>10</td>
+<td>−70</td>
+<td>−90</td>
+</tr>
+<tr class="even">
+<td>Couple de torsion (kN·m)</td>
+<td>−60</td>
+<td>−15</td>
+<td>−75</td>
+<td>−45</td>
+</tr>
+</tbody>
+</table>
+<p>La moitié la plus chargée n’a donc pas forcément le plus grand effort partout : dans cet exemple, l’effort tranchant est plus grand du côté à une dalle. Calculez les contraintes dans les deux moitiés.</p>
 </section>
 </section>
 <section id="étape-2-contraintes-dans-chaque-moitié" class="level2" data-number="4.2">
@@ -3410,7 +3479,7 @@ Combinez les efforts, pas les contraintes de Tresca
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Additionnez ou soustrayez d’abord les <strong>efforts</strong> des deux calculs, poutre par poutre, puis collez le résultat dans le chiffrier. La contrainte équivalente de Tresca n’est pas une fonction linéaire des efforts : on ne peut pas superposer les contraintes de Tresca de deux calculs.</p>
+<p>Collez dans le chiffrier les efforts <strong>déjà combinés</strong> (troisième et quatrième feuilles), pas ceux de chaque calcul. La contrainte équivalente de Tresca n’est pas une fonction linéaire des efforts : on ne peut pas superposer les contraintes de Tresca de deux calculs.</p>
 </div>
 </div>
 </section>
@@ -3419,6 +3488,7 @@ Combinez les efforts, pas les contraintes de Tresca
 <h1 data-number="5"><span class="header-section-number">5</span> Vérifier vos résultats</h1>
 <ul>
 <li><strong>Votre décomposition</strong> : appliquez-la au chargement de l’exercice A, avec les mêmes deux calculs. La partie antisymétrique doit donner des déplacements nuls, et la partie symétrique doit redonner les résultats de l’exercice A.</li>
+<li><strong>Raccord des deux moitiés</strong> : sur le plan de symétrie, les deux moitiés doivent avoir la même flèche. Vérifiez-le aux nœuds 27, 33 et 43.</li>
 <li><strong>Équilibre</strong> : pour chaque moitié, la somme des réactions doit égaler la somme des charges de cette moitié.</li>
 <li><strong>Ordre de grandeur</strong> : la moitié à trois dalles doit fléchir davantage que dans l’exercice A, et la moitié à une dalle moins.</li>
 </ul>

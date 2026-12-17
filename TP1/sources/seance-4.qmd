@@ -118,7 +118,7 @@ Le panneau de cisaillement ne reprend que du cisaillement dans son plan : il n'a
 
 ::: {.callout-note}
 ## Deux limites de MYSTRAN pour CSHEAR
-- **Facteurs d'efficacité** : dans Nastran, les champs `F1` et `F2` de `PSHEAR` ajoutent une rigidité en extension le long des bords du panneau. MYSTRAN les lit, mais ne les utilise pas. Laissez-les vides.
+- **Facteurs d'efficacité** : MYSTRAN n'utilise pas les champs `F1` et `F2` de la carte `PSHEAR`. Laissez-les vides.
 - **Masse** : MYSTRAN ne compte pas la masse des éléments `CSHEAR`. Le poids des plaques manque donc dans l'exercice H, contrairement aux exercices I et J.
 :::
 

@@ -233,8 +233,8 @@ Trois fichiers apparaissent à côté du `.dat` :
 | `.OP2` | Résultats au format binaire, pour un post-processeur |
 
 ::: {.callout-note}
-## MYSTRAN et Nastran
-MYSTRAN lit le même format de fichier d'instructions que Nastran : `TP0_fichier_depart.dat` s'exécute sans aucune modification dans les deux logiciels. Les différences sont ailleurs : MYSTRAN se lance en ligne de commande, il produit moins de fichiers de sortie, et la présentation du `.F06` n'est pas identique. Par exemple, les efforts dans les barreaux apparaissent sous l'en-tête `ELEMENT ENGINEERING FORCES` plutôt que `FORCES IN ROD ELEMENTS`.
+## Un format répandu
+MYSTRAN lit le format de fichier de Nastran, très répandu dans l'industrie. Ce que vous apprenez ici sur les cartes vous servira donc aussi avec d'autres logiciels.
 :::
 
 # Lire le fichier .F06

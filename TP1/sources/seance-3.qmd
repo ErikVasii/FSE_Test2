@@ -108,20 +108,61 @@ Rappel : dans notre modèle, $T_x$, $T_y$ et $R_z$ sont déjà bloqués partout 
 
 Chaque dalle isolée est la demi-somme d'un cas symétrique et d'un cas antisymétrique, comme $0{,}5 \times \text{LC1} + 0{,}5 \times \text{LC2}$ sur la @fig-decomposition-g. À vous de trouver la combinaison complète pour chaque moitié.
 
-### Avec MYSTRAN : deux calculs
+### Deux calculs
 
-MYSTRAN n'accepte qu'**un seul ensemble de conditions aux limites par calcul**, et ne lit pas les cartes de combinaison `SUBCOM`. On fait donc deux calculs :
+L'exercice demande deux ensembles de conditions aux limites : symétrie et antisymétrie. Or MYSTRAN n'en accepte qu'**un seul par calcul**. On fait donc deux calculs, puis on combine leurs résultats dans un tableur :
 
 1. **Calcul symétrique** : conditions de symétrie (`SPC = 100`), et une carte `LOAD` qui combine, avec vos pondérations, la partie symétrique de toutes les charges.
 2. **Calcul antisymétrique** : un nouvel ensemble de conditions aux limites qui impose l'antisymétrie sur le plan (et garde les appuis 11 et 14), et une carte `LOAD` qui combine la partie antisymétrique des charges.
-3. **Combinaison** : dans un tableur, additionnez les résultats des deux calculs (déplacements, efforts) pour la moitié à trois dalles, et soustrayez-les pour la moitié à une dalle.
 
-La carte `LOAD` permet de pondérer les ensembles de charges existants sans les réécrire :
+La carte `LOAD` permet de pondérer les ensembles de charges existants sans les réécrire.
 
 ```{python}
 #| output: asis
 format_carte("LOAD")
 ```
+
+Par exemple, la carte suivante crée l'ensemble 210, égal à $a$ fois l'ensemble 201 plus $b$ fois l'ensemble 202. Les pondérations $a$ et $b$, à remplacer par des réels, viennent de votre décomposition :
+
+```default
+LOAD, 210, 1.0, a, 201, b, 202
+```
+
+N'oubliez pas d'activer cet ensemble dans le *case control* (`LOAD = 210`), ainsi que les bonnes conditions aux limites (`SPC`).
+
+### Combiner les résultats
+
+**Le principe.** La réponse à un chargement combiné est la somme pondérée des réponses à chaque cas :
+
+$$R = \sum_i a_i\,R_i$$
+
+où $R_i$ est un résultat du cas $i$ (déplacement, réaction ou effort) et $a_i$ sa pondération. Certains logiciels font cette somme eux-mêmes : c'est le rôle de la commande `SUBCOM` de Nastran. MYSTRAN ne l'a pas, donc vous la faites vous-mêmes.
+
+**Dans notre cas.** Vos pondérations sont déjà dans les cartes `LOAD`. Il ne reste que deux résultats à combiner, avec les coefficients $+1$ et $-1$ :
+
+$$R_\text{3 dalles} = R_\text{sym} + R_\text{antisym} \qquad\qquad R_\text{1 dalle} = R_\text{sym} - R_\text{antisym}$$
+
+La partie symétrique est la même dans les deux moitiés. La partie antisymétrique y est opposée : c'est ce qui explique le signe moins.
+
+**Dans le tableur.** Le calcul se fait **terme à terme**, en gardant les signes :
+
+1. Collez le tableau des efforts du calcul symétrique dans une première feuille, et celui du calcul antisymétrique dans une deuxième. Vérifiez que les éléments sont dans le même ordre.
+2. Dans une troisième feuille, additionnez les deux tableaux, cellule par cellule : c'est la moitié à trois dalles.
+3. Dans une quatrième feuille, soustrayez-les : c'est la moitié à une dalle.
+4. Faites de même avec les déplacements.
+
+Voici un exemple pour une poutre, avec des **valeurs fictives** :
+
+| Résultat | Symétrique | Antisymétrique | 3 dalles (somme) | 1 dalle (différence) |
+|---|---|---|---|---|
+| Moment à l'extrémité A (kN·m) | −100 | −20 | −120 | −80 |
+| Moment à l'extrémité B (kN·m) | 150 | 30 | 180 | 120 |
+| Effort tranchant (kN) | −80 | 10 | −70 | −90 |
+| Couple de torsion (kN·m) | −60 | −15 | −75 | −45 |
+
+: {tbl-colwidths="[32,17,17,17,17]"}
+
+La moitié la plus chargée n'a donc pas forcément le plus grand effort partout : dans cet exemple, l'effort tranchant est plus grand du côté à une dalle. Calculez les contraintes dans les deux moitiés.
 
 ## Étape 2 – Contraintes dans chaque moitié
 
@@ -129,12 +170,13 @@ Calculez les contraintes avec votre chiffrier, comme à la [séance 2](seance-2.
 
 ::: {.callout-warning}
 ## Combinez les efforts, pas les contraintes de Tresca
-Additionnez ou soustrayez d'abord les **efforts** des deux calculs, poutre par poutre, puis collez le résultat dans le chiffrier. La contrainte équivalente de Tresca n'est pas une fonction linéaire des efforts : on ne peut pas superposer les contraintes de Tresca de deux calculs.
+Collez dans le chiffrier les efforts **déjà combinés** (troisième et quatrième feuilles), pas ceux de chaque calcul. La contrainte équivalente de Tresca n'est pas une fonction linéaire des efforts : on ne peut pas superposer les contraintes de Tresca de deux calculs.
 :::
 
 # Vérifier vos résultats
 
 - **Votre décomposition** : appliquez-la au chargement de l'exercice A, avec les mêmes deux calculs. La partie antisymétrique doit donner des déplacements nuls, et la partie symétrique doit redonner les résultats de l'exercice A.
+- **Raccord des deux moitiés** : sur le plan de symétrie, les deux moitiés doivent avoir la même flèche. Vérifiez-le aux nœuds 27, 33 et 43.
 - **Équilibre** : pour chaque moitié, la somme des réactions doit égaler la somme des charges de cette moitié.
 - **Ordre de grandeur** : la moitié à trois dalles doit fléchir davantage que dans l'exercice A, et la moitié à une dalle moins.
 

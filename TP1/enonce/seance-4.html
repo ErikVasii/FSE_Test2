@@ -3397,7 +3397,7 @@ Deux limites de MYSTRAN pour CSHEAR
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong>Facteurs d’efficacité</strong> : dans Nastran, les champs <code>F1</code> et <code>F2</code> de <code>PSHEAR</code> ajoutent une rigidité en extension le long des bords du panneau. MYSTRAN les lit, mais ne les utilise pas. Laissez-les vides.</li>
+<li><strong>Facteurs d’efficacité</strong> : MYSTRAN n’utilise pas les champs <code>F1</code> et <code>F2</code> de la carte <code>PSHEAR</code>. Laissez-les vides.</li>
 <li><strong>Masse</strong> : MYSTRAN ne compte pas la masse des éléments <code>CSHEAR</code>. Le poids des plaques manque donc dans l’exercice H, contrairement aux exercices I et J.</li>
 </ul>
 </div>

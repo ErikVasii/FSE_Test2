@@ -118,8 +118,8 @@ bloc(extrait_contraintes_barres(3))
 ```
 
 ::: {.callout-note}
-## Noms des tableaux : MYSTRAN et Nastran
-L'aide au calcul et le chiffrier des contraintes utilisent les noms de Nastran. Les correspondances sont les suivantes : `FORCES IN BAR ELEMENTS` correspond à `ELEMENT ENGINEERING FORCES … BAR`, `STRESSES IN BAR ELEMENTS` à `ELEMENT STRESSES … BAR`, et `LOAD VECTOR` à `APPLIED FORCES`. L'ordre des colonnes est le même.
+## Nom du tableau des efforts
+Le tableau que le chiffrier appelle « Forces in bar elements » est celui que MYSTRAN intitule `ELEMENT ENGINEERING FORCES … BAR`. L'ordre des colonnes est le même.
 :::
 
 ### Où chercher le maximum
