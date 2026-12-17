@@ -1,0 +1,9 @@
+__pycache__/
+.quarto/
+.jupyter_cache/
+*_files/
+/TP*/sources/enonce.*
+/TP*/sources/index.html
+/TP*/sources/seance-*.html
+*.aux
+*.log

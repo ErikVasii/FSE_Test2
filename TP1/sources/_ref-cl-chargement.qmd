@@ -1,0 +1,13 @@
+::: {.callout-note collapse="true"}
+## Référence : conditions aux limites et chargement (cliquer pour afficher)
+
+```{python}
+figure_conditions_limites()
+```
+
+```{python}
+figure_chargement()
+```
+
+Chaque dalle pèse 52 kN, répartis sur 4 points (13 kN par point, ou 2 × 6,5 kN là où il n'y a pas de nœud). Les ensembles de charges du fichier de départ sont : `201` pour la dalle côté bogie, `202` pour la dalle près du centre, `203` pour la gravité (poids propre et béton).
+:::

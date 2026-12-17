@@ -1,0 +1,158 @@
+---
+title: "TP1 – Séance 3 : combinaison de cas de chargement"
+subtitle: "MEC8470 – Éléments finis en mécanique du solide"
+lang: fr
+author: "Voir CREDITS.md"
+date: last-modified
+date-format: "YYYY/MM/DD"
+number-sections: true
+toc: true
+execute:
+  echo: false
+format:
+  html:
+    embed-resources: true
+    html-math-method: mathml
+    code-copy: true
+    include-before-body: _menu.html
+    include-after-body: _pied.html
+---
+
+```{python}
+#| include: false
+from _tp1 import *
+```
+
+::: {.callout-note}
+## En bref
+- **Durée** : 1 séance (séance 3 du TP1)
+- **Exercice** : G, flèche et contraintes
+- **Travail** : en équipe
+- **Logiciel** : MYSTRAN, et un tableur pour les contraintes
+- **Évaluation** : oral
+:::
+
+# Objectifs
+
+À la fin de cette séance, vous serez capable de :
+
+- décomposer un chargement quelconque en une partie symétrique et une partie antisymétrique ;
+- imposer des conditions de symétrie et d'antisymétrie sur un plan ;
+- combiner les résultats de plusieurs cas de chargement par superposition ;
+- calculer les contraintes qui résultent d'une combinaison de cas de chargement.
+
+# Mise en situation
+
+On veut calculer la réponse de la structure lorsque la **dalle n° 4 est placée au-dessus de la dalle n° 2** (@fig-dalles). C'est un cas de chargement plus sévère que celui utilisé jusqu'ici. On pourrait le rencontrer, par exemple, lors d'opérations de maintenance.
+
+Ce chargement n'est plus symétrique : une moitié de la structure porte trois dalles, l'autre une seule. Or nous n'avons maillé qu'une moitié de la structure, avec des conditions de symétrie. Il va donc falloir combiner plusieurs cas de chargement.
+
+![Disposition des quatre dalles sur la structure complète. Dans l'exercice G, la dalle n° 4 est posée sur la dalle n° 2.](figures/iso_avec_dalles.png){#fig-dalles width=70%}
+
+La question de la séance : **la structure respecte-t-elle encore la contrainte en service maximale autorisée de 180 MPa ?**
+
+# Préparation
+
+## Notions à revoir
+
+- Le principe de superposition en élasticité linéaire.
+- Les conditions de symétrie et d'antisymétrie.
+- Le calcul des contraintes dans les poutres ([séance 2](seance-2.html), étape 1).
+
+## Fichiers
+
+Partez de votre fichier de l'exercice A (configuration initiale) et du chiffrier des contraintes rempli à la séance 2.
+
+[Télécharger le gabarit de case control (Nastran)](../fichiers-etudiants/TP1_G_case_control_Nastran.txt){.btn .btn-outline-primary download="TP1_G_case_control_Nastran.txt"}
+
+## Données de référence
+
+{{< include _ref-maillage.qmd >}}
+
+{{< include _ref-cl-chargement.qmd >}}
+
+
+# Démarche
+
+## Étape 1 – Exercice G : combiner des cas de chargement
+
+### Le principe
+
+En élasticité linéaire, la réponse à une somme de charges est la somme des réponses à chaque charge. Une structure symétrique soumise à un chargement quelconque peut donc être calculée sur une moitié seulement, en deux temps :
+
+- la **partie symétrique** du chargement, appliquée avec des conditions de symétrie sur le plan ;
+- la **partie antisymétrique**, appliquée avec des conditions d'antisymétrie.
+
+La réponse de la moitié modélisée est la somme des deux. Celle de l'autre moitié, la différence (@fig-symetrie).
+
+```{python}
+#| label: fig-symetrie
+#| fig-cap: "Tout chargement d'une structure symétrique se décompose en une partie symétrique et une partie antisymétrique"
+figure_symetrie()
+```
+
+Pour un plan de symétrie perpendiculaire à l'axe $x$ :
+
+| Condition sur le plan | Degrés de liberté bloqués | Sens physique |
+|---|---|---|
+| Symétrie | $T_x$, $R_y$, $R_z$ | Le plan reste plan et ne se déplace pas selon sa normale |
+| Antisymétrie | $T_y$, $T_z$, $R_x$ | Les degrés de liberté complémentaires |
+
+Rappel : dans notre modèle, $T_x$, $T_y$ et $R_z$ sont déjà bloqués partout (champ `PS = 126`).
+
+### La démarche systématique
+
+1. Identifiez **toutes** les charges qui agissent sur **toute** la structure, dans le cas de l'exercice G : dalles, gravité, béton.
+2. Décomposez chaque charge en une partie symétrique et une partie antisymétrique, applicables sur votre demi-maillage. Les ensembles de charges du fichier (`201`, `202`, `203`) sont vos briques de base.
+3. Calculez la réponse de la demi-structure pour chaque cas.
+4. Additionnez les résultats, avec les pondérations appropriées, pour obtenir la réponse dans chaque moitié de la structure.
+
+### Avec MYSTRAN : deux calculs
+
+MYSTRAN n'accepte qu'**un seul ensemble de conditions aux limites par calcul**, et ne lit pas les cartes de combinaison `SUBCOM`. On fait donc deux calculs :
+
+1. **Calcul symétrique** : conditions de symétrie (`SPC = 100`), et une carte `LOAD` qui combine, avec vos pondérations, la partie symétrique de toutes les charges.
+2. **Calcul antisymétrique** : un nouvel ensemble de conditions aux limites qui impose l'antisymétrie sur le plan (et garde les appuis 11 et 14), et une carte `LOAD` qui combine la partie antisymétrique des charges.
+3. **Combinaison** : dans un tableur, additionnez les résultats des deux calculs (déplacements, efforts) pour la moitié à trois dalles, et soustrayez-les pour la moitié à une dalle.
+
+La carte `LOAD` permet de pondérer les ensembles de charges existants sans les réécrire :
+
+```{python}
+#| output: asis
+format_carte("LOAD")
+```
+
+::: {.callout-note collapse="true"}
+## Avec Nastran : SUBCASE et SUBCOM dans un seul calcul
+Nastran accepte plusieurs ensembles de conditions aux limites dans un même fichier. Chaque bloc `SUBCASE` définit un cas de chargement (un `LOAD` et un `SPC`) ; Nastran le calcule et garde le résultat en mémoire. Un bloc `SUBCOM` combine ensuite ces cas : `SUBSEQ` donne la pondération de chaque `SUBCASE`, dans l'ordre. Par exemple, avec trois cas, `SUBSEQ = 1.0, -1.0, 2.0` calcule $1{,}0 \times$ cas 1 $- 1{,}0 \times$ cas 2 $+ 2{,}0 \times$ cas 3. Le `.f06` contient un tableau de résultats par combinaison.
+
+Le gabarit de case control téléchargeable plus haut prévoit 5 `SUBCASE` (dont la gravité) et 2 `SUBCOM` (une par moitié de structure) : il reste à remplir les `SPC`, `LOAD` et `SUBSEQ`.
+:::
+
+## Étape 2 – Contraintes dans chaque moitié
+
+Calculez les contraintes avec votre chiffrier, comme à la [séance 2](seance-2.html), pour la moitié à trois dalles puis pour la moitié à une dalle. Comparez chaque maximum à 180 MPa.
+
+::: {.callout-warning}
+## Combinez les efforts, pas les contraintes de Tresca
+Additionnez ou soustrayez d'abord les **efforts** des deux calculs, poutre par poutre, puis collez le résultat dans le chiffrier. La contrainte équivalente de Tresca n'est pas une fonction linéaire des efforts : on ne peut pas superposer les contraintes de Tresca de deux calculs.
+:::
+
+# Vérifier vos résultats
+
+- **Votre décomposition** : appliquez-la au chargement de l'exercice A, avec les mêmes deux calculs. La partie antisymétrique doit donner des déplacements nuls, et la partie symétrique doit redonner les résultats de l'exercice A.
+- **Équilibre** : pour chaque moitié, la somme des réactions doit égaler la somme des charges de cette moitié.
+- **Ordre de grandeur** : la moitié à trois dalles doit fléchir davantage que dans l'exercice A, et la moitié à une dalle moins.
+
+# Préparer l'oral
+
+À l'oral, on vous demandera d'expliquer vos choix de modélisation et vos résultats. Soyez prêts à discuter des points suivants :
+
+- le principe de superposition, et la décomposition de votre chargement, cas par cas ;
+- les conditions de symétrie et d'antisymétrie, et leur sens physique ;
+- le comportement du plan de symétrie dans chacun des cas ;
+- ce que l'on peut superposer (déplacements, efforts) et ce que l'on ne peut pas superposer (contraintes équivalentes).
+
+# Crédits
+
+Sujet original : M. Lévesque et L. Marchand (2009), révisions 2015 à 2020. FAQ sur les combinaisons de cas de chargement : équipe enseignante de MEC8470. Voir [CREDITS.md](../../CREDITS.md).

@@ -1,0 +1,195 @@
+---
+title: "TP1 – Bouclier anti-radiation"
+subtitle: "MEC8470 – Éléments finis en mécanique du solide"
+lang: fr
+author: "Voir CREDITS.md"
+date: last-modified
+date-format: "YYYY/MM/DD"
+number-sections: true
+toc: true
+execute:
+  echo: false
+format:
+  html:
+    embed-resources: true
+    html-math-method: mathml
+    code-copy: true
+    include-before-body: _menu.html
+    include-after-body: _pied.html
+---
+
+```{python}
+#| include: false
+from _tp1 import *
+```
+
+::: {.callout-note}
+## En bref
+- **Durée** : 4 séances
+- **Travail** : en équipe
+- **Logiciel** : MYSTRAN (fichier d'instructions écrit à la main) ; un agent IA à la fin de la séance 4
+- **Évaluation** : oraux
+:::
+
+# Objectifs
+
+À la fin de ce TP, vous serez capable de réaliser, en autonomie, l'analyse statique linéaire d'un assemblage simple de poutres et de plaques. En particulier, vous saurez :
+
+- utiliser des éléments de poutre : propriétés de section, orientation dans l'espace, excentricités ;
+- utiliser des éléments de plaque et comparer différentes formulations ;
+- utiliser des éléments rigides ;
+- relâcher des degrés de liberté ;
+- écrire des relations entre degrés de liberté (*Multi Point Constraints*, MPC) ;
+- exploiter un plan de symétrie et combiner des cas de chargement ;
+- post-traiter les contraintes dans des éléments de poutre ;
+- mener une analyse de convergence et vérifier le travail d'un agent IA.
+
+# Mise en situation
+
+La structure étudiée est un bouclier anti-radiation mobile de la centrale nucléaire Pickering B, en Ontario. Il protège la machine de remplacement des grappes d'uranium des radiations du réacteur. C'est un assemblage de poutres qui supporte 4 dalles de béton et repose sur 4 appuis (@fig-iso).
+
+::: {#fig-iso layout-ncol=2}
+![Structure sans les dalles de béton](figures/iso_sans_dalles.png){#fig-iso-a}
+
+![Structure avec les 4 dalles de béton](figures/iso_avec_dalles.png){#fig-iso-b}
+
+Vues isométriques du bouclier anti-radiation
+:::
+
+L'objectif du TP est d'étudier la réponse statique de cette structure pour différents scénarios. On analyse d'abord la structure saine (exercice A). On étudie ensuite une structure défaillante (exercices B à D), puis une structure renforcée (exercices E, F, H, I et J), et un cas de chargement plus sévère (exercice G). Les contraintes ne doivent pas dépasser la **contrainte en service maximale autorisée de 180 MPa**.
+
+## Sections de poutres
+
+La structure utilise quatre types de sections (@fig-sections). Les deux premières sont obtenues en assemblant des profilés en C et des plaques ; les deux autres sont des sections standard.
+
+![(A) Bogie : deux MC 460 × 86 et deux plaques de recouvrement. (B) 2 MC 460 × 77,2 : deux MC 460 × 77,2 assemblés. (C) HSS, exercice E seulement. (D) Section en I : W 460 × 128 et S 460 × 81.](figures/sections.png){#fig-sections}
+
+## Maillage
+
+Grâce au plan de symétrie, on ne modélise que la moitié de la structure. Le maillage est **imposé** (@fig-maillage) : il facilite le déroulement du TP et la correction. Les longueurs $L_1$ et $L_2$ sont données plus bas (données du design étudié).
+
+```{python}
+#| label: fig-maillage
+#| fig-cap: "Maillage imposé d'une moitié de la structure (dimensions en mm). Les numéros d'éléments sont encerclés ; la couleur indique la section (carte PBAR)."
+figure_maillage()
+```
+
+## Conditions aux limites
+
+Les nœuds 11 et 14 sont les appuis de la structure. Les nœuds 27, 33 et 43 sont sur le plan de symétrie (@fig-cl).
+
+```{python}
+#| label: fig-cl
+#| fig-cap: "Conditions aux limites"
+figure_conditions_limites()
+```
+
+## Chargement
+
+**Dalles de béton.**
+
+- Chaque dalle de béton lourd pèse 52 kN. Ce poids est réparti sur quatre points situés au milieu des côtés de la dalle, soit 13 kN par point.
+- Il n'y a pas de nœud entre les nœuds 25 et 31, ni entre les nœuds 27 et 33. La charge de 13 kN y est donc répartie à parts égales sur les deux nœuds les plus proches (6,5 kN par nœud).
+- Chaque charge ponctuelle a une excentricité de 157 mm par rapport au centre de la poutre 2 MC 460. On applique donc aussi au nœud un moment équivalent, par exemple $13\ \text{kN} \times 157\ \text{mm} = 2041\ \text{kN·mm}$.
+
+**Masse structurale.** Le poids propre de la structure est calculé par le logiciel à partir de la géométrie des éléments, de la masse volumique du matériau et de l'accélération définie par la carte `GRAV`.
+
+**Masse non structurale.** Les poutres 2 MC 460 de la @fig-chargement sont remplies de béton. En première approximation, ce béton ne participe pas à la rigidité : c'est une charge morte de 2,83 N/mm, transmise par le champ `NSM` de la carte `PBAR`.
+
+```{python}
+#| label: fig-chargement
+#| fig-cap: "Charges dues aux dalles de béton (kN) et poutres remplies de béton"
+figure_chargement()
+```
+
+::: {.callout-important}
+## Valeurs simplifiées imposées
+En toute rigueur, la masse non structurale et le moment équivalent dépendent des dimensions exactes du profilé MC 460. Ne refaites pas ces calculs : utilisez les valeurs déjà inscrites dans le fichier de départ. Ces simplifications limitent les risques d'erreur et facilitent la correction.
+:::
+
+## Données du design étudié
+
+Le TP porte sur une version modifiée du design original. Tous les étudiants utilisent les mêmes valeurs :
+
+{{< include _ref-donnees.qmd >}}
+
+# Préparation
+
+## Fichiers à télécharger
+
+[Télécharger TP1_fichier_depart.dat](../fichiers-etudiants/TP1_fichier_depart.dat){.btn .btn-primary download="TP1_fichier_depart.dat"}
+
+C'est le fichier d'instructions du **design original**. Vous le modifierez à l'exercice A pour obtenir le modèle du design étudié. Les autres fichiers sont donnés dans la page de chaque séance.
+
+::: {.callout-warning}
+## Conservez tous vos fichiers
+Pour chaque exercice, conservez le fichier d'instructions et les fichiers de résultats. Vous en aurez besoin aux séances suivantes, en particulier à la séance 2 pour les contraintes des exercices A à D, et ils servent de support à l'oral.
+:::
+
+## Notions à revoir
+
+- Le TP0 : structure d'un fichier d'instructions, exécution de MYSTRAN, lecture du `.F06`.
+- Les éléments de poutre : repère local, flexion dans deux plans, torsion.
+- Les propriétés de section : aire, moments quadratiques, constante de torsion des sections ouvertes et fermées (voir l'annexe).
+
+# Démarche
+
+Le TP se déroule sur 4 séances. Chaque séance répond à une question et a sa page. À partir de la séance 2, les contraintes d'un exercice se calculent dans la même séance que son modèle.
+
+| Séance | Question | Exercices | Contraintes | Notions |
+|--------|----------|-----------|-------------|---------|
+| [Séance 1](seance-1.html) | Où la structure est-elle faible ? | A à D | – | Cartes `PBAR` et `CBAR`, relâchement de degrés de liberté |
+| [Séance 2](seance-2.html) | Tient-elle, et que gagne-t-on à la renforcer ? | E et F | A à F | Contraintes dans les poutres, diagonales HSS, excentricités, flambement, `MPC` |
+| [Séance 3](seance-3.html) | Et si le chargement est asymétrique ? | G | G | Symétrie et antisymétrie, combinaison de cas de chargement |
+| [Séance 4](seance-4.html) | Plaques ou diagonales ? | H à J | H à J | `RBE2`, `CSHEAR`, `CQUAD4`, singularités, convergence avec un agent IA |
+
+: {tbl-colwidths="[13,25,12,14,36]"}
+
+# Vérifier vos résultats
+
+Pour tous les exercices, contrôlez au minimum :
+
+- **L'équilibre global** : la somme des réactions verticales (`SPC FORCES`) doit équilibrer le poids total appliqué à la demi-structure. Les charges appliquées sont listées dans le tableau `APPLIED FORCES` (demandé par `OLOAD = ALL`).
+- **La déformée** : le déplacement vertical maximal doit être au nœud 27, le plus éloigné des appuis. Son ordre de grandeur doit rester plausible pour une structure de 13 m.
+- **La cohérence entre exercices** : une structure défaillante doit se déformer davantage que la structure saine, une structure renforcée moins.
+
+# Préparer l'oral
+
+À l'oral, on vous demandera d'expliquer vos choix de modélisation et vos résultats. Soyez prêts à discuter des points suivants :
+
+- les hypothèses de travail du modèle (degrés de liberté bloqués à tous les nœuds) et leurs conséquences sur les efforts repris par les poutres ;
+- la modélisation d'une moitié de structure et ses conséquences pour les éléments situés sur le plan de symétrie ;
+- le passage d'une charge excentrée à une charge appliquée au nœud ;
+- la différence entre masse structurale, masse non structurale et rigidité.
+
+Chaque séance a aussi ses propres pistes.
+
+# Annexes
+
+## Profilés courants
+
+{{< include _profils-mc.qmd >}}
+
+
+{{< include _profils-i.qmd >}}
+
+
+{{< include _profils-hss.qmd >}}
+
+
+## Rappels sur les propriétés de section
+
+Les formules suivantes donnent les propriétés qui ne figurent pas directement dans les tableaux. Pour le détail des dérivations, voir *Résistance des matériaux*, 3^e^ éd., Bazergui et al.
+
+{{< include _formules-bogie.qmd >}}
+
+
+{{< include _formules-2mc.qmd >}}
+
+
+{{< include _formules-hss.qmd >}}
+
+
+# Crédits
+
+Sujet original : M. Lévesque, Ph. D., ing., et L. Marchand, Ph. D., ing. (2009). Révisions : 2015 (T. Klotz), hiver 2017, hiver 2018, automne 2020 (W. Siguerdidjane). Voir [CREDITS.md](../../CREDITS.md).

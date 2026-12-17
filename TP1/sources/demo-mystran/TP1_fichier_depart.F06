@@ -1,0 +1,397 @@
+  1214014514
+
+ MYSTRAN Version 19.0.0   JUN 28 2026 MYSTRAN developed by Dr Bill Case
+*** Please report any problems to mystransolver@gmail.com ***                                                                                                                                                                                                   
+
+ >> MYSTRAN BEGIN  : 12/14/2026 at  1:45:14. 51 The input file is TP1_fichier_depart.dat                                                                                                                                                                                                                                          
+
+
+ >> LINK  0 BEGIN
+
+
+ID TP1NAS                                                                                                                                                                                                                                                       
+SOL 101                                                                                                                                                                                                                                                         
+TIME 1                                                                                                                                                                                                                                                          
+CEND                                                                                                                                                                                                                                                            
+TITLE = MEC8470 - TP1 - EXERCICE A                                                                                                                                                                                                                              
+SPC = 100                                                                                                                                                                                                                                                       
+LOAD = 200                                                                                                                                                                                                                                                      
+OLOAD = ALL                                                                                                                                                                                                                                                     
+SPCFORCE = ALL                                                                                                                                                                                                                                                  
+DISPLACEMENT = ALL                                                                                                                                                                                                                                              
+ELFORCE = ALL                                                                                                                                                                                                                                                   
+STRESS = ALL                                                                                                                                                                                                                                                    
+BEGIN BULK                                                                                                                                                                                                                                                      
+ECHO: loadb GRID, 11, , 0.0,    -480.0, 0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 12, , 0.0,    0.0,    0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 13, , 0.0,    915.0,  0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 14, , 0.0,    3810.0, 0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 20, , 2000.0, 0.0,    0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 21, , 2000.0, 915.0,  0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 22, , 2000.0, 2182.5, 0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 23, , 2000.0, 3450.0, 0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 24, , 3152.0, 3450.0, 0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 25, , 4304.0, 3450.0, 0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 26, , 5402.0, 3450.0, 0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 27, , 6500.0, 3450.0, 0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 30, , 3152.0, 915.0,  0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 31, , 4304.0, 915.0,  0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 32, , 5402.0, 915.0,  0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 33, , 6500.0, 915.0,  0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 40, , 3152.0, 0.0,    0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 41, , 4304.0, 0.0,    0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 42, , 5402.0, 0.0,    0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb GRID, 43, , 6500.0, 0.0,    0.0, , 126,                                                                                                                                                                                                                         
+ECHO: loadb MAT1, 1, 200.0+3, , 0.3, 7.85-9,                                                                                                                                                                                                                                
+ *INFORMATION: MAT1 ENTRY        1 HAD FIELD FOR G  BLANK. MYSTRAN CALCULATED G  =  7.692308E+04
+ECHO:  nextc     , 180.0, 180.0,  90.0,                                                                                                                                                                                                                                      
+ECHO: loadb PBAR, 10, 1, 31320.0, 1082.9+6, ,546.0+6,                                                                                                                                                                                                                       
+ECHO:  nextc     , 247.5, 0.0, -247.5, 0.0,                                                                                                                                                                                                                                  
+ECHO:  nextc     , 0.519,                                                                                                                                                                                                                                                    
+ECHO: loadb PBAR, 11, 1, 22200.0, 566.0+6, , 407.2+6,                                                                                                                                                                                                                       
+ECHO:  nextc     , 228.5, 0.0, -228.5, 0.0,                                                                                                                                                                                                                                  
+ECHO:  nextc     , 0.733,                                                                                                                                                                                                                                                    
+ECHO: loadb PBAR, 12, 1, 22200.0, 566.0+6, , 407.2+6, 288.5-6,                                                                                                                                                                                                              
+ECHO:  nextc     , 228.5, 0.0, -228.5, 0.0,                                                                                                                                                                                                                                  
+ECHO:  nextc     , 0.733,                                                                                                                                                                                                                                                    
+ECHO: loadb PBAR, 13, 1, 16400.0, 637.0+6, , 1.72+6,                                                                                                                                                                                                                        
+ECHO:  nextc     , 233.5, 0.0, -233.5, 0.0,                                                                                                                                                                                                                                  
+ECHO:  nextc     , 0.347,                                                                                                                                                                                                                                                    
+ECHO: loadb PBAR, 14, 1, 10400.0, 335.0+6, , 0.986+6,                                                                                                                                                                                                                       
+ECHO:  nextc     , 228.5, 0.0, -228.5, 0.0,                                                                                                                                                                                                                                  
+ECHO:  nextc     , 0.514,                                                                                                                                                                                                                                                    
+ECHO: loadb PBAR, 15, 1, 5200.0, 167.5+6, , 0.493+6,                                                                                                                                                                                                                        
+ECHO:  nextc     , 228.5, 0.0, -228.5, 0.0,                                                                                                                                                                                                                                  
+ECHO:  nextc     , 0.514,                                                                                                                                                                                                                                                    
+ECHO: loadb CBAR, 1, 10, 11, 12, 0.0, 0.0, 1.0,                                                                                                                                                                                                                             
+ECHO: loadb CBAR, 2, 10, 12, 13, 0.0, 0.0, 1.0,                                                                                                                                                                                                                             
+ECHO: loadb CBAR, 3, 10, 13, 14, 0.0, 0.0, 1.0,                                                                                                                                                                                                                             
+ECHO: loadb CBAR, 15, 11, 13, 21, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 16, 11, 20, 21, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 21, 12, 21, 22, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 22, 12, 22, 23, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 23, 12, 23, 24, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 24, 12, 24, 25, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 25, 12, 25, 26, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 26, 12, 26, 27, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 31, 12, 21, 30, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 32, 12, 30, 31, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 33, 12, 31, 32, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 34, 12, 32, 33, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 40, 13, 12, 20, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 41, 13, 20, 40, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 42, 13, 40, 41, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 43, 13, 41, 42, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 44, 13, 42, 43, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 50, 14, 31, 41, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb CBAR, 51, 15, 33, 43, 0.0, 0.0, 1.0,                                                                                                                                                                                                                            
+ECHO: loadb FORCE , 201, 22, , 13.0+3, 0.0, 0.0, -1.0                                                                                                                                                                                                                       
+ECHO: loadb FORCE , 201, 24, , 13.0+3, 0.0, 0.0, -1.0                                                                                                                                                                                                                       
+ECHO: loadb FORCE , 201, 25, , 6.50+3, 0.0, 0.0, -1.0                                                                                                                                                                                                                       
+ECHO: loadb FORCE , 201, 30, , 13.0+3, 0.0, 0.0, -1.0                                                                                                                                                                                                                       
+ECHO: loadb FORCE , 201, 31, , 6.50+3, 0.0, 0.0, -1.0                                                                                                                                                                                                                       
+ECHO: loadb MOMENT, 201, 22, , 2.041+6,  0.0, 1.0, 0.0                                                                                                                                                                                                                      
+ECHO: loadb MOMENT, 201, 24, , 2.041+6,  1.0, 0.0, 0.0                                                                                                                                                                                                                      
+ECHO: loadb MOMENT, 201, 25, , 1.020+6,  1.0, 0.0, 0.0                                                                                                                                                                                                                      
+ECHO: loadb MOMENT, 201, 30, , 2.041+6, -1.0, 0.0, 0.0                                                                                                                                                                                                                      
+ECHO: loadb MOMENT, 201, 31, , 1.020+6, -1.0, 0.0, 0.0                                                                                                                                                                                                                      
+ECHO: loadb FORCE, 202, 25, , 6.50+3, 0.0, 0.0, -1.0                                                                                                                                                                                                                        
+ECHO: loadb FORCE, 202, 26, , 13.0+3, 0.0, 0.0, -1.0                                                                                                                                                                                                                        
+ECHO: loadb FORCE, 202, 27, , 6.50+3, 0.0, 0.0, -1.0                                                                                                                                                                                                                        
+ECHO: loadb FORCE, 202, 31, , 6.50+3, 0.0, 0.0, -1.0                                                                                                                                                                                                                        
+ECHO: loadb FORCE, 202, 32, , 13.0+3, 0.0, 0.0, -1.0                                                                                                                                                                                                                        
+ECHO: loadb FORCE, 202, 33, , 6.50+3, 0.0, 0.0, -1.0                                                                                                                                                                                                                        
+ECHO: loadb MOMENT, 202, 25, , 1.020+6,  1.0, 0.0, 0.0                                                                                                                                                                                                                      
+ECHO: loadb MOMENT, 202, 26, , 2.041+6,  1.0, 0.0, 0.0                                                                                                                                                                                                                      
+ECHO: loadb MOMENT, 202, 27, , 1.020+6,  1.0, 0.0, 0.0                                                                                                                                                                                                                      
+ECHO: loadb MOMENT, 202, 31, , 1.020+6, -1.0, 0.0, 0.0                                                                                                                                                                                                                      
+ECHO: loadb MOMENT, 202, 32, , 2.041+6, -1.0, 0.0, 0.0                                                                                                                                                                                                                      
+ECHO: loadb MOMENT, 202, 33, , 1.020+6, -1.0, 0.0, 0.0                                                                                                                                                                                                                      
+ECHO: loadb GRAV, 203, , 9810.0, 0.0, 0.0, -1.0                                                                                                                                                                                                                             
+ECHO: loadb LOAD, 200, 1.0, 1.0, 201, 1.0, 202, 1.0, 203                                                                                                                                                                                                                    
+ECHO: loadb SPC1, 100, 156, 27, 33, 43                                                                                                                                                                                                                                      
+ECHO: loadb SPC1, 100, 3, 11, 14                                                                                                                                                                                                                                            
+ECHO: loadb PARAM,AUTOSPC,YES                                                                                                                                                                                                                                               
+ECHO: loadb ENDDATA                                                                                                                                                                                                                                                         
+
+
+
+
+ >> LINK  0 END
+
+
+ >> LINK  1 BEGIN
+
+               DEALLOCATED  5.07E-02 MB MEMORY FROM ARRAY STF3
+
+               DEALLOCATED  4.80E-04 MB MEMORY FROM ARRAY STFKEY
+               DEALLOCATED  5.07E-02 MB MEMORY FROM ARRAY STF3
+
+ >> LINK  1 END
+
+
+ >> LINK  2 BEGIN
+
+
+
+ *INFORMATION: AUTOSPC Summary, Overall: after identification of all AUTOSPC's                                                               
+
+                                     AUTOSPC_RAT = 1.000000E-08
+
+                       Number of DOF's identified for AUTOSPC in component  1         =            0
+                       Number of DOF's identified for AUTOSPC in component  2         =            0
+                       Number of DOF's identified for AUTOSPC in component  3         =            0
+                       Number of DOF's identified for AUTOSPC in component  4         =            0
+                       Number of DOF's identified for AUTOSPC in component  5         =            0
+                       Number of DOF's identified for AUTOSPC in component  6         =            0
+                                                                                        ------------
+                       Total number of DOF's identified overall                       =            0
+
+
+ >> LINK  2 END
+
+
+ >> LINK  3 BEGIN
+
+ SUPERLU FACTORIZATION OF MATRIX KLL SUCCEEDED IN SUBR SYM_MAT_DECOMP_SUPRLU          
+
+ *INFORMATION: FOR INTERNAL SUBCASE NUMBER        1 EPSILON ERROR ESTIMATE            = -1.830757E-13 Based on U'*(K*U - P)/(U'*P)
+
+
+ >> LINK  3 END
+
+
+ >> LINK  5 BEGIN
+
+
+ >> LINK  5 END
+
+
+ >> LINK  9 BEGIN
+
+
+
+ OUTPUT FOR SUBCASE        1
+ MEC8470 - TP1 - EXERCICE A                                                                                                                                                                                                                                      
+
+                                                       D I S P L A C E M E N T S
+                                              (in global coordinate system at each grid)
+           GRID     COORD      T1            T2            T3            R1            R2            R3
+                     SYS
+             11        0  0.0           0.0           0.0          -1.251829E-03  7.814384E-03  0.0         
+             12        0  0.0           0.0          -6.234640E-01 -1.211620E-03  7.814384E-03  0.0         
+             13        0  0.0           0.0          -1.679168E+00 -8.082150E-04  1.067655E-02  0.0         
+             14        0  0.0           0.0           0.0           1.152573E-03  1.067655E-02  0.0         
+             20        0  0.0           0.0          -1.451752E+01 -9.312077E-03  6.624439E-03  0.0         
+             21        0  0.0           0.0          -2.308043E+01 -9.698127E-03  9.053120E-03  0.0         
+             22        0  0.0           0.0          -3.655468E+01 -1.121600E-02  7.507248E-03  0.0         
+             23        0  0.0           0.0          -5.120253E+01 -1.162429E-02  5.878786E-03  0.0         
+             24        0  0.0           0.0          -5.765475E+01 -1.136162E-02  5.098110E-03  0.0         
+             25        0  0.0           0.0          -6.280434E+01 -1.117402E-02  3.682028E-03  0.0         
+             26        0  0.0           0.0          -6.593902E+01 -1.106671E-02  1.936784E-03  0.0         
+             27        0  0.0           0.0          -6.701897E+01 -1.103096E-02  0.0           0.0         
+             30        0  0.0           0.0          -3.234159E+01 -1.129332E-02  6.939916E-03  0.0         
+             31        0  0.0           0.0          -3.903029E+01 -1.281345E-02  4.651785E-03  0.0         
+             32        0  0.0           0.0          -4.290699E+01 -1.330474E-02  2.358575E-03  0.0         
+             33        0  0.0           0.0          -4.419656E+01 -1.372449E-02  0.0           0.0         
+             40        0  0.0           0.0          -2.163916E+01 -1.114853E-02  5.453688E-03  0.0         
+             41        0  0.0           0.0          -2.713917E+01 -1.298498E-02  3.818287E-03  0.0         
+             42        0  0.0           0.0          -3.036708E+01 -1.342917E-02  1.973494E-03  0.0         
+             43        0  0.0           0.0          -3.149408E+01 -1.387336E-02  0.0           0.0         
+                         ------------- ------------- ------------- ------------- ------------- -------------
+                MAX* :    0.0           0.0           0.0           1.152573E-03  1.067655E-02  0.0         
+                MIN* :    0.0           0.0          -6.701897E+01 -1.387336E-02  0.0           0.0         
+
+                ABS* :    0.0           0.0           6.701897E+01  1.387336E-02  1.067655E-02  0.0         
+                *for output set
+
+
+ OUTPUT FOR SUBCASE        1
+ MEC8470 - TP1 - EXERCICE A                                                                                                                                                                                                                                      
+
+                                                     A P P L I E D    F O R C E S
+                                              (in global coordinate system at each grid)
+           GRID     COORD      T1            T2            T3            R1            R2            R3
+                     SYS
+             11        0  0.0           0.0          -5.788575E+02  0.0           0.0           0.0         
+             12        0  0.0           0.0          -2.945244E+03  0.0           0.0           0.0         
+             13        0  0.0           0.0          -6.304270E+03  0.0           0.0           0.0         
+             14        0  0.0           0.0          -3.491234E+03  0.0           0.0           0.0         
+             20        0  0.0           0.0          -2.772529E+03  0.0           0.0           0.0         
+             21        0  0.0           0.0          -7.983717E+03  0.0           0.0           0.0         
+             22        0  0.0           0.0          -1.875416E+04  0.0           2.041000E+06  0.0         
+             23        0  0.0           0.0          -5.491991E+03  0.0           0.0           0.0         
+             24        0  0.0           0.0          -1.822982E+04  2.041000E+06  0.0           0.0         
+             25        0  0.0           0.0          -1.810725E+04  2.040000E+06  0.0           0.0         
+             26        0  0.0           0.0          -1.798467E+04  2.041000E+06  0.0           0.0         
+             27        0  0.0           0.0          -8.992336E+03  1.020000E+06  0.0           0.0         
+             30        0  0.0           0.0          -1.822982E+04 -2.041000E+06  0.0           0.0         
+             31        0  0.0           0.0          -1.847365E+04 -2.040000E+06  0.0           0.0         
+             32        0  0.0           0.0          -1.798467E+04 -2.041000E+06  0.0           0.0         
+             33        0  0.0           0.0          -9.175539E+03 -1.020000E+06  0.0           0.0         
+             40        0  0.0           0.0          -1.454906E+03  0.0           0.0           0.0         
+             41        0  0.0           0.0          -1.787213E+03  0.0           0.0           0.0         
+             42        0  0.0           0.0          -1.386707E+03  0.0           0.0           0.0         
+             43        0  0.0           0.0          -8.765570E+02  0.0           0.0           0.0         
+                         ------------- ------------- ------------- ------------- ------------- -------------
+                MAX* :    0.0           0.0          -5.788575E+02  2.041000E+06  2.041000E+06  0.0         
+                MIN* :    0.0           0.0          -1.875416E+04 -2.041000E+06  0.0           0.0         
+
+                ABS* :    0.0           0.0           1.875416E+04  2.041000E+06  2.041000E+06  0.0         
+                *for output set
+                         ------------- ------------- ------------- ------------- ------------- -------------
+ APPLIED FORCE TOTALS:    0.0           0.0          -1.810051E+05  0.0           2.041000E+06  0.0         
+   (for output set)
+
+
+ OUTPUT FOR SUBCASE        1
+ MEC8470 - TP1 - EXERCICE A                                                                                                                                                                                                                                      
+
+                                                          S P C   F O R C E S
+                                              (in global coordinate system at each grid)
+           GRID     COORD      T1            T2            T3            R1            R2            R3
+                     SYS
+             11        0  0.0           0.0           7.617370E+04  0.0           0.0           0.0         
+             14        0  0.0           0.0           1.048314E+05  0.0           0.0           0.0         
+             27        0  0.0           0.0           0.0           0.0          -2.046126E+08  0.0         
+             33        0  0.0           0.0           0.0           0.0          -2.415936E+08  0.0         
+             43        0  0.0           0.0           0.0           0.0          -2.360688E+08  0.0         
+                         ------------- ------------- ------------- ------------- ------------- -------------
+                MAX* :    0.0           0.0           1.048314E+05  0.0           0.0           0.0         
+                MIN* :    0.0           0.0           0.0           0.0          -2.415936E+08  0.0         
+
+                ABS* :    0.0           0.0           1.048314E+05  0.0           2.415936E+08  0.0         
+                *for output set
+                         ------------- ------------- ------------- ------------- ------------- -------------
+     SPC FORCE TOTALS:    0.0           0.0           1.810051E+05  0.0          -6.822750E+08  0.0         
+     (for output set)
+
+
+ OUTPUT FOR SUBCASE        1
+ MEC8470 - TP1 - EXERCICE A                                                                                                                                                                                                                                      
+
+                                                       E L E M E N T   E N G I N E E R I N G   F O R C E S
+                                                             F O R   E L E M E N T   T Y P E   B A R      
+                 Element       Bend-Moment End A           Bend-Moment End B              - Shear -              Axial         Torque
+                    ID       Plane 1       Plane 2       Plane 1       Plane 2      Plane 1       Plane 2        Force
+                       1  1.788139E-07  0.000000E+00  3.628553E+07  0.000000E+00 -7.559485E+04  0.000000E+00  0.000000E+00  0.000000E+00
+                       2  3.682140E+07  0.000000E+00  1.541502E+08  0.000000E+00 -1.282282E+05  0.000000E+00  0.000000E+00  1.313781E+08
+                       3  2.933799E+08  0.000000E+00  1.192093E-07  0.000000E+00  1.013402E+05  0.000000E+00  0.000000E+00  0.000000E+00
+                      15 -1.313781E+08  0.000000E+00  3.151502E+08  0.000000E+00 -2.232641E+05  0.000000E+00  0.000000E+00 -1.392297E+08
+                      16 -3.249593E+05  0.000000E+00 -9.519615E+07  0.000000E+00  1.036844E+05  0.000000E+00  0.000000E+00  8.314075E+07
+                      21 -1.910523E+08  0.000000E+00 -8.006969E+07  0.000000E+00 -8.756023E+04  0.000000E+00  0.000000E+00 -3.820235E+07
+                      22 -8.006969E+07  0.000000E+00  7.142000E+06  0.000000E+00 -6.880606E+04  0.000000E+00  0.000000E+00 -4.024335E+07
+                      23  4.024335E+07  0.000000E+00  1.131812E+08  0.000000E+00 -6.331407E+04  0.000000E+00  0.000000E+00  7.142000E+06
+                      24  1.131812E+08  0.000000E+00  1.651182E+08  0.000000E+00 -4.508425E+04  0.000000E+00  0.000000E+00  5.101000E+06
+                      25  1.651182E+08  0.000000E+00  1.947390E+08  0.000000E+00 -2.697701E+04  0.000000E+00  0.000000E+00  3.061000E+06
+                      26  1.947390E+08  0.000000E+00  2.046126E+08  0.000000E+00 -8.992336E+03  0.000000E+00  0.000000E+00  1.020000E+06
+                      31  1.938071E+08  0.000000E+00  2.214963E+08  0.000000E+00 -2.403582E+04  0.000000E+00  0.000000E+00 -4.337358E+07
+                      32  2.214963E+08  0.000000E+00  2.281848E+08  0.000000E+00 -5.806002E+03  0.000000E+00  0.000000E+00 -4.133258E+07
+                      33  2.281158E+08  0.000000E+00  2.447283E+08  0.000000E+00 -1.512980E+04  0.000000E+00  0.000000E+00 -1.401530E+07
+                      34  2.447283E+08  0.000000E+00  2.415936E+08  0.000000E+00  2.854868E+03  0.000000E+00  0.000000E+00 -1.197430E+07
+                      40  1.313781E+08  0.000000E+00  2.022091E+07  0.000000E+00  5.557859E+04  0.000000E+00  0.000000E+00 -5.358763E+05
+                      41  1.033617E+08  0.000000E+00  1.555856E+08  0.000000E+00 -4.533324E+04  0.000000E+00  0.000000E+00 -2.109171E+05
+                      42  1.555856E+08  0.000000E+00  2.061334E+08  0.000000E+00 -4.387834E+04  0.000000E+00  0.000000E+00 -2.109171E+05
+                      43  2.062025E+08  0.000000E+00  2.218969E+08  0.000000E+00 -1.429367E+04  0.000000E+00  0.000000E+00 -5.352444E+04
+                      44  2.218969E+08  0.000000E+00  2.360688E+08  0.000000E+00 -1.290696E+04  0.000000E+00  0.000000E+00 -5.352444E+04
+                      50  2.527728E+07  0.000000E+00 -1.573927E+05  0.000000E+00  2.779745E+04  0.000000E+00  0.000000E+00  6.909032E+04
+                      51  1.095430E+07  0.000000E+00 -5.352444E+04  0.000000E+00  1.203041E+04  0.000000E+00  0.000000E+00  0.000000E+00
+          ------------- ------------- ------------- ------------- ------------- ------------- ------------- -------------
+                MAX* :    2.933799E+08  0.000000E+00  3.151502E+08  0.000000E+00  1.036844E+05  0.000000E+00  0.000000E+00  1.313781E+08
+                MIN* :   -1.910523E+08  0.000000E+00 -9.519615E+07  0.000000E+00 -2.232641E+05  0.000000E+00  0.000000E+00 -1.392297E+08
+
+                ABS* :    2.933799E+08  0.000000E+00  3.151502E+08  0.000000E+00  2.232641E+05  0.000000E+00  0.000000E+00  1.392297E+08
+                *for output set
+
+
+ OUTPUT FOR SUBCASE        1
+ MEC8470 - TP1 - EXERCICE A                                                                                                                                                                                                                                      
+
+             E L E M E N T   S T R E S S E S   I N   L O C A L   E L E M E N T   C O O R D I N A T E   S Y S T E M
+                                          F O R   E L E M E N T   T Y P E   B A R      
+  Element      SA1           SA2           SA3           SA4          Axial         SA-Max        SA-Min      M.S.-T
+     ID        SB1           SB2           SB3           SB4          Stress        SB-Max        SB-Min      M.S.-C
+
+        1 -2.747802E-14  2.747802E-14  0.0           0.0           0.0           2.747802E-14 -2.747802E-14  2.07E+01                
+          -8.293164E+00  8.293164E+00  0.0           0.0                         8.293164E+00 -8.293164E+00  2.07E+01                
+
+        2 -8.415641E+00  8.415641E+00  0.0           0.0           0.0           8.415641E+00 -8.415641E+00  4.11E+00                
+          -3.523148E+01  3.523148E+01  0.0           0.0                         3.523148E+01 -3.523148E+01  4.11E+00                
+
+        3 -6.705284E+01  6.705284E+01  0.0           0.0           0.0           6.705284E+01 -6.705284E+01  1.68E+00                
+          -2.747802E-14  2.747802E-14  0.0           0.0                         2.747802E-14 -2.747802E-14  1.68E+00                
+
+       15  5.303868E+01 -5.303868E+01  0.0           0.0           0.0           5.303868E+01 -5.303868E+01  4.15E-01                
+          -1.272294E+02  1.272294E+02  0.0           0.0                         1.272294E+02 -1.272294E+02  4.15E-01                
+
+       16  1.311894E-01 -1.311894E-01  0.0           0.0           0.0           1.311894E-01 -1.311894E-01  3.68E+00                
+           3.843166E+01 -3.843166E+01  0.0           0.0                         3.843166E+01 -3.843166E+01  3.68E+00                
+
+       21  7.712976E+01 -7.712976E+01  0.0           0.0           0.0           7.712976E+01 -7.712976E+01  1.33E+00                
+           3.232495E+01 -3.232495E+01  0.0           0.0                         3.232495E+01 -3.232495E+01  1.33E+00                
+
+       22  3.232495E+01 -3.232495E+01  0.0           0.0           0.0           3.232495E+01 -3.232495E+01  4.57E+00                
+          -2.883299E+00  2.883299E+00  0.0           0.0                         2.883299E+00 -2.883299E+00  4.57E+00                
+
+       23 -1.624665E+01  1.624665E+01  0.0           0.0           0.0           1.624665E+01 -1.624665E+01  2.94E+00                
+          -4.569239E+01  4.569239E+01  0.0           0.0                         4.569239E+01 -4.569239E+01  2.94E+00                
+
+       24 -4.569239E+01  4.569239E+01  0.0           0.0           0.0           4.569239E+01 -4.569239E+01  1.70E+00                
+          -6.665992E+01  6.665992E+01  0.0           0.0                         6.665992E+01 -6.665992E+01  1.70E+00                
+
+       25 -6.665992E+01  6.665992E+01  0.0           0.0           0.0           6.665992E+01 -6.665992E+01  1.29E+00                
+          -7.861812E+01  7.861812E+01  0.0           0.0                         7.861812E+01 -7.861812E+01  1.29E+00                
+
+       26 -7.861812E+01  7.861812E+01  0.0           0.0           0.0           7.861812E+01 -7.861812E+01  1.18E+00                
+          -8.260419E+01  8.260419E+01  0.0           0.0                         8.260419E+01 -8.260419E+01  1.18E+00                
+
+       31 -7.824190E+01  7.824190E+01  0.0           0.0           0.0           7.824190E+01 -7.824190E+01  1.01E+00                
+          -8.942034E+01  8.942034E+01  0.0           0.0                         8.942034E+01 -8.942034E+01  1.01E+00                
+
+       32 -8.942034E+01  8.942034E+01  0.0           0.0           0.0           8.942034E+01 -8.942034E+01  9.54E-01                
+          -9.212056E+01  9.212056E+01  0.0           0.0                         9.212056E+01 -9.212056E+01  9.54E-01                
+
+       33 -9.209267E+01  9.209267E+01  0.0           0.0           0.0           9.209267E+01 -9.209267E+01  8.22E-01                
+          -9.879932E+01  9.879932E+01  0.0           0.0                         9.879932E+01 -9.879932E+01  8.22E-01                
+
+       34 -9.879932E+01  9.879932E+01  0.0           0.0           0.0           9.879932E+01 -9.879932E+01  8.22E-01                
+          -9.753383E+01  9.753383E+01  0.0           0.0                         9.753383E+01 -9.753383E+01  8.22E-01                
+
+       40 -4.815821E+01  4.815821E+01  0.0           0.0           0.0           4.815821E+01 -4.815821E+01  2.74E+00                
+          -7.412216E+00  7.412216E+00  0.0           0.0                         7.412216E+00 -7.412216E+00  2.74E+00                
+
+       41 -3.788846E+01  3.788846E+01  0.0           0.0           0.0           3.788846E+01 -3.788846E+01  2.16E+00                
+          -5.703175E+01  5.703175E+01  0.0           0.0                         5.703175E+01 -5.703175E+01  2.16E+00                
+
+       42 -5.703175E+01  5.703175E+01  0.0           0.0           0.0           5.703175E+01 -5.703175E+01  1.38E+00                
+          -7.556067E+01  7.556067E+01  0.0           0.0                         7.556067E+01 -7.556067E+01  1.38E+00                
+
+       43 -7.558600E+01  7.558600E+01  0.0           0.0           0.0           7.558600E+01 -7.558600E+01  1.21E+00                
+          -8.133899E+01  8.133899E+01  0.0           0.0                         8.133899E+01 -8.133899E+01  1.21E+00                
+
+       44 -8.133899E+01  8.133899E+01  0.0           0.0           0.0           8.133899E+01 -8.133899E+01  1.08E+00                
+          -8.653385E+01  8.653385E+01  0.0           0.0                         8.653385E+01 -8.653385E+01  1.08E+00                
+
+       50 -1.724137E+01  1.724137E+01  0.0           0.0           0.0           1.724137E+01 -1.724137E+01  9.44E+00                
+           1.073559E-01 -1.073559E-01  0.0           0.0                         1.073559E-01 -1.073559E-01  9.44E+00                
+
+       51 -1.494362E+01  1.494362E+01  0.0           0.0           0.0           1.494362E+01 -1.494362E+01  1.10E+01                
+           7.301692E-02 -7.301692E-02  0.0           0.0                         7.301692E-02 -7.301692E-02  1.10E+01                
+          ------------- ------------- ------------- ------------- ------------- ------------- ------------- ---------
+ MAX* :    7.712976E+01  9.879932E+01  0.0           0.0           0.0           9.879932E+01 -2.747802E-14  2.07E+01
+ MAX* :    3.843166E+01  1.272294E+02  0.0           0.0           0.0           1.272294E+02 -2.747802E-14  2.07E+01
+
+ MIN* :   -9.879932E+01 -7.712976E+01  0.0           0.0           0.0           2.747802E-14 -9.879932E+01  4.15E-01
+ MIN* :   -1.272294E+02 -3.843166E+01  0.0           0.0           0.0           2.747802E-14 -1.272294E+02  4.15E-01
+
+ ABS* :    9.879932E+01  9.879932E+01  0.0           0.0           0.0           9.879932E+01  9.879932E+01  2.07E+01
+ ABS* :    1.272294E+02  1.272294E+02  0.0           0.0           0.0           1.272294E+02  1.272294E+02  2.07E+01
+ *for output set
+
+ >> LINK  9 END
+
+    Total CPU time =  1.77E-02 seconds
+
+ >> MYSTRAN END    : 12/14/2026 at  1:45:14. 78
+
+                                          * * * END OF JOB * * *

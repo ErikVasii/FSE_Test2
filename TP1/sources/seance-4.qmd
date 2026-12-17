@@ -1,0 +1,290 @@
+---
+title: "TP1 – Séance 4 : renforcer la zone critique avec des plaques"
+subtitle: "MEC8470 – Éléments finis en mécanique du solide"
+lang: fr
+author: "Voir CREDITS.md"
+date: last-modified
+date-format: "YYYY/MM/DD"
+number-sections: true
+toc: true
+execute:
+  echo: false
+format:
+  html:
+    embed-resources: true
+    html-math-method: mathml
+    code-copy: true
+    include-before-body: _menu.html
+    include-after-body: _pied.html
+---
+
+```{python}
+#| include: false
+from _tp1 import *
+```
+
+::: {.callout-note}
+## En bref
+- **Durée** : 1 séance (séance 4 du TP1)
+- **Exercices** : H, I et J (flèche et contraintes), puis analyse de convergence (et un bonus)
+- **Travail** : en équipe
+- **Logiciel** : MYSTRAN et le chiffrier des contraintes ; un agent IA et Python pour l'analyse de convergence
+- **Évaluation** : oral
+:::
+
+# Objectifs
+
+À la fin de cette séance, vous serez capable de :
+
+- modéliser des plaques et les relier à des poutres avec des éléments rigides `RBE2` ;
+- utiliser des éléments de cisaillement (`CSHEAR`) et des éléments de plaque (`CQUAD4`) ;
+- choisir entre un comportement de membrane seule et un comportement de membrane et flexion ;
+- identifier les degrés de liberté inutilisés d'un modèle et les bloquer sans le sur-contraindre ;
+- juger si un maillage est assez fin, et vérifier le travail d'un agent IA.
+
+# Mise en situation
+
+La question de la séance : **plaques ou diagonales, quelle solution retenir ?**
+
+À la séance 2, on a renforcé la zone délimitée par les nœuds 12, 13, 20 et 21 avec des diagonales HSS, pour former l'équivalent d'une section fermée. On suit ici la même logique avec une autre solution : souder deux plaques d'acier de **20 mm d'épaisseur**, l'une au-dessus et l'autre au-dessous de cette zone.
+
+Comme à l'exercice E, les plaques sont parfaitement horizontales. Leur position est ajustée pour qu'elles touchent la plus haute des poutres sur lesquelles elles reposent ; on ne se préoccupe pas des jeux éventuels avec les autres poutres. Le maillage est imposé (@fig-plaques-iso et @fig-plaques-dessus).
+
+![Maillage des plaques pour les exercices H à J : les plaques sont reliées aux poutres par des éléments rigides `RBE2`, dont le nœud maître est sur la poutre.](figures/plaques_maillage.png){#fig-plaques-iso width=75%}
+
+```{python}
+#| label: fig-plaques-dessus
+#| fig-cap: "Vue de dessus d'une plaque : 12 nœuds et 6 éléments. Les nœuds de bord sont reliés aux poutres ; les deux nœuds intérieurs ne sont reliés qu'aux plaques."
+figure_zone_plaques()
+```
+
+# Préparation
+
+## Notions à revoir
+
+- Le comportement de membrane et de flexion d'une plaque.
+- Les panneaux de cisaillement.
+- Les éléments rigides : nœud maître et nœuds esclaves.
+
+## Fichiers
+
+Partez de votre fichier de l'exercice A (configuration initiale). Gardez aussi votre chiffrier et votre tableau de bord (exercices A à G) pour comparer.
+
+Pour l'étape 5, vérifiez **avant la séance** que votre agent IA et Python fonctionnent sur votre ordinateur.
+
+## Données de référence
+
+{{< include _ref-maillage.qmd >}}
+
+# Démarche
+
+## Étape 1 – Construire le modèle des plaques
+
+Repartez de la configuration initiale et apportez les modifications suivantes :
+
+1. Créez les 12 nouveaux nœuds de la plaque supérieure. Faites de même pour la plaque inférieure.
+2. Créez les 6 éléments de la plaque supérieure. Faites de même pour la plaque inférieure. Le type d'élément dépend de l'exercice (étape 2).
+3. Reliez les plaques aux poutres par des éléments rigides `RBE2` :
+   a. Faites en sorte qu'il y ait, dans le plan $z = 0$, un nœud à la verticale de chacun des nœuds du bord des plaques. Il y a 6 nœuds à créer au total.
+   b. Modifiez le maillage pour que ces nœuds appartiennent à une poutre. Par exemple, pour le nœud situé à mi-chemin des nœuds 12 et 13 : supprimez l'élément de poutre 2, puis créez deux éléments de poutre, l'un entre le nœud 12 et le nouveau nœud, l'autre entre le nouveau nœud et le nœud 13.
+   c. Pour ces 6 nœuds seulement, bloquez $T_x$, $T_y$ et $R_z$, pour rester cohérent avec les hypothèses de travail.
+   d. Créez un lien rigide entre chaque nœud du plan $z = 0$ (sur les poutres) et les nœuds situés juste au-dessus et juste au-dessous (sur les plaques). Les nœuds en $z = 0$ sont les nœuds maîtres. Il y a 10 liens rigides à créer au total.
+4. Avant de lancer le calcul, bloquez les degrés de liberté qui ne sont pas utilisés (voir l'étape 3).
+
+```{python}
+#| output: asis
+format_carte("RBE2")
+```
+
+::: {.callout-warning}
+## Les nœuds des plaques ne doivent pas avoir PS = 126
+Les nœuds existants ont $T_x$ et $T_y$ bloqués en permanence. Les plaques travaillent justement dans leur plan, par des translations $T_x$ et $T_y$ : ne recopiez pas le champ `PS = 126` sur les nœuds des plaques.
+:::
+
+## Étape 2 – Les trois modèles de plaques
+
+| Exercice | Élément | Propriété | Comportement |
+|---|---|---|---|
+| H | `CSHEAR` | `PSHEAR` | Cisaillement dans le plan seulement |
+| I | `CQUAD4` | `PSHELL` sans `MID2` | Membrane seule |
+| J | `CQUAD4` | `PSHELL` avec `MID2` | Membrane et flexion |
+
+::: {.panel-tabset}
+
+### Exercice H : CSHEAR
+
+Le panneau de cisaillement ne reprend que du cisaillement dans son plan : il n'a aucune rigidité en extension ni en flexion.
+
+::: {.callout-note}
+## Deux limites de MYSTRAN pour CSHEAR
+- **Facteurs d'efficacité** : dans Nastran, les champs `F1` et `F2` de `PSHEAR` ajoutent une rigidité en extension le long des bords du panneau. MYSTRAN les lit, mais ne les utilise pas. Laissez-les vides.
+- **Masse** : MYSTRAN ne compte pas la masse des éléments `CSHEAR`. Le poids des plaques manque donc dans l'exercice H, contrairement aux exercices I et J.
+:::
+
+```{python}
+#| output: asis
+format_carte("CSHEAR")
+format_carte("PSHEAR")
+```
+
+### Exercices I et J : CQUAD4
+
+La même carte `CQUAD4` sert aux deux exercices. Seule la carte `PSHELL` change : sans matériau de flexion (`MID2` vide), l'élément ne travaille qu'en membrane (exercice I) ; avec `MID2`, il travaille aussi en flexion (exercice J).
+
+```{python}
+#| output: asis
+format_carte("CQUAD4")
+format_carte("PSHELL")
+```
+
+:::
+
+::: {.callout-important}
+## L'ordre des nœuds compte
+Les nœuds `G1` à `G4` d'un élément `CSHEAR` ou `CQUAD4` doivent être donnés **dans l'ordre de parcours du contour**, toujours dans le même sens. Un ordre croisé donne un élément « papillon » : le résultat est faux, parfois sans message d’erreur.
+:::
+
+## Étape 3 – Bloquer les degrés de liberté inutilisés
+
+Un degré de liberté qu'aucun élément ne reprend n'a pas de rigidité : la matrice de rigidité devient singulière. Il faut donc bloquer ces degrés de liberté (par exemple avec des cartes `SPC1`), sans bloquer ceux que les éléments utilisent : sinon le modèle est sur-contraint.
+
+Les degrés de liberté utilisés dépendent de l'élément :
+
+| Élément | Degrés de liberté repris aux nœuds |
+|---|---|
+| Panneau de cisaillement (`CSHEAR`) | Translations dans le plan de la plaque |
+| Membrane (`CQUAD4`, sans `MID2`) | Translations dans le plan de la plaque |
+| Membrane et flexion (`CQUAD4`, avec `MID2`) | Translations dans le plan, translation hors plan, rotations autour des deux axes du plan |
+
+Comme chaque exercice utilise un élément différent, refaites cette analyse pour chacun. Vérifiez (i) que tous les degrés de liberté inutiles sont bloqués, et (ii) que le modèle n'est pas sur-contraint.
+
+::: {.callout-tip}
+## Un nœud esclave ne peut pas être bloqué
+Les degrés de liberté des nœuds esclaves d'un `RBE2` sont imposés par le nœud maître. Les bloquer en plus par un `SPC` est une contradiction : MYSTRAN refuse le fichier (message d'erreur indiquant que la composante est déjà dans l'ensemble des degrés de liberté dépendants). Bloquez plutôt le nœud maître, ou laissez faire le lien rigide.
+:::
+
+## Étape 4 – Contraintes et choix du renforcement
+
+Pour chacun des exercices H, I et J, calculez les contraintes dans les poutres avec votre chiffrier. Les poutres subdivisées ajoutent des lignes : donnez-leur les propriétés de la poutre d'origine. Complétez votre tableau de bord, puis choisissez une solution de renforcement en comparant la rigidité, les contraintes et la masse ajoutée.
+
+## Étape 5 – Analyse de convergence avec un agent IA
+
+Jusqu'ici, vous avez tout fait à la main. Vous savez donc reconnaître un modèle juste : c'est ce qui permet de déléguer une tâche répétitive à un agent IA, et de vérifier son travail. La question : **le maillage 3 × 2 des plaques était-il assez fin ?**
+
+Partez de votre exercice J, une fois validé. On compare trois maillages. À chaque raffinement, on divise par 2 la taille des éléments des plaques, dans les deux directions :
+
+| Maillage | Division | Éléments par plaque |
+|---|---|---|
+| M1, l'original | 1 | 3 × 2 |
+| M2 | 2 | 6 × 4 |
+| M3 | 4 | 12 × 8 |
+
+Avant de commencer, **prédisez** : la flèche au nœud 27 va-t-elle augmenter, diminuer ou rester stable ?
+
+### Procédure avec l'agent
+
+**1. Donnez le contexte.** Placez `TP1_J.dat` dans un nouveau dossier. Ajoutez-y un fichier `AGENTS.md` qui contient :
+
+```default
+- Unités : N, mm, MPa. Solveur : MYSTRAN.
+- TP1_J.dat est mon modèle validé. Ne jamais le modifier.
+- Plaques : CQUAD4, maillage structuré, sans triangles.
+- Après chaque calcul, lire les erreurs et les avertissements
+  du .F06 et du .ERR.
+- Proposer un plan et attendre mon accord avant d'écrire du code.
+```
+
+**2. Faites-lui lire le modèle.** Ouvrez l'agent dans ce dossier et demandez :
+
+```default
+Lis TP1_J.dat et résume le modèle : nœuds, éléments, liaisons,
+blocages et charges. N'écris aucun fichier.
+```
+
+Corrigez-le si son résumé ne correspond pas à votre modèle.
+
+**3. Demandez le script.**
+
+```default
+Écris un script Python, raffiner.py, qui lit TP1_J.dat et divise
+chaque élément des plaques par n dans chaque direction.
+Il écrit un nouveau fichier TP1_J_n1.dat, TP1_J_n2.dat ou
+TP1_J_n4.dat, selon n. Le reste de la structure doit garder
+le même comportement. Montre-moi d'abord ton plan.
+```
+
+Lisez le plan avant de l'accepter : que deviennent les nœuds du bord des plaques ?
+
+**4. Validez avec n = 1.**
+
+```default
+Lance n = 1 dans MYSTRAN et donne la flèche T3 au nœud 27.
+```
+
+Vous devez retrouver **votre** flèche de l'exercice J. Sinon, ne raffinez pas : trouvez l'erreur.
+
+**5. Lancez les trois maillages.**
+
+```default
+Lance n = 1, 2 et 4. Pour chaque maillage, donne dans un tableau
+la flèche au nœud 27 et le nombre de cartes GRID, CQUAD4, CBAR,
+RBE2 et SPC1. Trace aussi le maillage des plaques.
+```
+
+**6. Vérifiez vous-même.** Un modèle faux peut se résoudre sans aucun message d'erreur. Pour chaque type de carte, expliquez pourquoi le nombre change, ou pourquoi il ne change pas, d'un maillage à l'autre. Ouvrez ensuite `TP1_J_n2.dat` et contrôlez quelques lignes.
+
+Faites au moins les étapes 1 à 4 pendant la séance. Terminez les autres en préparation de l'oral.
+
+### Comparer les trois maillages
+
+L'écart relatif entre un maillage et le précédent s'écrit :
+
+$$\varepsilon_i = \left|\frac{u_i - u_{i-1}}{u_i}\right| \times 100\ \%$$
+
+où $u_i$ est la flèche au nœud 27 obtenue avec le maillage $i$. Remplissez le tableau à partir des `.F06` :
+
+| Maillage | Nombre de nœuds | Flèche au nœud 27 (mm) | Écart $\varepsilon$ (%) |
+|---|---|---|---|
+| M1 | | | – |
+| M2 | | | |
+| M3 | | | |
+
+Tracez la flèche en fonction du nombre de nœuds, puis concluez :
+
+- Pour ce TP, on considère que la flèche a convergé si l'écart entre M2 et M3 est inférieur à **1 %**.
+- Si l'écart ne diminue pas, ou s'il reste élevé, cherchez d'abord une erreur dans les modèles raffinés avant de raffiner davantage.
+
+::: {.callout-note}
+## Un écart, pas une erreur exacte
+On ne connaît pas la solution exacte. L'écart entre deux maillages mesure la sensibilité du résultat à la taille des éléments. Il ne dit rien des autres hypothèses du modèle : liaisons, appuis, charges.
+:::
+
+## Bonus – Une déformée plus naturelle
+
+Dans les exercices H et I, vous avez normalement bloqué la translation $T_z$ des quatre nœuds intérieurs des plaques. Ces nœuds ne sont reliés qu'à des éléments qui ne reprennent que des translations dans leur plan ; les autres degrés de liberté n'interviennent pas dans le calcul.
+
+La rigidité du modèle ne dépend pas de la valeur choisie pour ces degrés de liberté, mais la déformée, si. Avec $T_z = 0$, les quatre nœuds restent à la même hauteur pendant que le reste de la structure s'affaisse : la déformée n'est pas « naturelle ». De plus, la part du poids des plaques appliquée à ces nœuds passe directement dans les blocages au lieu de charger les poutres : la flèche et les contraintes changent légèrement.
+
+Pour y remédier, on peut utiliser des `MPC`. Par exemple, imposez que $T_z$ de chacun des quatre nœuds soit égal à la moyenne des $T_z$ des nœuds situés juste au-dessus et juste au-dessous (dans la direction $y$). Si vous en avez le temps, écrivez ces `MPC`.
+
+# Vérifier vos résultats
+
+- **Valeurs imposées sans effet** : imposez une valeur quelconque, non nulle, à un degré de liberté que vous jugez inutilisé (carte `SPC` avec une valeur). Les déplacements des autres nœuds et les efforts ne doivent pas changer. Si les résultats changent, ce degré de liberté était utilisé.
+- **Messages du logiciel** : lisez les messages du `.F06` et du `.ERR`. Aucun degré de liberté ne doit être signalé sans rigidité.
+- **Comparaison des renforcements** : comparez la flèche au nœud 27 des exercices H, I et J à celles des exercices A, E et F. L'exercice F est une référence : il rigidifie la zone en torsion seulement, alors que les plaques la rigidifient aussi en flexion.
+- **Comparaison des éléments** : les exercices I et J doivent donner des résultats proches. L'exercice H doit donner une flèche un peu plus grande, car ses plaques n'ont pas de rigidité en extension.
+
+# Préparer l'oral
+
+À l'oral, on vous demandera d'expliquer vos choix de modélisation et vos résultats. Soyez prêts à discuter des points suivants :
+
+- vos choix de degrés de liberté bloqués, exercice par exercice ;
+- le rôle des nœuds maîtres et esclaves des liens rigides ;
+- la différence entre le comportement de membrane et celui de flexion d'une plaque ;
+- ce qu'un panneau de cisaillement reprend, et ce qu'il ne reprend pas, par rapport à une membrane ;
+- la comparaison des solutions de renforcement : rigidité obtenue, contraintes, masse ajoutée ;
+- votre analyse de convergence : ce que l'agent a fait, et comment vous l'avez vérifié.
+
+# Crédits
+
+Sujet original : M. Lévesque et L. Marchand (2009), révisions 2015 à 2020. Voir [CREDITS.md](../../CREDITS.md).

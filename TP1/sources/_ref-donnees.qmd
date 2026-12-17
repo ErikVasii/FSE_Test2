@@ -1,0 +1,7 @@
+| Donnée | Valeur |
+|---|---|
+| Module d'Young $E$ | 200 GPa |
+| Longueur $L_1$ | 2600 mm |
+| Longueur $L_2$ | 2300 mm |
+| Profilés des membrures 2 MC 460 | MC 460 × 77,2 |
+| Poutres HSS (exercice E) | HSS 76 × 51 × 8,0 |

@@ -1,0 +1,10 @@
+**Membrures HSS** (éléments 80 à 83 ; PBAR 20, exercice E). Pour un tube de côtés $L$ (direction $y$) et $l$ (direction $z$), d'épaisseur $e$ :
+
+$$K_y = \frac{A_\text{âme}}{A_\text{totale}} = \frac{2\,L\,e}{2\,e\,(L + l - 2e)}, \qquad
+K_z = \frac{A_\text{semelle}}{A_\text{totale}} = \frac{2\,l\,e}{2\,e\,(L + l - 2e)}$$
+
+```default
+PBAR, PID, MID, A, Izz, Iyy, J,
+    , Cy, Cz, Dy, Dz, Ey, Ez, Fy, Fz,
+    , Ky, Kz,
+```

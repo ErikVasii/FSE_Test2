@@ -1,0 +1,14 @@
+**Membrures 2 MC 460 × 77,2** (éléments 15, 16, 21 à 26 et 31 à 34 ; PBAR 11 et 12). Section fermée formée de deux profilés en C :
+
+$$J = \frac{4 A_m^2}{\oint \frac{ds}{t}}
+= \frac{4\,\big[(d - t)(2b - w)\big]^2}{2\left[\dfrac{d - t}{w} + \dfrac{2b - w}{t}\right]},
+\qquad
+K_y = \frac{A_\text{âme}}{A_\text{totale}} = \frac{2\,d\,w}{2\,\big[d\,w + 2\,(b - w)\,t\big]}$$
+
+Format de la carte `PBAR` pour ces profilés :
+
+```default
+PBAR, PID, MID, A, Izz, , J, NSM,
+    , Cy, Cz, Dy, Dz,
+    , Ky,
+```

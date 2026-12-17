@@ -1,0 +1,7 @@
+::: {.callout-note collapse="true"}
+## Référence : maillage et numérotation (cliquer pour afficher)
+
+```{python}
+figure_maillage(taille=(9, 5.6))
+```
+:::

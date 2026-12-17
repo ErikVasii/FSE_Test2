@@ -3079,8 +3079,30 @@ vertical-align: -.125em;
 </nav>
 </div>
 <main class="content" id="quarto-document-content">
-<nav aria-label="Pages du TP1" style="position:sticky;top:0;z-index:1030;background:#fff;border-bottom:1px solid #dee2e6"><div class="container-fluid d-flex flex-wrap align-items-center" style="gap:.25rem 1rem;padding:.4rem 0"><strong>TP1</strong><ul class="nav nav-pills" style="flex-wrap:nowrap;overflow-x:auto"><li class="nav-item"><a class="nav-link" href="index.html">Présentation</a></li><li class="nav-item"><a class="nav-link" href="seance-1.html">Séance 1</a></li><li class="nav-item"><a class="nav-link" href="seance-2.html">Séance 2</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="seance-3.html">Séance 3</a></li><li class="nav-item"><a class="nav-link" href="seance-4.html">Séance 4</a></li><li class="nav-item"><a class="nav-link" href="enonce.pdf">PDF</a></li></ul></div></nav>
-<style>html{scroll-padding-top:5rem} #quarto-margin-sidebar{top:4rem!important} @media print{nav[aria-label="Pages du TP1"],.pied-tp{display:none!important}} nav[aria-label="Pages du TP1"] .nav-link{white-space:nowrap;padding:.4rem .8rem} #quarto-content{padding-top:1rem}</style>
+<!-- Menu commun aux pages du TP1. La page active est marquée par le script de _pied.html. -->
+<nav id="menu-tp" aria-label="Pages du TP">
+  <strong>TP1</strong>
+  <ul class="nav nav-pills">
+    <li class="nav-item"><a class="nav-link" href="index.html" data-titre="Présentation et annexes">Présentation</a></li>
+    <li class="nav-item"><a class="nav-link" href="seance-1.html" data-titre="Séance 1 : exercices A à D">Séance 1</a></li>
+    <li class="nav-item"><a class="nav-link" href="seance-2.html" data-titre="Séance 2 : contraintes, exercices E et F">Séance 2</a></li>
+    <li class="nav-item"><a class="nav-link" href="seance-3.html" data-titre="Séance 3 : exercice G">Séance 3</a></li>
+    <li class="nav-item"><a class="nav-link" href="seance-4.html" data-titre="Séance 4 : exercices H à J, convergence">Séance 4</a></li>
+    <li class="nav-item"><a class="nav-link" href="enonce.pdf">PDF</a></li>
+  </ul>
+</nav>
+<style>
+html { scroll-padding-top: 5rem; }
+#menu-tp { position: sticky; top: 0; z-index: 1030; background: #fff; border-bottom: 1px solid #dee2e6;
+display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; padding: .4rem 0; }
+#menu-tp ul { flex-wrap: nowrap; overflow-x: auto; }
+#menu-tp .nav-link { white-space: nowrap; padding: .4rem .8rem; }
+#pied-tp { width: 100%; margin: 2rem 0; padding: 1rem 0; border-top: 1px solid #dee2e6;
+display: flex; justify-content: space-between; gap: 1rem; }
+#quarto-content { padding-top: 1rem; }
+#quarto-margin-sidebar { top: 4rem !important; }
+@media print { #menu-tp, #pied-tp { display: none !important; } }
+</style>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -3188,7 +3210,7 @@ Référence : maillage et numérotation (cliquer pour afficher)
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="273d196e" class="cell" data-execution_count="2">
+<div id="e76b9291" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3212,7 +3234,7 @@ Référence : conditions aux limites et chargement (cliquer pour afficher)
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="584608b1" class="cell" data-execution_count="3">
+<div id="d80f1625" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3221,7 +3243,7 @@ Référence : conditions aux limites et chargement (cliquer pour afficher)
 </div>
 </div>
 </div>
-<div id="89191731" class="cell" data-execution_count="4">
+<div id="7ad96e4d" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3418,7 +3440,25 @@ Combinez les efforts, pas les contraintes de Tresca
 
 </main>
 <!-- /main column -->
-<nav class="pied-tp" aria-label="Page précédente et suivante" style="width:100%;margin:2rem 0;padding:1rem 0;border-top:1px solid #dee2e6;display:flex;justify-content:space-between;gap:1rem"><a href="seance-2.html">← Séance 2 : contraintes, exercices E et F</a><a href="seance-4.html">Séance 4 : exercices H à J, convergence →</a></nav>
+<!-- Liens « précédent / suivant », construits à partir du menu de _menu.html. -->
+<nav id="pied-tp" aria-label="Page précédente et suivante"></nav>
+<script>
+(function () {
+  var pages = Array.from(document.querySelectorAll('#menu-tp a[data-titre]'));
+  var ici = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+  var k = pages.findIndex(function (a) { return a.getAttribute('href') === ici; });
+  if (k < 0) return;
+  pages[k].classList.add('active');
+  pages[k].setAttribute('aria-current', 'page');
+  function lien(a, avant, apres) {
+    var e = document.createElement(a ? 'a' : 'span');
+    if (a) { e.href = a.getAttribute('href'); e.textContent = avant + a.dataset.titre + apres; }
+    document.getElementById('pied-tp').appendChild(e);
+  }
+  lien(pages[k - 1], '← ', '');
+  lien(pages[k + 1], '', ' →');
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {

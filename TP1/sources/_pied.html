@@ -1,0 +1,19 @@
+<!-- Liens « précédent / suivant », construits à partir du menu de _menu.html. -->
+<nav id="pied-tp" aria-label="Page précédente et suivante"></nav>
+<script>
+(function () {
+  var pages = Array.from(document.querySelectorAll('#menu-tp a[data-titre]'));
+  var ici = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+  var k = pages.findIndex(function (a) { return a.getAttribute('href') === ici; });
+  if (k < 0) return;
+  pages[k].classList.add('active');
+  pages[k].setAttribute('aria-current', 'page');
+  function lien(a, avant, apres) {
+    var e = document.createElement(a ? 'a' : 'span');
+    if (a) { e.href = a.getAttribute('href'); e.textContent = avant + a.dataset.titre + apres; }
+    document.getElementById('pied-tp').appendChild(e);
+  }
+  lien(pages[k - 1], '← ', '');
+  lien(pages[k + 1], '', ' →');
+})();
+</script>

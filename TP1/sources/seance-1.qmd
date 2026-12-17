@@ -1,0 +1,299 @@
+---
+title: "TP1 – Séance 1 : modèle initial et structure défaillante"
+subtitle: "MEC8470 – Éléments finis en mécanique du solide"
+lang: fr
+author: "Voir CREDITS.md"
+date: last-modified
+date-format: "YYYY/MM/DD"
+number-sections: true
+toc: true
+execute:
+  echo: false
+format:
+  html:
+    embed-resources: true
+    html-math-method: mathml
+    code-copy: true
+    include-before-body: _menu.html
+    include-after-body: _pied.html
+---
+
+```{python}
+#| include: false
+from _tp1 import *
+```
+
+::: {.callout-note}
+## En bref
+- **Durée** : 1 séance (séance 1 du TP1)
+- **Exercices** : A, B, C et D
+- **Travail** : en équipe
+- **Logiciel** : MYSTRAN
+- **Évaluation** : oral
+:::
+
+# Objectifs
+
+À la fin de cette séance, vous serez capable de :
+
+- lire et modifier un fichier d'instructions comportant des poutres, plusieurs ensembles de charges et des conditions de symétrie ;
+- renseigner une carte `PBAR` à partir des propriétés d'une section composée ;
+- orienter un élément `CBAR` et retrouver son repère local ;
+- relâcher des degrés de liberté à l'extrémité d'une poutre (champs `PA` et `PB`) ;
+- lire les déplacements et les efforts dans le `.F06`.
+
+# Mise en situation
+
+On étudie le bouclier anti-radiation présenté dans la [page du TP1](index.html) : géométrie, sections, conditions aux limites et chargement. Cette séance commence par le modèle du design étudié (exercice A), appelé ensuite « configuration initiale ».
+
+On étudie ensuite trois défaillances de la jonction entre les poutres 15 et 2, au nœud 13 (exercices B à D). Ces situations pourraient survenir si les deux poutres étaient boulonnées et que le joint perdait de son efficacité (@fig-joint). Ce sont parmi les pires scénarios : cette zone est la plus sollicitée de la structure, à la fois en flexion et en torsion.
+
+La question de la séance : **où la structure est-elle faible ?** On y répond avec la flèche au nœud 27. Les contraintes seront calculées à la [séance 2](seance-2.html), une fois la théorie vue en cours.
+
+![Joint boulonné défaillant entre les poutres 2 et 15 : la poutre 15 peut tourner librement autour de l'axe $y$ global.](figures/joint_defaillant.png){#fig-joint width=75%}
+
+# Préparation
+
+## Notions à revoir
+
+- Le TP0 : structure du fichier d'instructions et lecture du `.F06`.
+- Les propriétés de section des sections fermées (rappelées à l'étape 2).
+
+## Fichiers
+
+[Télécharger TP1_fichier_depart.dat](../fichiers-etudiants/TP1_fichier_depart.dat){.btn .btn-primary download="TP1_fichier_depart.dat"}
+
+
+## Données de référence
+
+Valeurs du design étudié :
+
+{{< include _ref-donnees.qmd >}}
+
+{{< include _ref-maillage.qmd >}}
+
+# Démarche
+
+## Étape 1 – Découvrir le fichier de départ
+
+Le fichier de départ modélise le **design original** de la structure. Chaque onglet déplie une partie du fichier ; les autres parties restent repliées sur une ligne. Le croquis montre ce que décrit la partie dépliée.
+
+::: {.panel-tabset}
+
+### Executive control
+
+`SOL 101` demande une analyse statique linéaire. `ID` et `TIME` sont des cartes héritées de Nastran ; elles n'ont pas d'effet ici.
+
+```{python}
+figure_fichier_tp1(0)
+```
+
+### Case control
+
+`SPC = 100` et `LOAD = 200` activent les conditions aux limites et le chargement. Les cinq lignes suivantes demandent les résultats à écrire dans le `.F06` :
+
+| Demande | Résultat | En-tête dans le `.F06` de MYSTRAN |
+|---------|----------|-----------------------------------|
+| `OLOAD = ALL` | Charges appliquées aux nœuds | `APPLIED FORCES` |
+| `SPCFORCE = ALL` | Réactions aux appuis | `SPC FORCES` |
+| `DISPLACEMENT = ALL` | Déplacements | `DISPLACEMENTS` |
+| `ELFORCE = ALL` | Efforts dans les poutres | `ELEMENT ENGINEERING FORCES … BAR` |
+| `STRESS = ALL` | Contraintes dans les poutres | `ELEMENT STRESSES … BAR` |
+
+```{python}
+figure_fichier_tp1(1)
+```
+
+### Nœuds
+
+Les 20 nœuds du maillage imposé. Le champ `PS = 126` bloque $T_x$, $T_y$ et $R_z$ à tous les nœuds : la structure ne travaille qu'en flexion hors plan et en torsion.
+
+```{python}
+figure_fichier_tp1(2)
+```
+
+```{python}
+#| output: asis
+format_carte("GRID")
+```
+
+### Matériau
+
+Une seule carte `MAT1`, sur deux lignes. Notez l'écriture abrégée des puissances de 10 : `200.0+3` signifie $200{,}0 \times 10^3$ et `7.85-9` signifie $7{,}85 \times 10^{-9}$.
+
+```{python}
+figure_fichier_tp1(3)
+```
+
+```{python}
+#| output: asis
+format_carte("MAT1")
+```
+
+### Propriétés de section
+
+Six cartes `PBAR`, une par type de section (voir les couleurs du croquis). Chaque carte s'étend sur trois lignes : propriétés, points de calcul des contraintes, facteur de cisaillement. Le champ `I2` est laissé vide : avec $R_z$ bloqué, la flexion dans le plan 2 n'intervient pas.
+
+```{python}
+figure_fichier_tp1(4)
+```
+
+```{python}
+#| output: asis
+format_carte("PBAR")
+```
+
+### Éléments
+
+Une carte `CBAR` par élément. Les trois derniers champs forment le vecteur d'orientation $\vec{v} = (0, 0, 1)$ : la verticale globale. Il fixe le plan de flexion 1 de chaque poutre (voir l'étape 4).
+
+```{python}
+figure_fichier_tp1(5)
+```
+
+```{python}
+#| output: asis
+format_carte("CBAR")
+```
+
+### Chargement
+
+Trois ensembles de charges, combinés par la carte `LOAD` :
+
+- `SID = 201` : la dalle côté bogie (forces `FORCE` et moments `MOMENT` dus à l'excentricité) ;
+- `SID = 202` : la dalle près du centre ;
+- `SID = 203` : la gravité (`GRAV`), appliquée à la masse des poutres et au béton (`NSM`) ;
+- `LOAD, 200, …` : l'ensemble 200 active les trois à la fois. C'est lui qu'appelle `LOAD = 200`.
+
+```{python}
+figure_fichier_tp1(6)
+```
+
+```{python}
+#| output: asis
+format_carte("FORCE")
+format_carte("MOMENT")
+format_carte("GRAV")
+format_carte("LOAD")
+```
+
+### Conditions aux limites
+
+`SPC1, 100, 156, …` impose la symétrie aux nœuds 27, 33 et 43 ; `SPC1, 100, 3, …` bloque la translation verticale des appuis 11 et 14. `PARAM, AUTOSPC, YES` demande au logiciel de bloquer automatiquement les degrés de liberté sans rigidité.
+
+```{python}
+figure_fichier_tp1(7)
+```
+
+```{python}
+#| output: asis
+format_carte("SPC1")
+```
+
+:::
+
+## Étape 2 – Exercice A : modèle du design étudié
+
+Apportez au fichier de départ les modifications suivantes :
+
+1. Corrigez, au besoin, le module de Young dans la carte `MAT1`.
+2. Corrigez la position du nœud 14 pour tenir compte de la longueur $L_1$.
+3. Corrigez les positions des nœuds 22 à 27 pour tenir compte de la longueur $L_2$. Placez le nœud 22 à mi-chemin des nœuds 21 et 23.
+4. Modifiez les cartes `PBAR 11` et `PBAR 12` pour que les propriétés de section correspondent à l'assemblage 2 MC 460 × 77,2 (profilés et formules ci-dessous). Dans `PBAR 12`, ne modifiez pas le champ `NSM`.
+
+::: {.callout-tip}
+## Données pour les cartes PBAR 11 et 12
+
+{{< include _profils-mc.qmd >}}
+
+{{< include _formules-2mc.qmd >}}
+:::
+
+Exécutez ensuite le calcul :
+
+```bash
+mystran TP1_A.dat
+```
+
+Ce modèle est la **configuration initiale** : tous les exercices suivants repartent de lui.
+
+::: {.callout-important}
+## Gardez vos propriétés de section
+Notez $A$, $I_z$, $J$ et l'aire $A_m = (d - t)(2b - w)$ de l'assemblage 2 MC 460, que vous venez d'utiliser pour calculer $J$. Vous les réutiliserez à la séance 2 pour calculer les contraintes.
+:::
+
+## Étape 3 – Lire les résultats
+
+Les extraits ci-dessous proviennent d'une exécution de MYSTRAN sur le fichier de départ, c'est-à-dire le **design original**. Vos valeurs seront différentes, mais les tableaux auront la même forme. Pour la lisibilité, les colonnes toujours nulles dans ce modèle ont été retirées des extraits.
+
+**Déplacements.** `T3` est la flèche (déplacement vertical) ; `R1` et `R2` sont les rotations autour de $x$ et $y$.
+
+```{python}
+#| output: asis
+bloc(extrait_deplacements(20))
+```
+
+**Efforts dans les poutres.** Moments de flexion aux extrémités A et B, effort tranchant et couple de torsion, dans le repère local de chaque élément.
+
+```{python}
+#| output: asis
+bloc(extrait_efforts_barres(8))
+```
+
+## Étape 4 – Exercices B à D : structure défaillante
+
+Pour simuler une jonction défaillante, on **relâche** des degrés de liberté à une extrémité d'une poutre, avec les champs `PA` (extrémité A) et `PB` (extrémité B) de la carte `CBAR`.
+
+::: {.callout-important}
+## Les degrés de liberté relâchés sont dans le repère local de l'élément
+`PA` et `PB` désignent les composantes 1 à 6 dans le **repère local** de l'élément, pas dans le repère global. Il faut donc d'abord retrouver ce repère.
+:::
+
+Le repère local d'un élément `CBAR` se construit ainsi (@fig-repere) :
+
+- $\bar{x}$ va du nœud `GA` vers le nœud `GB` ;
+- $\bar{y}$ est dans le plan formé par $\bar{x}$ et le vecteur d'orientation $\vec{v}$, perpendiculaire à $\bar{x}$ ;
+- $\bar{z} = \bar{x} \times \bar{y}$ complète le repère direct.
+
+Les composantes locales sont numérotées $1 = T_{\bar{x}}$, $2 = T_{\bar{y}}$, $3 = T_{\bar{z}}$, $4 = R_{\bar{x}}$, $5 = R_{\bar{y}}$, $6 = R_{\bar{z}}$.
+
+```{python}
+#| label: fig-repere
+#| fig-cap: "Repère local de l'élément 2 (de 12 vers 13, $\\vec{v} = (0, 0, 1)$) : $\\bar{x}$ est l'axe $y$ global, $\\bar{y}$ l'axe $z$ global et $\\bar{z}$ l'axe $x$ global. Une rotation autour de $x$ global y est donc la composante locale 6."
+figure_repere_cbar()
+```
+
+Faites le même raisonnement pour l'élément 15, du nœud 13 vers le nœud 21. Repartez chaque fois de la configuration initiale :
+
+- **Exercice B** : la jonction ne transmet plus d'effort de flexion. Permettez à la membrure 15 de tourner librement autour de l'axe $y$ global au nœud 13.
+- **Exercice C** : la jonction ne transmet plus d'effort de torsion. Permettez à la membrure 15 de tourner librement autour de l'axe $x$ global au nœud 13.
+- **Exercice D** : la jonction ne transmet plus ni flexion ni torsion. Permettez à la membrure 15 de tourner librement autour des axes $x$ et $y$ globaux au nœud 13.
+
+Les champs `PA` et `PB` sont sur la seconde ligne de la carte `CBAR` :
+
+```default
+CBAR, EID, PID, GA, GB, X1, X2, X3,
+    , PA, PB,
+```
+
+**Pour ceux qui sont en avance** : commencez l'exercice E ([séance 2](seance-2.html)).
+
+# Vérifier vos résultats
+
+- **Équilibre** : la somme des réactions `T3` aux nœuds 11 et 14 doit égaler la somme des charges verticales du tableau `APPLIED FORCES`.
+- **Relâchement effectif** : dans le tableau des efforts, l'effort qui correspond au degré de liberté relâché doit être nul (à l'arrondi près) à l'extrémité concernée de l'élément 15. Si ce n'est pas le cas, le relâchement est mal orienté.
+- **Hiérarchie** : avant de lancer les calculs, prédisez l'ordre des flèches des exercices A, B, C et D. Celles de B, C et D doivent être plus grandes que celle de A. Comparez ensuite avec vos résultats.
+- **Modifications de l'exercice A** : vérifiez dans l'écho du fichier, au début du `.F06`, que les coordonnées des nœuds 14 et 22 à 27 correspondent à $L_1$ et $L_2$.
+
+# Préparer l'oral
+
+À l'oral, on vous demandera d'expliquer vos choix de modélisation et vos résultats. Soyez prêts à discuter des points suivants :
+
+- chaque champ des cartes `PBAR` et `CBAR` de votre fichier, y compris ceux laissés vides ;
+- la construction du repère local d'une poutre et son usage pour relâcher des degrés de liberté ;
+- l'effet de chaque défaillance (B, C, D) sur la flèche, et ce qu'il révèle du fonctionnement de la zone 12-13-21-20 ;
+- le rôle des paramètres du modèle, comme `AUTOSPC`.
+
+# Crédits
+
+Sujet original : M. Lévesque et L. Marchand (2009), révisions 2015 à 2020. Voir [CREDITS.md](../../CREDITS.md).

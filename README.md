@@ -1,31 +1,64 @@
 # MEC8470 – Travaux pratiques
 
-Énoncés et fichiers de départ des travaux pratiques de MEC8470 (Éléments finis en mécanique du solide), Polytechnique Montréal.
+Dépôt de l'équipe : énoncés, sources et fichiers de départ des travaux pratiques de MEC8470 (Éléments finis en mécanique du solide), Polytechnique Montréal.
+
+> **Ce dépôt est public.** N'y mettez ni corrigé, ni résultat attendu, ni question d'oral. Un fichier supprimé reste visible dans l'historique.
 
 ## Contenu
 
-| TP | Sujet | Énoncé |
-|---|---|---|
-| TP1 | Bouclier anti-radiation | [PDF](TP1/enonce/enonce.pdf) |
+| TP | Sujet | Énoncé | Sources |
+|---|---|---|---|
+| TP1 | Bouclier anti-radiation | [PDF](TP1/enonce/enonce.pdf) | [`TP1/sources/`](TP1/sources) |
 
 Chaque dossier `TPx/` contient :
 
-- `enonce/` : l'énoncé, en pages HTML (commencez par `index.html`) et en un seul PDF (`enonce.pdf`) ;
-- `fichiers-etudiants/` : les fichiers de départ.
+- `sources/` : les fichiers Quarto (`.qmd`). **C'est ici qu'on modifie l'énoncé.**
+- `enonce/` : les pages HTML et le PDF générés. Ne les modifiez pas à la main : ils sont remplacés à chaque génération.
+- `fichiers-etudiants/` : les fichiers de départ. `seance-1.qmd` et les suivants affichent des extraits du `.dat` : régénérez l'énoncé si vous le changez.
 
-## Utilisation
+## Lire l'énoncé
 
-1. Clonez le dépôt : bouton **Code**, puis copiez l’adresse, ou tapez :
+Téléchargez le dépôt (**Code → Download ZIP**), extrayez tout le dossier, puis ouvrez `TP1/enonce/index.html`. Les liens entre les pages ne fonctionnent que si les fichiers restent ensemble. Sur GitHub, lisez plutôt le PDF.
+
+## Modifier l'énoncé du TP1
+
+### Installation (une seule fois)
+
+1. Installez [Quarto](https://quarto.org/docs/get-started/) et Python 3.
+2. À la racine du dépôt :
 
    ```bash
-   git clone https://github.com/ErikVasii/FSE_Test2.git
+   pip install -r TP1/sources/requirements.txt
+   quarto install tinytex
    ```
 
-2. Ouvrez `TPx/enonce/index.html` dans votre navigateur : le menu en haut mène aux autres pages. GitHub n'affiche pas les pages HTML : sur le site, lisez plutôt le PDF.
-3. Copiez les fichiers de départ dans votre propre dossier de travail avant de les modifier.
+   TinyTeX ne sert qu'au PDF.
 
-Pour obtenir les corrections apportées pendant la session :
+### À chaque modification
 
-```bash
-git pull
-```
+1. Récupérez la dernière version : `git pull`.
+2. Modifiez le fichier voulu dans `TP1/sources/` :
+
+   | Fichier | Contenu |
+   |---|---|
+   | `index.qmd` | Présentation et annexes |
+   | `seance-1.qmd` à `seance-4.qmd` | Une page par séance |
+   | `_profils-*.qmd`, `_formules-*.qmd`, `_ref-*.qmd` | Tableaux, formules et rappels repris dans plusieurs pages |
+   | `_tp1.py` | Code des figures et des extraits de fichiers |
+   | `_menu.html`, `_pied.html` | Menu et liens « précédent / suivant » |
+
+3. Régénérez l'énoncé :
+
+   ```bash
+   cd TP1/sources
+   python generer.py seance-2   # une seule page, pour vérifier
+   python generer.py            # toutes les pages et le PDF, avant l'envoi
+   ```
+
+4. Envoyez les sources et l'énoncé ensemble :
+
+   ```bash
+   git add -A
+   git commit -m "TP1 : description du changement"
+   git push
+   ```

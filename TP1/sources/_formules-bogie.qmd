@@ -1,0 +1,5 @@
+**Bogie** (éléments 1, 2 et 3 ; PBAR 10, déjà renseignée dans le fichier de départ). Deux MC 460 × 86 et deux plaques de recouvrement de $240 \times 19$ mm :
+
+$$A = 2\,(11\,100 + 240 \times 19) = 31\,320\ \text{mm}^2$$
+
+$$I_z = 2\,(283 \times 10^6) + 2\left[\frac{b_1 t_1^3}{12} + b_1 t_1 \left(\frac{d + t_1}{2}\right)^2\right] = 1082{,}9 \times 10^6\ \text{mm}^4$$
