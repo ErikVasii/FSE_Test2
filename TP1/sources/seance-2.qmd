@@ -54,7 +54,7 @@ Or cette rigidité est faible. Les poutres 2, 15 et 16 sont des tubes fermés ($
 
 Deux solutions permettent de rigidifier cette zone :
 
-- ajouter des **diagonales**, qui bloquent la déformation en cisaillement du quadrilatère (exercice E, cette séance) ;
+- ajouter des **HSS** (profilés tubulaires rectangulaires), qui bloquent la déformation en cisaillement du quadrilatère (exercice E, cette séance) ;
 - souder des **plaques** dessus et dessous (exercices H à J, séance 4).
 
 L'exercice F représente un cas idéal : une zone **infiniment rigide** en torsion. Ce résultat sert de référence pour juger l'efficacité des deux solutions.
@@ -177,11 +177,11 @@ Tenez à jour un tableau, une ligne par exercice, jusqu'à la fin du TP1. Il vou
 | A | | | | |
 | … | | | | |
 
-## Étape 2 – Exercice E : ajouter des diagonales HSS
+## Étape 2 – Exercice E : ajouter des HSS
 
-L'idée est de créer l'équivalent d'une section « fermée », qui devrait offrir une grande rigidité en torsion (@fig-diagonales).
+L'idée est de créer l'équivalent d'une section « fermée », qui devrait offrir une grande rigidité en torsion (@fig-hss).
 
-![Ajout de membrures diagonales pour augmenter la rigidité en torsion de la zone délimitée par les nœuds 12, 13, 20 et 21.](figures/diagonales_hss.png){#fig-diagonales width=80%}
+![Ajout de HSS pour augmenter la rigidité en torsion de la zone délimitée par les nœuds 12, 13, 20 et 21.](figures/hss.png){#fig-hss width=80%}
 
 Repartez de la configuration initiale et apportez les modifications suivantes :
 
@@ -192,7 +192,7 @@ Repartez de la configuration initiale et apportez les modifications suivantes :
    a. entre les nœuds 60 et 20 : un élément au-dessus (ID : 80) et un élément au-dessous (ID : 81) ;
    b. entre les nœuds 60 et 12 : un élément au-dessus (ID : 82) et un élément au-dessous (ID : 83).
 5. **Choisissez l'orientation des poutres** de sorte que la rigidité de l'assemblage soit la plus grande possible.
-6. Une fois l'orientation choisie, jouez sur l'excentricité dans la direction $z$ pour amener les diagonales au contact de la plus haute poutre sur laquelle elles reposent. Utilisez la même excentricité aux deux extrémités, pour que les diagonales soient parfaitement horizontales. Ne vous préoccupez pas des jeux qui pourraient apparaître à l'autre extrémité. En cas de doute, demandez à vos chargés de TP.
+6. Une fois l'orientation choisie, jouez sur l'excentricité dans la direction $z$ pour amener les HSS au contact de la plus haute poutre sur laquelle ils reposent. Utilisez la même excentricité aux deux extrémités, pour que les HSS soient parfaitement horizontaux. Ne vous préoccupez pas des jeux qui pourraient apparaître à l'autre extrémité. En cas de doute, demandez à vos chargés de TP.
 
 ::: {.callout-tip}
 ## Données pour la carte PBAR 20 (poutres HSS)
@@ -206,7 +206,7 @@ Repartez de la configuration initiale et apportez les modifications suivantes :
 
 Le vecteur $\vec{v}$ de la carte `CBAR` fixe le plan 1 de la poutre : le plan $(\bar{x}, \bar{y})$. Le moment quadratique `I1` de la carte `PBAR` est celui de la flexion dans ce plan, et `I2` celui de la flexion dans le plan 2, $(\bar{x}, \bar{z})$. Un tube HSS rectangulaire n'a pas la même rigidité dans ses deux directions : c'est l'association entre $\vec{v}$, `I1` et `I2` qui détermine dans quel sens le tube est posé.
 
-Contrairement aux poutres de la séance 1, les diagonales fléchissent dans les deux plans. Leur carte `PBAR` doit donc renseigner `I1` et `I2`, ainsi que les 4 points de contrainte `C`, `D`, `E` et `F` aux coins de la section (format ci-dessus).
+Contrairement aux poutres de la séance 1, les HSS fléchissent dans les deux plans. Leur carte `PBAR` doit donc renseigner `I1` et `I2`, ainsi que les 4 points de contrainte `C`, `D`, `E` et `F` aux coins de la section (format ci-dessus).
 
 ### Décaler une poutre : les excentricités
 
@@ -217,7 +217,7 @@ CBAR, EID, PID, GA, GB, X1, X2, X3,
     , PA, PB, W1A, W2A, W3A, W1B, W2B, W3B
 ```
 
-Par exemple, pour une poutre dont l'axe neutre est 40 mm au-dessus de ses deux nœuds : `W3A = W3B = 40.0`, les autres composantes étant nulles. Pour trouver votre décalage, comparez les hauteurs des poutres sur lesquelles reposent les diagonales, puis ajoutez la demi-hauteur du tube dans l'orientation choisie.
+Par exemple, pour une poutre dont l'axe neutre est 40 mm au-dessus de ses deux nœuds : `W3A = W3B = 40.0`, les autres composantes étant nulles. Pour trouver votre décalage, comparez les hauteurs des poutres sur lesquelles reposent les HSS, puis ajoutez la demi-hauteur du tube dans l'orientation choisie.
 
 ### Calculer les contraintes
 
@@ -225,11 +225,11 @@ Ajoutez les éléments 70, 71 et 80 à 83 au chiffrier, avec les propriétés et
 
 ### Vérifier le flambement
 
-Parmi les diagonales, certaines travaillent en compression. Il faut s'assurer qu'elles ne flambent pas. Cette vérification ne demande aucun nouveau calcul dans MYSTRAN : faites-la pour préparer l'oral. En première approximation, utilisez la formule d'Euler avec des conditions rotule-rotule ($K = 1$), très conservatrice :
+Parmi les HSS, certains travaillent en compression. Il faut s'assurer qu'ils ne flambent pas. Cette vérification ne demande aucun nouveau calcul dans MYSTRAN : faites-la pour préparer l'oral. En première approximation, utilisez la formule d'Euler avec des conditions rotule-rotule ($K = 1$), très conservatrice :
 
 $$P_{cr} = \frac{\pi^2 E I_\text{min}}{(K L)^2}$$
 
-Comparez $P_{cr}$ à l'effort axial de compression lu dans le tableau des efforts. Vérifiez aussi que la contrainte de 180 MPa n'est pas dépassée dans les diagonales.
+Comparez $P_{cr}$ à l'effort axial de compression lu dans le tableau des efforts. Vérifiez aussi que la contrainte de 180 MPa n'est pas dépassée dans les HSS.
 
 ## Étape 3 – Exercice F : zone infiniment rigide en torsion
 
@@ -265,8 +265,8 @@ Calculez ensuite les contraintes avec le chiffrier et complétez votre tableau d
 - **Contraintes normales** : refaites à la main le calcul de $\sigma_{xx}$ pour un élément : vous devez retrouver la valeur du tableau des contraintes du `.F06`.
 - **Effort tranchant** : pour des poutres longues, les contraintes dues à l'effort tranchant doivent rester faibles devant les autres.
 - **Effet du renforcement** : la flèche au nœud 27 doit diminuer de l'exercice A à l'exercice E, puis de l'exercice E à l'exercice F.
-- **Diagonales** : les diagonales 80 à 83 doivent reprendre des efforts axiaux importants. La diagonale du dessus et celle du dessous qui relient les mêmes nœuds doivent avoir des efforts de signes opposés (l'une tendue, l'autre comprimée) : en torsion, le flux de cisaillement circule en sens inverse dans la face supérieure et la face inférieure.
-- **Excentricités** : dans l'écho du `.F06`, vérifiez que les excentricités sont identiques aux deux extrémités de chaque diagonale.
+- **HSS** : les HSS 80 à 83 doivent reprendre des efforts axiaux importants. Le HSS du dessus et celui du dessous qui relient les mêmes nœuds doivent avoir des efforts de signes opposés (l'un tendu, l'autre comprimé) : en torsion, le flux de cisaillement circule en sens inverse dans la face supérieure et la face inférieure.
+- **Excentricités** : dans l'écho du `.F06`, vérifiez que les excentricités sont identiques aux deux extrémités de chaque HSS.
 - **Relation MPC** : à partir des déplacements `T3` des nœuds 12, 13, 20 et 21, calculez les deux rotations $\theta_x$ : elles doivent être égales.
 
 # Préparer l'oral
@@ -276,7 +276,7 @@ Calculez ensuite les contraintes avec le chiffrier et complétez votre tableau d
 - ce que le logiciel calcule, et ne calcule pas, comme contraintes dans un élément `CBAR` ;
 - le choix des points où vous évaluez les contraintes, et le critère de Tresca ;
 - la rigidité en torsion des sections ouvertes et fermées ;
-- vos choix d'orientation et d'excentricité pour les diagonales, et leur justification ;
+- vos choix d'orientation et d'excentricité pour les HSS, et leur justification ;
 - les hypothèses de votre vérification au flambement ;
 - le sens physique de l'exercice F, et l'intérêt d'une relation cinématique (`MPC`) pour le modéliser.
 

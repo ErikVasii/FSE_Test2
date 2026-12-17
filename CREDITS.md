@@ -10,7 +10,7 @@
 - Sujet original : M. Lévesque, Ph. D., ing., et L. Marchand, Ph. D., ing. (2009).
 - Révisions : 2015 (T. Klotz), hiver 2017, hiver 2018, automne 2020 (W. Siguerdidjane).
 - Transparents « Rigidité en torsion » : M. Lévesque, éditeurs M. Moeini et O. Lampron (2020).
-- Figures 3D (vues isométriques, sections, joint, diagonales, plaques) : syllabus du TP1.
+- Figures 3D (vues isométriques, sections, joint, HSS, plaques) : syllabus du TP1.
 
 ## Logiciels
 

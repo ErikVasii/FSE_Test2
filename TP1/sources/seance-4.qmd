@@ -44,9 +44,9 @@ from _tp1 import *
 
 # Mise en situation
 
-La question de la séance : **plaques ou diagonales, quelle solution retenir ?**
+La question de la séance : **plaques ou HSS, quelle solution retenir ?**
 
-À la séance 2, on a renforcé la zone délimitée par les nœuds 12, 13, 20 et 21 avec des diagonales HSS, pour former l'équivalent d'une section fermée. On suit ici la même logique avec une autre solution : souder deux plaques d'acier de **20 mm d'épaisseur**, l'une au-dessus et l'autre au-dessous de cette zone.
+À la séance 2, on a renforcé la zone délimitée par les nœuds 12, 13, 20 et 21 avec des HSS, pour former l'équivalent d'une section fermée. On suit ici la même logique avec une autre solution : souder deux plaques d'acier de **20 mm d'épaisseur**, l'une au-dessus et l'autre au-dessous de cette zone.
 
 Comme à l'exercice E, les plaques sont parfaitement horizontales. Leur position est ajustée pour qu'elles touchent la plus haute des poutres sur lesquelles elles reposent ; on ne se préoccupe pas des jeux éventuels avec les autres poutres. Le maillage est imposé (@fig-plaques-iso et @fig-plaques-dessus).
 
