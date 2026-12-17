@@ -126,7 +126,7 @@ Le TP se déroule sur 4 séances. Chaque séance répond à une question et a sa
 
 | Séance | Question | Exercices | Contraintes | Notions |
 |--------|----------|-----------|-------------|---------|
-| [Séance 1](seance-1.html) | Où la structure est-elle faible ? | A à D | – | Cartes `PBAR` et `CBAR`, relâchement de degrés de liberté |
+| [Séance 1](seance-1.html) | Comment se déforme-t-elle, saine puis défaillante ? | A à D | – | Cartes `PBAR` et `CBAR`, relâchement de degrés de liberté |
 | [Séance 2](seance-2.html) | Tient-elle, et que gagne-t-on à la renforcer ? | E et F | A à F | Contraintes dans les poutres, HSS, excentricités, flambement, `MPC` |
 | [Séance 3](seance-3.html) | Et si le chargement est asymétrique ? | G | G | Symétrie et antisymétrie, combinaison de cas de chargement |
 | [Séance 4](seance-4.html) | Plaques ou HSS ? | H à J | H à J | `RBE2`, `CSHEAR`, `CQUAD4`, singularités, convergence avec un agent IA |
