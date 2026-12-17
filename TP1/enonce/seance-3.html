@@ -3196,7 +3196,6 @@ Figure 2: Vue de côté : les quatre dalles en place (en haut), puis la dalle n
 <section id="fichiers" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="fichiers"><span class="header-section-number">3.2</span> Fichiers</h2>
 <p>Partez de votre fichier de l’exercice A (configuration initiale) et du chiffrier des contraintes rempli à la séance 2.</p>
-<p><a href="../fichiers-etudiants/TP1_G_case_control_Nastran.txt" class="btn btn-outline-primary" download="TP1_G_case_control_Nastran.txt">Télécharger le gabarit de case control (Nastran)</a></p>
 </section>
 <section id="données-de-référence" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="données-de-référence"><span class="header-section-number">3.3</span> Données de référence</h2>
@@ -3398,7 +3397,8 @@ Avec Nastran : SUBCASE et SUBCOM dans un seul calcul
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Nastran accepte plusieurs ensembles de conditions aux limites dans un même fichier. Chaque bloc <code>SUBCASE</code> définit un cas de chargement (un <code>LOAD</code> et un <code>SPC</code>) ; Nastran le calcule et garde le résultat en mémoire. Un bloc <code>SUBCOM</code> combine ensuite ces cas : <code>SUBSEQ</code> donne la pondération de chaque <code>SUBCASE</code>, dans l’ordre. Par exemple, avec trois cas, <code>SUBSEQ = 1.0, -1.0, 2.0</code> calcule <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>0</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1{,}0 \times</annotation></semantics></math> cas 1 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">- 1{,}0 \times</annotation></semantics></math> cas 2 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2</mn><mo>,</mo><mn>0</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">+ 2{,}0 \times</annotation></semantics></math> cas 3. Le <code>.f06</code> contient un tableau de résultats par combinaison.</p>
-<p>Le gabarit de case control téléchargeable plus haut prévoit 5 <code>SUBCASE</code> (dont la gravité) et 2 <code>SUBCOM</code> (une par moitié de structure) : il reste à remplir les <code>SPC</code>, <code>LOAD</code> et <code>SUBSEQ</code>.</p>
+<p>Le gabarit de case control ci-dessous prévoit 5 <code>SUBCASE</code> (dont la gravité) et 2 <code>SUBCOM</code> (une par moitié de structure) : il reste à remplir les <code>SPC</code>, <code>LOAD</code> et <code>SUBSEQ</code>.</p>
+<p><a href="../fichiers-etudiants/TP1_G_case_control_Nastran.txt" class="btn btn-outline-primary" download="TP1_G_case_control_Nastran.txt">Télécharger le gabarit de case control (Nastran)</a></p>
 </div>
 </div>
 </div>

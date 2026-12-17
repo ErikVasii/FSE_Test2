@@ -64,8 +64,6 @@ La question de la séance : **la structure respecte-t-elle encore la contrainte 
 
 Partez de votre fichier de l'exercice A (configuration initiale) et du chiffrier des contraintes rempli à la séance 2.
 
-[Télécharger le gabarit de case control (Nastran)](../fichiers-etudiants/TP1_G_case_control_Nastran.txt){.btn .btn-outline-primary download="TP1_G_case_control_Nastran.txt"}
-
 ## Données de référence
 
 {{< include _ref-maillage.qmd >}}
@@ -129,7 +127,9 @@ format_carte("LOAD")
 ## Avec Nastran : SUBCASE et SUBCOM dans un seul calcul
 Nastran accepte plusieurs ensembles de conditions aux limites dans un même fichier. Chaque bloc `SUBCASE` définit un cas de chargement (un `LOAD` et un `SPC`) ; Nastran le calcule et garde le résultat en mémoire. Un bloc `SUBCOM` combine ensuite ces cas : `SUBSEQ` donne la pondération de chaque `SUBCASE`, dans l'ordre. Par exemple, avec trois cas, `SUBSEQ = 1.0, -1.0, 2.0` calcule $1{,}0 \times$ cas 1 $- 1{,}0 \times$ cas 2 $+ 2{,}0 \times$ cas 3. Le `.f06` contient un tableau de résultats par combinaison.
 
-Le gabarit de case control téléchargeable plus haut prévoit 5 `SUBCASE` (dont la gravité) et 2 `SUBCOM` (une par moitié de structure) : il reste à remplir les `SPC`, `LOAD` et `SUBSEQ`.
+Le gabarit de case control ci-dessous prévoit 5 `SUBCASE` (dont la gravité) et 2 `SUBCOM` (une par moitié de structure) : il reste à remplir les `SPC`, `LOAD` et `SUBSEQ`.
+
+[Télécharger le gabarit de case control (Nastran)](../fichiers-etudiants/TP1_G_case_control_Nastran.txt){.btn .btn-outline-primary download="TP1_G_case_control_Nastran.txt"}
 :::
 
 ## Étape 2 – Contraintes dans chaque moitié
