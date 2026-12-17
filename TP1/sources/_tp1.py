@@ -34,10 +34,10 @@ FORMATS = {
               "ST, SC, SS": "Contraintes admissibles en traction, compression et cisaillement "
                             "(seconde ligne) : servent au calcul de la marge de sécurité"}),
     "PBAR": (["PBAR", "PID", "MID", "A", "I1", "I2", "J", "NSM",
-              "↵", "C1", "C2", "D1", "D2", "E1", "E2", "F1", "F2", "↵", "K1", "K2"],
+              "↵", "Cy", "Cz", "Dy", "Dz", "Ey", "Ez", "Fy", "Fz", "↵", "K1", "K2"],
              {"A, I1, I2, J": "Aire, moments d'inertie (plans 1 et 2) et constante de torsion",
               "NSM": "Masse non structurale par unité de longueur (béton)",
-              "C, D, E, F": "Coordonnées $(y, z)$ des points de calcul des contraintes (2 points en flexion dans un seul plan, 4 dans deux plans)",
+              "Cy … Fz": "Coordonnées $(y, z)$ des points `C`, `D`, `E` et `F` de calcul des contraintes (2 points en flexion dans un seul plan, 4 dans deux plans)",
               "K1, K2": "Facteurs de cisaillement transverse ($A_{\\text{âme}}/A$)"}),
     "CBAR": (["CBAR", "EID", "PID", "GA", "GB", "X1", "X2", "X3",
               "↵", "PA", "PB", "W1A", "W2A", "W3A", "W1B", "W2B", "W3B"],
@@ -52,16 +52,16 @@ FORMATS = {
                {"M, N1, N2, N3": "Moment $= M\\,(N_1, N_2, N_3)$ (excentricité des dalles)"}),
     "GRAV": (["GRAV", "SID", "CID", "A", "N1", "N2", "N3"],
              {"A, N1, N2, N3": "Accélération $= A\\,(N_1, N_2, N_3)$ ; ici 9810 mm/s² vers le bas"}),
-    "LOAD": (["LOAD", "SID", "S", "S1", "L1", "S2", "L2", "S3", "L3"],
+    "LOAD": (["LOAD", "SID", "S", "S1", "L1", "S2", "L2", "…"],
              {"SID": "Numéro du nouvel ensemble de charges",
               "S, Si, Li": "Combinaison : $S \\times \\sum_i S_i \\cdot L_i$"}),
-    "SPC1": (["SPC1", "SID", "C", "G1", "G2", "G3"],
+    "SPC1": (["SPC1", "SID", "C", "G1", "G2", "…"],
              {"C": "Degrés de liberté bloqués (1 à 6, repère global)", "G1, G2, …": "Nœuds"}),
     "MPC": (["MPC", "SID", "G1", "C1", "A1", "G2", "C2", "A2",
-             "↵", "", "G3", "C3", "A3", "G4", "C4", "A4"],
+             "↵", "", "G3", "C3", "A3", "…"],
             {"Gi, Ci, Ai": "Relation linéaire $\\sum_i A_i\\, u_{G_i, C_i} = 0$",
              "Ligne de suite": "Commence par **un champ vide** : `    , , G3, C3, A3, …`"}),
-    "RBE2": (["RBE2", "EID", "GN", "CM", "GM1", "GM2", "GM3"],
+    "RBE2": (["RBE2", "EID", "GN", "CM", "GM1", "GM2", "…"],
              {"GN": "Nœud maître (indépendant)",
               "CM": "Degrés de liberté liés (123456 : lien rigide complet)",
               "GM1, GM2, …": "Nœuds esclaves (dépendants)"}),
@@ -78,25 +78,18 @@ FORMATS = {
 
 
 def format_carte(nom):
+    """Format d'une carte, comme dans un fichier .dat : virgules entre les champs et
+    lignes de suite en retrait ; puis signification des champs."""
     champs, sens = FORMATS[nom]
-    lignes, cur = [], []
-    for c in champs:
-        if c == "↵":
-            lignes.append(cur); cur = [""]
-        else:
-            cur.append(c)
-    lignes.append(cur)
-    n = max(len(l) for l in lignes)
-    print(f"\nFormat de la carte `{nom}` :\n")
-    print("| " + " | ".join(str(i + 1) for i in range(n)) + " |")
-    print("|" + "|".join(":-:" for _ in range(n)) + "|")
-    for l in lignes:
-        l = l + [""] * (n - len(l))
-        print("| " + " | ".join(f"`{c}`" if c else "" for c in l) + " |")
-    print("\n| Champ | Signification |\n|---|---|")
+    lignes = " ".join(c if c == "↵" else c + "," for c in champs).split(" ↵ ")
+    lignes = [lignes[0]] + ["    , " + l for l in lignes[1:]]
+    lignes[-1] = lignes[-1].rstrip(",")
+    print(f"\nFormat de la carte `{nom}` :")
+    bloc("\n".join(lignes))
+    print("| Champ | Signification |\n|---|---|")
     for c, s in sens.items():
         print(f"| `{c}` | {s} |")
-    print()
+    print('\n: {tbl-colwidths="[25,75]"}\n')
 
 
 def bloc(texte, nom=None, langage="default"):

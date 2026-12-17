@@ -5,8 +5,10 @@
 $$K_y = \frac{A_\text{âme}}{A_\text{totale}} = \frac{2\,L\,e}{2\,e\,(L + l - 2e)}, \qquad
 K_z = \frac{A_\text{semelle}}{A_\text{totale}} = \frac{2\,l\,e}{2\,e\,(L + l - 2e)}$$
 
+Format de la carte `PBAR` pour ces profilés, avec `K1` $= K_y$ et `K2` $= K_z$ :
+
 ```default
-PBAR, PID, MID, A, Izz, Iyy, J,
+PBAR, PID, MID, A, I1, I2, J,
     , Cy, Cz, Dy, Dz, Ey, Ez, Fy, Fz,
-    , Ky, Kz,
+    , K1, K2
 ```

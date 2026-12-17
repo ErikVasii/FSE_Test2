@@ -4127,9 +4127,10 @@ Données pour la carte PBAR 20 (poutres HSS)
 </div>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>y</mi></msub><mo>=</mo><mfrac><msub><mi>A</mi><mtext mathvariant="normal">âme</mtext></msub><msub><mi>A</mi><mtext mathvariant="normal">totale</mtext></msub></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mspace width="0.167em"></mspace><mi>L</mi><mspace width="0.167em"></mspace><mi>e</mi></mrow><mrow><mn>2</mn><mspace width="0.167em"></mspace><mi>e</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>+</mo><mi>l</mi><mo>−</mo><mn>2</mn><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>K</mi><mi>z</mi></msub><mo>=</mo><mfrac><msub><mi>A</mi><mtext mathvariant="normal">semelle</mtext></msub><msub><mi>A</mi><mtext mathvariant="normal">totale</mtext></msub></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mspace width="0.167em"></mspace><mi>l</mi><mspace width="0.167em"></mspace><mi>e</mi></mrow><mrow><mn>2</mn><mspace width="0.167em"></mspace><mi>e</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>+</mo><mi>l</mi><mo>−</mo><mn>2</mn><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">K_y = \frac{A_\text{âme}}{A_\text{totale}} = \frac{2\,L\,e}{2\,e\,(L + l - 2e)}, \qquad
 K_z = \frac{A_\text{semelle}}{A_\text{totale}} = \frac{2\,l\,e}{2\,e\,(L + l - 2e)}</annotation></semantics></math></p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>PBAR, PID, MID, A, Izz, Iyy, J,</span>
+<p>Format de la carte <code>PBAR</code> pour ces profilés, avec <code>K1</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>K</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">= K_y</annotation></semantics></math> et <code>K2</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>K</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">= K_z</annotation></semantics></math> :</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>PBAR, PID, MID, A, I1, I2, J,</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    , Cy, Cz, Dy, Dz, Ey, Ez, Fy, Fz,</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    , Ky, Kz,</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    , K1, K2</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
 <section id="orienter-une-poutre" class="level3" data-number="4.2.1">
@@ -4221,46 +4222,12 @@ Figure 12: Effet de la relation <code>MPC</code> : à gauche, la zone se gauchi
 </div>
 <p>Repartez de la configuration initiale et traduisez cette relation par <strong>une seule</strong> carte <code>MPC</code> faisant intervenir les translations <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>z</mi></msub><annotation encoding="application/x-tex">T_z</annotation></semantics></math> des nœuds 12, 13, 20 et 21.</p>
 <p>Format de la carte <code>MPC</code> :</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-<th style="text-align: center;">7</th>
-<th style="text-align: center;">8</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>MPC</code></td>
-<td style="text-align: center;"><code>SID</code></td>
-<td style="text-align: center;"><code>G1</code></td>
-<td style="text-align: center;"><code>C1</code></td>
-<td style="text-align: center;"><code>A1</code></td>
-<td style="text-align: center;"><code>G2</code></td>
-<td style="text-align: center;"><code>C2</code></td>
-<td style="text-align: center;"><code>A2</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><code>G3</code></td>
-<td style="text-align: center;"><code>C3</code></td>
-<td style="text-align: center;"><code>A3</code></td>
-<td style="text-align: center;"><code>G4</code></td>
-<td style="text-align: center;"><code>C4</code></td>
-<td style="text-align: center;"><code>A4</code></td>
-</tr>
-</tbody>
-</table>
+<div class="sourceCode" id="cb5"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>MPC, SID, G1, C1, A1, G2, C2, A2,</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    , , G3, C3, A3, …</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 25%">
+<col style="width: 75%">
 </colgroup>
 <thead>
 <tr class="header">

@@ -3339,36 +3339,11 @@ Référence : maillage et numérotation (cliquer pour afficher)
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <p>Les 20 nœuds du maillage imposé. Le champ <code>PS = 126</code> bloque <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>x</mi></msub><annotation encoding="application/x-tex">T_x</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>y</mi></msub><annotation encoding="application/x-tex">T_y</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>z</mi></msub><annotation encoding="application/x-tex">R_z</annotation></semantics></math> à tous les nœuds : la structure ne travaille qu’en flexion hors plan et en torsion.</p>
 <p>Format de la carte <code>GRID</code> :</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-<th style="text-align: center;">7</th>
-<th style="text-align: center;">8</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>GRID</code></td>
-<td style="text-align: center;"><code>ID</code></td>
-<td style="text-align: center;"><code>CP</code></td>
-<td style="text-align: center;"><code>X1</code></td>
-<td style="text-align: center;"><code>X2</code></td>
-<td style="text-align: center;"><code>X3</code></td>
-<td style="text-align: center;"><code>CD</code></td>
-<td style="text-align: center;"><code>PS</code></td>
-</tr>
-</tbody>
-</table>
+<div class="sourceCode" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>GRID, ID, CP, X1, X2, X3, CD, PS</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 25%">
+<col style="width: 75%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3395,49 +3370,12 @@ Référence : maillage et numérotation (cliquer pour afficher)
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <p>Une seule carte <code>MAT1</code>, sur deux lignes. Notez l’écriture abrégée des puissances de 10 : <code>200.0+3</code> signifie <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>,</mo><mn>0</mn><mo>×</mo><msup><mn>10</mn><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">200{,}0 \times 10^3</annotation></semantics></math> et <code>7.85-9</code> signifie <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>,</mo><mn>85</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup></mrow><annotation encoding="application/x-tex">7{,}85 \times 10^{-9}</annotation></semantics></math>.</p>
 <p>Format de la carte <code>MAT1</code> :</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-<th style="text-align: center;">7</th>
-<th style="text-align: center;">8</th>
-<th style="text-align: center;">9</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>MAT1</code></td>
-<td style="text-align: center;"><code>MID</code></td>
-<td style="text-align: center;"><code>E</code></td>
-<td style="text-align: center;"><code>G</code></td>
-<td style="text-align: center;"><code>NU</code></td>
-<td style="text-align: center;"><code>RHO</code></td>
-<td style="text-align: center;"><code>A</code></td>
-<td style="text-align: center;"><code>TREF</code></td>
-<td style="text-align: center;"><code>GE</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><code>ST</code></td>
-<td style="text-align: center;"><code>SC</code></td>
-<td style="text-align: center;"><code>SS</code></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-</tbody>
-</table>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>MAT1, MID, E, G, NU, RHO, A, TREF, GE,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    , ST, SC, SS</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 25%">
+<col style="width: 75%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3469,60 +3407,13 @@ Référence : maillage et numérotation (cliquer pour afficher)
 </figure>
 </div>
 <p>Format de la carte <code>PBAR</code> :</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-<th style="text-align: center;">7</th>
-<th style="text-align: center;">8</th>
-<th style="text-align: center;">9</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>PBAR</code></td>
-<td style="text-align: center;"><code>PID</code></td>
-<td style="text-align: center;"><code>MID</code></td>
-<td style="text-align: center;"><code>A</code></td>
-<td style="text-align: center;"><code>I1</code></td>
-<td style="text-align: center;"><code>I2</code></td>
-<td style="text-align: center;"><code>J</code></td>
-<td style="text-align: center;"><code>NSM</code></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><code>C1</code></td>
-<td style="text-align: center;"><code>C2</code></td>
-<td style="text-align: center;"><code>D1</code></td>
-<td style="text-align: center;"><code>D2</code></td>
-<td style="text-align: center;"><code>E1</code></td>
-<td style="text-align: center;"><code>E2</code></td>
-<td style="text-align: center;"><code>F1</code></td>
-<td style="text-align: center;"><code>F2</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><code>K1</code></td>
-<td style="text-align: center;"><code>K2</code></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-</tbody>
-</table>
+<div class="sourceCode" id="cb3"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>PBAR, PID, MID, A, I1, I2, J, NSM,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    , Cy, Cz, Dy, Dz, Ey, Ez, Fy, Fz,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    , K1, K2</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 25%">
+<col style="width: 75%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3540,8 +3431,8 @@ Référence : maillage et numérotation (cliquer pour afficher)
 <td>Masse non structurale par unité de longueur (béton)</td>
 </tr>
 <tr class="odd">
-<td><code>C, D, E, F</code></td>
-<td>Coordonnées <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(y, z)</annotation></semantics></math> des points de calcul des contraintes (2 points en flexion dans un seul plan, 4 dans deux plans)</td>
+<td><code>Cy … Fz</code></td>
+<td>Coordonnées <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(y, z)</annotation></semantics></math> des points <code>C</code>, <code>D</code>, <code>E</code> et <code>F</code> de calcul des contraintes (2 points en flexion dans un seul plan, 4 dans deux plans)</td>
 </tr>
 <tr class="even">
 <td><code>K1, K2</code></td>
@@ -3553,49 +3444,12 @@ Référence : maillage et numérotation (cliquer pour afficher)
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
 <p>Une carte <code>CBAR</code> par élément. Les trois derniers champs forment le vecteur d’orientation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">→</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\vec{v} = (0, 0, 1)</annotation></semantics></math> : la verticale globale. Il fixe le plan de flexion 1 de chaque poutre (voir l’étape 4).</p>
 <p>Format de la carte <code>CBAR</code> :</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-<th style="text-align: center;">7</th>
-<th style="text-align: center;">8</th>
-<th style="text-align: center;">9</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>CBAR</code></td>
-<td style="text-align: center;"><code>EID</code></td>
-<td style="text-align: center;"><code>PID</code></td>
-<td style="text-align: center;"><code>GA</code></td>
-<td style="text-align: center;"><code>GB</code></td>
-<td style="text-align: center;"><code>X1</code></td>
-<td style="text-align: center;"><code>X2</code></td>
-<td style="text-align: center;"><code>X3</code></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><code>PA</code></td>
-<td style="text-align: center;"><code>PB</code></td>
-<td style="text-align: center;"><code>W1A</code></td>
-<td style="text-align: center;"><code>W2A</code></td>
-<td style="text-align: center;"><code>W3A</code></td>
-<td style="text-align: center;"><code>W1B</code></td>
-<td style="text-align: center;"><code>W2B</code></td>
-<td style="text-align: center;"><code>W3B</code></td>
-</tr>
-</tbody>
-</table>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>CBAR, EID, PID, GA, GB, X1, X2, X3,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    , PA, PB, W1A, W2A, W3A, W1B, W2B, W3B</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 25%">
+<col style="width: 75%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3637,33 +3491,12 @@ Référence : maillage et numérotation (cliquer pour afficher)
 </figure>
 </div>
 <p>Format de la carte <code>FORCE</code> :</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>FORCE, SID, G, CID, F, N1, N2, N3</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-<th style="text-align: center;">7</th>
-<th style="text-align: center;">8</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>FORCE</code></td>
-<td style="text-align: center;"><code>SID</code></td>
-<td style="text-align: center;"><code>G</code></td>
-<td style="text-align: center;"><code>CID</code></td>
-<td style="text-align: center;"><code>F</code></td>
-<td style="text-align: center;"><code>N1</code></td>
-<td style="text-align: center;"><code>N2</code></td>
-<td style="text-align: center;"><code>N3</code></td>
-</tr>
-</tbody>
-</table>
-<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 75%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Champ</th>
@@ -3682,36 +3515,11 @@ Référence : maillage et numérotation (cliquer pour afficher)
 </tbody>
 </table>
 <p>Format de la carte <code>MOMENT</code> :</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-<th style="text-align: center;">7</th>
-<th style="text-align: center;">8</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>MOMENT</code></td>
-<td style="text-align: center;"><code>SID</code></td>
-<td style="text-align: center;"><code>G</code></td>
-<td style="text-align: center;"><code>CID</code></td>
-<td style="text-align: center;"><code>M</code></td>
-<td style="text-align: center;"><code>N1</code></td>
-<td style="text-align: center;"><code>N2</code></td>
-<td style="text-align: center;"><code>N3</code></td>
-</tr>
-</tbody>
-</table>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>MOMENT, SID, G, CID, M, N1, N2, N3</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 25%">
+<col style="width: 75%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3727,34 +3535,11 @@ Référence : maillage et numérotation (cliquer pour afficher)
 </tbody>
 </table>
 <p>Format de la carte <code>GRAV</code> :</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-<th style="text-align: center;">7</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>GRAV</code></td>
-<td style="text-align: center;"><code>SID</code></td>
-<td style="text-align: center;"><code>CID</code></td>
-<td style="text-align: center;"><code>A</code></td>
-<td style="text-align: center;"><code>N1</code></td>
-<td style="text-align: center;"><code>N2</code></td>
-<td style="text-align: center;"><code>N3</code></td>
-</tr>
-</tbody>
-</table>
+<div class="sourceCode" id="cb7"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>GRAV, SID, CID, A, N1, N2, N3</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 25%">
+<col style="width: 75%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3770,35 +3555,12 @@ Référence : maillage et numérotation (cliquer pour afficher)
 </tbody>
 </table>
 <p>Format de la carte <code>LOAD</code> :</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>LOAD, SID, S, S1, L1, S2, L2, …</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-<th style="text-align: center;">7</th>
-<th style="text-align: center;">8</th>
-<th style="text-align: center;">9</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>LOAD</code></td>
-<td style="text-align: center;"><code>SID</code></td>
-<td style="text-align: center;"><code>S</code></td>
-<td style="text-align: center;"><code>S1</code></td>
-<td style="text-align: center;"><code>L1</code></td>
-<td style="text-align: center;"><code>S2</code></td>
-<td style="text-align: center;"><code>L2</code></td>
-<td style="text-align: center;"><code>S3</code></td>
-<td style="text-align: center;"><code>L3</code></td>
-</tr>
-</tbody>
-</table>
-<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 75%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Champ</th>
@@ -3825,29 +3587,12 @@ Référence : maillage et numérotation (cliquer pour afficher)
 </figure>
 </div>
 <p>Format de la carte <code>SPC1</code> :</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>SPC1, SID, C, G1, G2, …</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>SPC1</code></td>
-<td style="text-align: center;"><code>SID</code></td>
-<td style="text-align: center;"><code>C</code></td>
-<td style="text-align: center;"><code>G1</code></td>
-<td style="text-align: center;"><code>G2</code></td>
-<td style="text-align: center;"><code>G3</code></td>
-</tr>
-</tbody>
-</table>
-<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 75%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Champ</th>
@@ -3976,14 +3721,14 @@ Données pour les cartes PBAR 11 et 12
 = \frac{4\,\big[(d - t)(2b - w)\big]^2}{2\left[\dfrac{d - t}{w} + \dfrac{2b - w}{t}\right]},
 \qquad
 K_y = \frac{A_\text{âme}}{A_\text{totale}} = \frac{2\,d\,w}{2\,\big[d\,w + 2\,(b - w)\,t\big]}</annotation></semantics></math></p>
-<p>Format de la carte <code>PBAR</code> pour ces profilés :</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>PBAR, PID, MID, A, Izz, , J, NSM,</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    , Cy, Cz, Dy, Dz,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    , Ky,</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Format de la carte <code>PBAR</code> pour ces profilés, avec <code>I1</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>I</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">= I_z</annotation></semantics></math> et <code>K1</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>K</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">= K_y</annotation></semantics></math> :</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>PBAR, PID, MID, A, I1, , J, NSM,</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    , Cy, Cz, Dy, Dz,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    , K1</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
 <p>Exécutez ensuite le calcul :</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mystran</span> TP1_A.dat</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mystran</span> TP1_A.dat</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Ce modèle est la <strong>configuration initiale</strong> : tous les exercices suivants repartent de lui.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -4003,28 +3748,28 @@ Gardez vos propriétés de section
 <h2 data-number="4.3" class="anchored" data-anchor-id="étape-3-lire-les-résultats"><span class="header-section-number">4.3</span> Étape 3 – Lire les résultats</h2>
 <p>Les extraits ci-dessous proviennent d’une exécution de MYSTRAN sur le fichier de départ, c’est-à-dire le <strong>design original</strong>. Vos valeurs seront différentes, mais les tableaux auront la même forme. Pour la lisibilité, les colonnes toujours nulles dans ce modèle ont été retirées des extraits.</p>
 <p><strong>Déplacements.</strong> <code>T3</code> est la flèche (déplacement vertical) ; <code>R1</code> et <code>R2</code> sont les rotations autour de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>             D I S P L A C E M E N T S</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>     GRID            T3            R1            R2</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>       11           0.0 -1.251829E-03  7.814384E-03</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>       12 -6.234640E-01 -1.211620E-03  7.814384E-03</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>       13 -1.679168E+00 -8.082150E-04  1.067655E-02</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>       14           0.0  1.152573E-03  1.067655E-02</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>       20 -1.451752E+01 -9.312077E-03  6.624439E-03</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>       21 -2.308043E+01 -9.698127E-03  9.053120E-03</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>       22 -3.655468E+01 -1.121600E-02  7.507248E-03</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>       23 -5.120253E+01 -1.162429E-02  5.878786E-03</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>       24 -5.765475E+01 -1.136162E-02  5.098110E-03</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>       25 -6.280434E+01 -1.117402E-02  3.682028E-03</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>       26 -6.593902E+01 -1.106671E-02  1.936784E-03</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>       27 -6.701897E+01 -1.103096E-02           0.0</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>       30 -3.234159E+01 -1.129332E-02  6.939916E-03</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>       31 -3.903029E+01 -1.281345E-02  4.651785E-03</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>       32 -4.290699E+01 -1.330474E-02  2.358575E-03</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>       33 -4.419656E+01 -1.372449E-02           0.0</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>       40 -2.163916E+01 -1.114853E-02  5.453688E-03</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>       41 -2.713917E+01 -1.298498E-02  3.818287E-03</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>       42 -3.036708E+01 -1.342917E-02  1.973494E-03</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>       43 -3.149408E+01 -1.387336E-02           0.0</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>             D I S P L A C E M E N T S</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>     GRID            T3            R1            R2</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>       11           0.0 -1.251829E-03  7.814384E-03</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>       12 -6.234640E-01 -1.211620E-03  7.814384E-03</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>       13 -1.679168E+00 -8.082150E-04  1.067655E-02</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>       14           0.0  1.152573E-03  1.067655E-02</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>       20 -1.451752E+01 -9.312077E-03  6.624439E-03</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>       21 -2.308043E+01 -9.698127E-03  9.053120E-03</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>       22 -3.655468E+01 -1.121600E-02  7.507248E-03</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>       23 -5.120253E+01 -1.162429E-02  5.878786E-03</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>       24 -5.765475E+01 -1.136162E-02  5.098110E-03</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>       25 -6.280434E+01 -1.117402E-02  3.682028E-03</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>       26 -6.593902E+01 -1.106671E-02  1.936784E-03</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>       27 -6.701897E+01 -1.103096E-02           0.0</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>       30 -3.234159E+01 -1.129332E-02  6.939916E-03</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>       31 -3.903029E+01 -1.281345E-02  4.651785E-03</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>       32 -4.290699E+01 -1.330474E-02  2.358575E-03</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>       33 -4.419656E+01 -1.372449E-02           0.0</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>       40 -2.163916E+01 -1.114853E-02  5.453688E-03</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>       41 -2.713917E+01 -1.298498E-02  3.818287E-03</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>       42 -3.036708E+01 -1.342917E-02  1.973494E-03</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>       43 -3.149408E+01 -1.387336E-02           0.0</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p><strong>Efforts dans les poutres.</strong> Moments de flexion aux extrémités A et B, effort tranchant et couple de torsion, dans le repère local de chaque élément (<a href="#fig-efforts" class="quarto-xref">Figure 3</a>).</p>
 <div id="fig-efforts" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
@@ -4061,19 +3806,19 @@ Figure 3: Convention de signe des efforts aux extrémités d’un élément <co
 </figcaption>
 </figure>
 </div>
-<div class="sourceCode" id="cb4"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>       E L E M E N T   E N G I N E E R I N G   F O R C E S</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>             F O R   E L E M E N T   T Y P E   B A R</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  Element   Bend-Moment   Bend-Moment     - Shear -        Torque</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>       ID   End A Pl. 1   End B Pl. 1       Plane 1</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        1  1.788139E-07  3.628553E+07 -7.559485E+04  0.000000E+00</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        2  3.682140E+07  1.541502E+08 -1.282282E+05  1.313781E+08</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        3  2.933799E+08  1.192093E-07  1.013402E+05  0.000000E+00</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>       15 -1.313781E+08  3.151502E+08 -2.232641E+05 -1.392297E+08</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>       16 -3.249593E+05 -9.519615E+07  1.036844E+05  8.314075E+07</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>       21 -1.910523E+08 -8.006969E+07 -8.756023E+04 -3.820235E+07</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>       22 -8.006969E+07  7.142000E+06 -6.880606E+04 -4.024335E+07</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>       23  4.024335E+07  1.131812E+08 -6.331407E+04  7.142000E+06</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>      ⋯</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>       E L E M E N T   E N G I N E E R I N G   F O R C E S</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>             F O R   E L E M E N T   T Y P E   B A R</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  Element   Bend-Moment   Bend-Moment     - Shear -        Torque</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>       ID   End A Pl. 1   End B Pl. 1       Plane 1</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>        1  1.788139E-07  3.628553E+07 -7.559485E+04  0.000000E+00</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>        2  3.682140E+07  1.541502E+08 -1.282282E+05  1.313781E+08</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        3  2.933799E+08  1.192093E-07  1.013402E+05  0.000000E+00</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>       15 -1.313781E+08  3.151502E+08 -2.232641E+05 -1.392297E+08</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>       16 -3.249593E+05 -9.519615E+07  1.036844E+05  8.314075E+07</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>       21 -1.910523E+08 -8.006969E+07 -8.756023E+04 -3.820235E+07</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>       22 -8.006969E+07  7.142000E+06 -6.880606E+04 -4.024335E+07</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>       23  4.024335E+07  1.131812E+08 -6.331407E+04  7.142000E+06</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>      ⋯</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="étape-4-exercices-b-à-d-structure-défaillante" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="étape-4-exercices-b-à-d-structure-défaillante"><span class="header-section-number">4.4</span> Étape 4 – Exercices B à D : structure défaillante</h2>
@@ -4119,8 +3864,8 @@ Figure 4: Repère local de l’élément 2 (de 12 vers 13, <math display="inlin
 <li><strong>Exercice D</strong> : la jonction ne transmet plus ni flexion ni torsion. Permettez à la membrure 15 de tourner librement autour des axes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> globaux au nœud 13.</li>
 </ul>
 <p>Les champs <code>PA</code> et <code>PB</code> sont sur la seconde ligne de la carte <code>CBAR</code> :</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>CBAR, EID, PID, GA, GB, X1, X2, X3,</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    , PA, PB,</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>CBAR, EID, PID, GA, GB, X1, X2, X3,</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    , PA, PB</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p><strong>Pour ceux qui sont en avance</strong> : commencez l’exercice E (<a href="seance-2.html">séance 2</a>).</p>
 </section>
 </section>

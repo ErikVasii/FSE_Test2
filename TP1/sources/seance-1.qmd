@@ -254,7 +254,7 @@ Les champs `PA` et `PB` sont sur la seconde ligne de la carte `CBAR` :
 
 ```default
 CBAR, EID, PID, GA, GB, X1, X2, X3,
-    , PA, PB,
+    , PA, PB
 ```
 
 **Pour ceux qui sont en avance** : commencez l'exercice E ([séance 2](seance-2.html)).

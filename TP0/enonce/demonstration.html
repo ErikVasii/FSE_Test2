@@ -3255,7 +3255,7 @@ Figure 2: Problème modèle : treillis de trois barreaux
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <p>Le fichier commence par la section <em>executive control</em>. On y indique le type de calcul : <code>SOL 101</code> pour une analyse statique linéaire. La section se termine par <code>CEND</code>.</p>
-<div id="8376fab3" class="cell" data-execution_count="4">
+<div id="1789d852" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3267,7 +3267,7 @@ Figure 2: Problème modèle : treillis de trois barreaux
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <p>Chaque nœud est défini par une carte <code>GRID</code>. Le champ <code>PS = 3456</code> bloque, pour tous les nœuds, les degrés de liberté hors du plan <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math> : le problème est plan.</p>
-<div id="b439a510" class="cell" data-execution_count="5">
+<div id="dbee0099" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3277,38 +3277,11 @@ Figure 2: Problème modèle : treillis de trois barreaux
 </div>
 </div>
 <p>Format de la carte <code>GRID</code> :</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-<th style="text-align: center;">7</th>
-<th style="text-align: center;">8</th>
-<th style="text-align: center;">9</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>GRID</code></td>
-<td style="text-align: center;"><code>ID</code></td>
-<td style="text-align: center;"><code>CP</code></td>
-<td style="text-align: center;"><code>X1</code></td>
-<td style="text-align: center;"><code>X2</code></td>
-<td style="text-align: center;"><code>X3</code></td>
-<td style="text-align: center;"><code>CD</code></td>
-<td style="text-align: center;"><code>PS</code></td>
-<td style="text-align: center;"><code>SEID</code></td>
-</tr>
-</tbody>
-</table>
+<div class="sourceCode" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>GRID, ID, CP, X1, X2, X3, CD, PS, SEID</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 25%">
+<col style="width: 75%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3342,7 +3315,7 @@ Figure 2: Problème modèle : treillis de trois barreaux
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <p>Chaque barreau est un élément <code>CROD</code> qui relie deux nœuds et renvoie à une propriété. Ici, chaque barreau a sa propre propriété, car les aires sont différentes.</p>
-<div id="67a94a3a" class="cell" data-execution_count="7">
+<div id="1ea4bbb2" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3352,27 +3325,12 @@ Figure 2: Problème modèle : treillis de trois barreaux
 </div>
 </div>
 <p>Format de la carte <code>CROD</code> :</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>CROD, EID, PID, G1, G2</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>CROD</code></td>
-<td style="text-align: center;"><code>EID</code></td>
-<td style="text-align: center;"><code>PID</code></td>
-<td style="text-align: center;"><code>G1</code></td>
-<td style="text-align: center;"><code>G2</code></td>
-</tr>
-</tbody>
-</table>
-<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 75%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Champ</th>
@@ -3397,7 +3355,7 @@ Figure 2: Problème modèle : treillis de trois barreaux
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
 <p>La carte <code>PROD</code> donne l’aire de la section et renvoie au matériau. L’aire du barreau 3 vaut <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><msqrt><mn>2</mn></msqrt><mo>≈</mo><mn>282</mn><mo>,</mo><mn>843</mn></mrow><annotation encoding="application/x-tex">200\sqrt{2} \approx 282{,}843</annotation></semantics></math>.</p>
-<div id="21bb876c" class="cell" data-execution_count="9">
+<div id="073f0809" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3407,34 +3365,11 @@ Figure 2: Problème modèle : treillis de trois barreaux
 </div>
 </div>
 <p>Format de la carte <code>PROD</code> :</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-<th style="text-align: center;">7</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>PROD</code></td>
-<td style="text-align: center;"><code>PID</code></td>
-<td style="text-align: center;"><code>MID</code></td>
-<td style="text-align: center;"><code>A</code></td>
-<td style="text-align: center;"><code>J</code></td>
-<td style="text-align: center;"><code>C</code></td>
-<td style="text-align: center;"><code>NSM</code></td>
-</tr>
-</tbody>
-</table>
+<div class="sourceCode" id="cb3"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>PROD, PID, MID, A, J, C, NSM</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 25%">
+<col style="width: 75%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3464,7 +3399,7 @@ Figure 2: Problème modèle : treillis de trois barreaux
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
 <p>Un seul matériau, de module <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">E = 1</annotation></semantics></math>, est utilisé par les trois propriétés.</p>
-<div id="dbbf5dbd" class="cell" data-execution_count="11">
+<div id="5a46af01" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3474,38 +3409,11 @@ Figure 2: Problème modèle : treillis de trois barreaux
 </div>
 </div>
 <p>Format de la carte <code>MAT1</code> :</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-<th style="text-align: center;">7</th>
-<th style="text-align: center;">8</th>
-<th style="text-align: center;">9</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>MAT1</code></td>
-<td style="text-align: center;"><code>MID</code></td>
-<td style="text-align: center;"><code>E</code></td>
-<td style="text-align: center;"><code>G</code></td>
-<td style="text-align: center;"><code>NU</code></td>
-<td style="text-align: center;"><code>RHO</code></td>
-<td style="text-align: center;"><code>A</code></td>
-<td style="text-align: center;"><code>TREF</code></td>
-<td style="text-align: center;"><code>GE</code></td>
-</tr>
-</tbody>
-</table>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>MAT1, MID, E, G, NU, RHO, A, TREF, GE</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 25%">
+<col style="width: 75%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3531,7 +3439,7 @@ Figure 2: Problème modèle : treillis de trois barreaux
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
 <p>La force <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>F</mi><mo accent="true">→</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\vec F = (2,\ 1)</annotation></semantics></math> au nœud 3 s’écrit avec un facteur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F = 1{,}0</annotation></semantics></math> et un vecteur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>;</mo><mspace width="0.222em"></mspace><mn>1</mn><mo>,</mo><mn>0</mn><mo>;</mo><mspace width="0.222em"></mspace><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2{,}0 ;\ 1{,}0 ;\ 0{,}0)</annotation></semantics></math>. Elle appartient au cas de chargement numéro 100.</p>
-<div id="93118de9" class="cell" data-execution_count="13">
+<div id="d2f9417f" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3541,36 +3449,11 @@ Figure 2: Problème modèle : treillis de trois barreaux
 </div>
 </div>
 <p>Format de la carte <code>FORCE</code> :</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-<th style="text-align: center;">7</th>
-<th style="text-align: center;">8</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>FORCE</code></td>
-<td style="text-align: center;"><code>SID</code></td>
-<td style="text-align: center;"><code>G</code></td>
-<td style="text-align: center;"><code>CID</code></td>
-<td style="text-align: center;"><code>F</code></td>
-<td style="text-align: center;"><code>N1</code></td>
-<td style="text-align: center;"><code>N2</code></td>
-<td style="text-align: center;"><code>N3</code></td>
-</tr>
-</tbody>
-</table>
+<div class="sourceCode" id="cb5"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>FORCE, SID, G, CID, F, N1, N2, N3</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 25%">
+<col style="width: 75%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3604,7 +3487,7 @@ Figure 2: Problème modèle : treillis de trois barreaux
 </div>
 <div id="tabset-1-7" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-7-tab">
 <p>Le nœud 1 est bloqué en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> et en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> (<code>12</code>), le nœud 2 en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> seulement (<code>2</code>). Les deux cartes forment l’ensemble de conditions limites numéro 101.</p>
-<div id="bb8c13ce" class="cell" data-execution_count="15">
+<div id="ed94de6c" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3614,32 +3497,11 @@ Figure 2: Problème modèle : treillis de trois barreaux
 </div>
 </div>
 <p>Format de la carte <code>SPC1</code> :</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>SPC1</code></td>
-<td style="text-align: center;"><code>SID</code></td>
-<td style="text-align: center;"><code>C</code></td>
-<td style="text-align: center;"><code>G1</code></td>
-<td style="text-align: center;"><code>G2</code></td>
-<td style="text-align: center;"><code>…</code></td>
-</tr>
-</tbody>
-</table>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>SPC1, SID, C, G1, G2, …</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 25%">
+<col style="width: 75%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3665,7 +3527,7 @@ Figure 2: Problème modèle : treillis de trois barreaux
 </div>
 <div id="tabset-1-8" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-8-tab">
 <p>Définir un chargement ou des conditions limites ne suffit pas : il faut les <strong>activer</strong> dans la section <em>case control</em>, entre <code>CEND</code> et <code>BEGIN BULK</code>. <code>LOAD = 100</code> active la force et <code>SPC = 101</code> active les conditions limites.</p>
-<div id="1135224d" class="cell" data-execution_count="17">
+<div id="29b63a8d" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3677,7 +3539,7 @@ Figure 2: Problème modèle : treillis de trois barreaux
 </div>
 <div id="tabset-1-9" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-9-tab">
 <p>Enfin, on indique les résultats à écrire dans le <code>.F06</code> : les déplacements (<code>DISP</code>), les efforts dans les éléments (<code>FORCE</code>) et les réactions aux appuis (<code>SPCFORCES</code>).</p>
-<div id="f2ad9300" class="cell" data-execution_count="18">
+<div id="ad770692" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3751,48 +3613,48 @@ Figure 3: Fichier complet : les numéros qui se renvoient sont de la même coul
 <div class="code-with-filename-file">
 <pre><strong>TP0_fichier_depart.dat</strong></pre>
 </div>
-<div class="sourceCode" id="cb1" data-filename="TP0_fichier_depart.dat"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>SOL 101</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>CEND</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>LOAD = 100</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>SPC = 101</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>$</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>DISP = ALL</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>FORCE = ALL</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>SPCFORCES = ALL</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>BEGIN BULK</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>$</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>GRID, 1, , 0.0, 0.0, 0.0, , 3456</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>GRID, 2, , 10.0, 0.0, 0.0, , 3456</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>GRID, 3, , 10.0, 10.0, 0.0, , 3456</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>$</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>CROD, 1, 1, 1, 2</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>CROD, 2, 2, 2, 3</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>CROD, 3, 3, 1, 3</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>$</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>PROD, 1, 1, 100.0</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>PROD, 2, 1, 50.0</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>PROD, 3, 1, 282.843</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>$</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>MAT1, 1, 1.0</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>$</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>FORCE, 100, 3, , 1.0, 2.0, 1.0, 0.0</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>$</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>SPC1, 101, 12, 1</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>SPC1, 101, 2, 2</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>$</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>ENDDATA</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb7" data-filename="TP0_fichier_depart.dat"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>SOL 101</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>CEND</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>LOAD = 100</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>SPC = 101</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>DISP = ALL</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>FORCE = ALL</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>SPCFORCES = ALL</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>BEGIN BULK</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>GRID, 1, , 0.0, 0.0, 0.0, , 3456</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>GRID, 2, , 10.0, 0.0, 0.0, , 3456</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>GRID, 3, , 10.0, 10.0, 0.0, , 3456</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>CROD, 1, 1, 1, 2</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>CROD, 2, 2, 2, 3</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>CROD, 3, 3, 1, 3</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>PROD, 1, 1, 100.0</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>PROD, 2, 1, 50.0</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>PROD, 3, 1, 282.843</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>MAT1, 1, 1.0</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>FORCE, 100, 3, , 1.0, 2.0, 1.0, 0.0</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>SPC1, 101, 12, 1</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>SPC1, 101, 2, 2</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>ENDDATA</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="exécuter-avec-mystran" class="level1" data-number="7">
 <h1 data-number="7"><span class="header-section-number">7</span> Exécuter avec MYSTRAN</h1>
 <p>Dans un terminal ouvert dans le dossier du fichier, lancez :</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mystran</span> TP0_fichier_depart.dat</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mystran</span> TP0_fichier_depart.dat</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>MYSTRAN affiche ses étapes de calcul et se termine par :</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a> MYSTRAN Version 19.0.0   JUN 28 2026 MYSTRAN developed by Dr Bill Case</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>...</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a> &gt;&gt; MYSTRAN END    : 12/ 9/2026 at  5: 5:47.235. The output file is:</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    TP0_fichier_depart.F06</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a> MYSTRAN terminated normally. Total CPU time =  1.22E-02 seconds</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a> MYSTRAN Version 19.0.0   JUN 28 2026 MYSTRAN developed by Dr Bill Case</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a> &gt;&gt; MYSTRAN END    : 12/ 9/2026 at  5: 5:47.235. The output file is:</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    TP0_fichier_depart.F06</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a> MYSTRAN terminated normally. Total CPU time =  1.22E-02 seconds</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Trois fichiers apparaissent à côté du <code>.dat</code> :</p>
 <table class="caption-top table">
 <colgroup>
@@ -3838,39 +3700,39 @@ MYSTRAN et Nastran
 <h1 data-number="8"><span class="header-section-number">8</span> Lire le fichier .F06</h1>
 <p>Ouvrez <code>TP0_fichier_depart.F06</code> avec un éditeur de texte et cherchez les trois en-têtes correspondant aux résultats demandés. Dans les extraits ci-dessous, les colonnes toujours nulles pour un problème plan (rotations <code>R1</code> à <code>R3</code>, moment de torsion) sont omises.</p>
 <p><strong><code>DISP = ALL</code> : les déplacements.</strong> <code>T1</code> et <code>T2</code> sont les déplacements <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>x</mi></msub><annotation encoding="application/x-tex">u_x</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>y</mi></msub><annotation encoding="application/x-tex">u_y</annotation></semantics></math> de chaque nœud.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>D I S P L A C E M E N T S</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>(in global coordinate system at each grid)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>GRID     COORD      T1            T2            T3</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>          SYS</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>   1        0  0.0           0.0           0.0</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>   2        0  0.0           0.0           0.0</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>   3        0  3.999998E-01 -2.000000E-01  0.0</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>              ------------- ------------- ------------</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>     MAX* :    3.999998E-01  0.0           0.0</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>     MIN* :    0.0          -2.000000E-01  0.0</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>     ABS* :    3.999998E-01  2.000000E-01  0.0</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>     *for output set</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>D I S P L A C E M E N T S</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>(in global coordinate system at each grid)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>GRID     COORD      T1            T2            T3</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>          SYS</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>   1        0  0.0           0.0           0.0</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>   2        0  0.0           0.0           0.0</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>   3        0  3.999998E-01 -2.000000E-01  0.0</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>              ------------- ------------- ------------</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>     MAX* :    3.999998E-01  0.0           0.0</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>     MIN* :    0.0          -2.000000E-01  0.0</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>     ABS* :    3.999998E-01  2.000000E-01  0.0</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>     *for output set</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p><strong><code>SPCFORCES = ALL</code> : les réactions aux appuis.</strong> Elles sont non nulles seulement aux degrés de liberté bloqués.</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>S P C   F O R C E S</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>(in global coordinate system at each grid)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>      GRID     COORD      T1            T2            T3</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                SYS</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>         1        0 -2.000000E+00 -2.000000E+00  0.0</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>         2        0  0.0           1.000000E+00  0.0</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>                    ------------- ------------- ------------</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>SPC FORCE TOTALS:   -2.000000E+00 -1.000000E+00  0.0</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>(for output set)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>S P C   F O R C E S</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>(in global coordinate system at each grid)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>      GRID     COORD      T1            T2            T3</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>                SYS</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>         1        0 -2.000000E+00 -2.000000E+00  0.0</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>         2        0  0.0           1.000000E+00  0.0</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>                    ------------- ------------- ------------</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>SPC FORCE TOTALS:   -2.000000E+00 -1.000000E+00  0.0</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>(for output set)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p><strong><code>FORCE = ALL</code> : les efforts axiaux dans les barreaux.</strong> Un effort positif est une traction, un effort négatif une compression.</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>E L E M E N T   E N G I N E E R I N G   F O R C E S</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>F O R   E L E M E N T   T Y P E   R O D</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a> Element     Axial       Element     Axial       Element     Axial</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    ID       Force          ID       Force          ID       Force</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>       1  0.000000E+00        2 -1.000000E+00        3  2.828427E+00</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>         -------------</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>MAX* :    2.828427E+00</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>MIN* :   -1.000000E+00</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>ABS* :    2.828427E+00</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>*for output set</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>E L E M E N T   E N G I N E E R I N G   F O R C E S</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>F O R   E L E M E N T   T Y P E   R O D</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a> Element     Axial       Element     Axial       Element     Axial</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    ID       Force          ID       Force          ID       Force</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>       1  0.000000E+00        2 -1.000000E+00        3  2.828427E+00</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>         -------------</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>MAX* :    2.828427E+00</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>MIN* :   -1.000000E+00</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>ABS* :    2.828427E+00</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>*for output set</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div id="cell-fig-resultats" class="cell" data-execution_count="25">
 <div class="cell-output cell-output-display">
 <div id="fig-resultats" class="quarto-float quarto-figure quarto-figure-center anchored">

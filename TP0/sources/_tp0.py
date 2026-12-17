@@ -107,16 +107,18 @@ def lignes_ajoutees(k):
 
 
 def format_carte(nom):
-    """Affiche le format d'une carte (champs 1 à 9) et la signification des champs."""
+    """Format d'une carte, comme dans un fichier .dat : virgules entre les champs et
+    lignes de suite en retrait ; puis signification des champs."""
     champs, sens = FORMATS[nom]
-    entete = "| " + " | ".join(str(i + 1) for i in range(len(champs))) + " |"
-    sep = "|" + "|".join(":-:" for _ in champs) + "|"
-    ligne = "| " + " | ".join(f"`{c}`" for c in champs) + " |"
-    print(f"\nFormat de la carte `{nom}` :\n\n{entete}\n{sep}\n{ligne}\n")
+    lignes = " ".join(c if c == "↵" else c + "," for c in champs).split(" ↵ ")
+    lignes = [lignes[0]] + ["    , " + l for l in lignes[1:]]
+    lignes[-1] = lignes[-1].rstrip(",")
+    print(f"\nFormat de la carte `{nom}` :")
+    bloc("\n".join(lignes))
     print("| Champ | Signification |\n|---|---|")
     for c, s in sens.items():
         print(f"| `{c}` | {s} |")
-    print()
+    print('\n: {tbl-colwidths="[25,75]"}\n')
 
 
 def verifier_fichier_depart():
