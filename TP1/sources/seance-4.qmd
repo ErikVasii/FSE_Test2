@@ -265,11 +265,11 @@ Tracez la flèche en fonction du nombre de nœuds, puis concluez :
 On ne connaît pas la solution exacte. L'écart entre deux maillages mesure la sensibilité du résultat à la taille des éléments. Il ne dit rien des autres hypothèses du modèle : liaisons, appuis, charges.
 :::
 
-## Bonus – Une déformée plus naturelle
+## Bonus
 
 Dans les exercices H et I, vous avez normalement bloqué la translation $T_z$ des quatre nœuds intérieurs des plaques. Ces nœuds ne sont reliés qu'à des éléments qui ne reprennent que des translations dans leur plan ; les autres degrés de liberté n'interviennent pas dans le calcul.
 
-La rigidité du modèle ne dépend pas de la valeur choisie pour ces degrés de liberté, mais la déformée, si. Avec $T_z = 0$, les quatre nœuds restent à la même hauteur pendant que le reste de la structure s'affaisse : la déformée n'est pas « naturelle ». De plus, la part du poids des plaques appliquée à ces nœuds passe directement dans les blocages au lieu de charger les poutres : la flèche et les contraintes changent légèrement.
+La rigidité du modèle ne dépend pas de la valeur choisie pour ces degrés de liberté, mais la déformée, si. Avec $T_z = 0$, les quatre nœuds restent à la même hauteur pendant que le reste de la structure s'affaisse : la déformée n'est pas « naturelle ».
 
 Pour y remédier, on peut utiliser des `MPC`. Par exemple, imposez que $T_z$ de chacun des quatre nœuds soit égal à la moyenne des $T_z$ des nœuds situés juste au-dessus et juste au-dessous (dans la direction $y$). Si vous en avez le temps, écrivez ces `MPC`.
 

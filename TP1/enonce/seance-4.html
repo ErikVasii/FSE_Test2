@@ -3106,7 +3106,7 @@ vertical-align: -.125em;
   <li><a href="#procédure-avec-lagent" id="toc-procédure-avec-lagent" class="nav-link" data-scroll-target="#procédure-avec-lagent"><span class="header-section-number">4.5.1</span> Procédure avec l’agent</a></li>
   <li><a href="#comparer-les-trois-maillages" id="toc-comparer-les-trois-maillages" class="nav-link" data-scroll-target="#comparer-les-trois-maillages"><span class="header-section-number">4.5.2</span> Comparer les trois maillages</a></li>
   </ul></li>
-  <li><a href="#bonus-une-déformée-plus-naturelle" id="toc-bonus-une-déformée-plus-naturelle" class="nav-link" data-scroll-target="#bonus-une-déformée-plus-naturelle"><span class="header-section-number">4.6</span> Bonus – Une déformée plus naturelle</a></li>
+  <li><a href="#bonus" id="toc-bonus" class="nav-link" data-scroll-target="#bonus"><span class="header-section-number">4.6</span> Bonus</a></li>
   </ul></li>
   <li><a href="#vérifier-vos-résultats" id="toc-vérifier-vos-résultats" class="nav-link" data-scroll-target="#vérifier-vos-résultats"><span class="header-section-number">5</span> Vérifier vos résultats</a></li>
   <li><a href="#préparer-loral" id="toc-préparer-loral" class="nav-link" data-scroll-target="#préparer-loral"><span class="header-section-number">6</span> Préparer l’oral</a></li>
@@ -3792,10 +3792,10 @@ Un écart, pas une erreur exacte
 </div>
 </section>
 </section>
-<section id="bonus-une-déformée-plus-naturelle" class="level2" data-number="4.6">
-<h2 data-number="4.6" class="anchored" data-anchor-id="bonus-une-déformée-plus-naturelle"><span class="header-section-number">4.6</span> Bonus – Une déformée plus naturelle</h2>
+<section id="bonus" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="bonus"><span class="header-section-number">4.6</span> Bonus</h2>
 <p>Dans les exercices H et I, vous avez normalement bloqué la translation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>z</mi></msub><annotation encoding="application/x-tex">T_z</annotation></semantics></math> des quatre nœuds intérieurs des plaques. Ces nœuds ne sont reliés qu’à des éléments qui ne reprennent que des translations dans leur plan ; les autres degrés de liberté n’interviennent pas dans le calcul.</p>
-<p>La rigidité du modèle ne dépend pas de la valeur choisie pour ces degrés de liberté, mais la déformée, si. Avec <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>z</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T_z = 0</annotation></semantics></math>, les quatre nœuds restent à la même hauteur pendant que le reste de la structure s’affaisse : la déformée n’est pas « naturelle ». De plus, la part du poids des plaques appliquée à ces nœuds passe directement dans les blocages au lieu de charger les poutres : la flèche et les contraintes changent légèrement.</p>
+<p>La rigidité du modèle ne dépend pas de la valeur choisie pour ces degrés de liberté, mais la déformée, si. Avec <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>z</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T_z = 0</annotation></semantics></math>, les quatre nœuds restent à la même hauteur pendant que le reste de la structure s’affaisse : la déformée n’est pas « naturelle ».</p>
 <p>Pour y remédier, on peut utiliser des <code>MPC</code>. Par exemple, imposez que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>z</mi></msub><annotation encoding="application/x-tex">T_z</annotation></semantics></math> de chacun des quatre nœuds soit égal à la moyenne des <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>z</mi></msub><annotation encoding="application/x-tex">T_z</annotation></semantics></math> des nœuds situés juste au-dessus et juste au-dessous (dans la direction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>). Si vous en avez le temps, écrivez ces <code>MPC</code>.</p>
 </section>
 </section>
