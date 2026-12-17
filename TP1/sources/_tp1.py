@@ -127,36 +127,76 @@ def figure_repere_cbar():
     plt.show()
 
 
+def _nombre(v):
+    return f"{abs(v):g}".replace(".", ",")
+
+
+def _poutre_dalles(ax, vals, x0=0, appuis=(True, True)):
+    """Poutre vue de côté et ses dalles (nombre ou fraction) ; flèche verte = vers le haut."""
+    L = 2 * len(vals)
+    ax.add_patch(plt.Rectangle((x0, -0.12), L, 0.12, fc="0.75", ec="0.2"))
+    for x, present in zip((x0, x0 + L), appuis):
+        if present:
+            ax.fill([x, x - 0.16, x + 0.16], [-0.12, -0.42, -0.42], fc="#f0b400", ec="0.2")
+    for k, v in enumerate(vals):
+        x = x0 + 1 + 2 * k
+        if v == 0:
+            ax.text(x, 0.3, "0", ha="center", va="center", color="0.5", fontsize=12)
+            continue
+        c = "#c00000" if v > 0 else "#1a8f3c"
+        ax.add_patch(plt.Rectangle((x - 0.92, 0), 1.84, 0.6, fc="#9dc3e6", ec="0.2"))
+        ax.text(x, 0.3, _nombre(v), ha="center", va="center", fontsize=12)
+        y = (1.5, 0.68) if v > 0 else (0.68, 1.5)
+        ax.annotate("", xy=(x, y[1]), xytext=(x, y[0]), arrowprops=dict(arrowstyle="-|>", color=c, lw=3))
+
+
+def _parties(gauche, droite):
+    """Parties symétrique et antisymétrique, vues de la moitié gauche."""
+    return ([(g + d) / 2 for g, d in zip(gauche, droite)],
+            [(g - d) / 2 for g, d in zip(gauche, droite)])
+
+
 def figure_decomposition(gauche, droite):
-    """Décompose un chargement de dalles, vu de côté, en parties symétrique et antisymétrique.
+    """Décompose un chargement de dalles en parties symétrique et antisymétrique.
 
     gauche et droite : nombre de dalles (côté bogie, près du centre) dans chaque moitié.
     """
-    reel = [gauche[0], gauche[1], droite[1], droite[0]]
-    sym = [(a + b) / 2 for a, b in zip(reel, reel[::-1])]
-    anti = [(a - b) / 2 for a, b in zip(reel, reel[::-1])]
-    nombre = lambda v: f"{abs(v):g}".replace(".", ",")
+    sym, anti = _parties(gauche, droite)
+    lignes = [("Chargement réel", [*gauche, *droite[::-1]]),
+              ("= partie symétrique", [*sym, *sym[::-1]]),
+              ("+ partie antisymétrique", [*anti, *[-a for a in anti[::-1]]])]
     fig, axes = plt.subplots(3, 1, figsize=(8, 6))
-    for ax, titre, vals in zip(axes, ("Chargement réel", "= partie symétrique", "+ partie antisymétrique"),
-                               (reel, sym, anti)):
-        ax.add_patch(plt.Rectangle((0, -0.12), 8, 0.12, fc="0.75", ec="0.2"))
+    for ax, (titre, vals) in zip(axes, lignes):
+        _poutre_dalles(ax, vals)
         ax.plot([4, 4], [-0.55, 2.1], ls="--", color="0.3", lw=1)
-        for x in (0, 8):
-            ax.fill([x, x - 0.16, x + 0.16], [-0.12, -0.42, -0.42], fc="#f0b400", ec="0.2")
-        for k, v in enumerate(vals):
-            x = 1 + 2 * k
-            if v == 0:
-                ax.text(x, 0.3, "0", ha="center", va="center", color="0.5", fontsize=12)
-                continue
-            c = "#c00000" if v > 0 else "#1a8f3c"
-            ax.add_patch(plt.Rectangle((x - 0.92, 0), 1.84, 0.6, fc="#9dc3e6", ec="0.2"))
-            ax.text(x, 0.3, nombre(v), ha="center", va="center", fontsize=12)
-            y = (1.5, 0.68) if v > 0 else (0.68, 1.5)
-            ax.annotate("", xy=(x, y[1]), xytext=(x, y[0]), arrowprops=dict(arrowstyle="-|>", color=c, lw=3))
         ax.text(-0.5, 0.3, titre, ha="right", va="center", fontsize=12)
         ax.set_xlim(-3.6, 8.4); ax.set_ylim(-0.6, 2.2); ax.axis("off")
     axes[0].text(2, 2.0, "gauche", ha="center", fontsize=11, color="0.3")
     axes[0].text(6, 2.0, "droite", ha="center", fontsize=11, color="0.3")
+    fig.tight_layout()
+    plt.show()
+
+
+def figure_combinaison(gauche, droite, moitie):
+    """Une moitié de la structure, obtenue en combinant les deux calculs.
+
+    moitie : "gauche" (sym. + antisym.) ou "droite" (sym. − antisym., dessinée en miroir).
+    """
+    sym, anti = _parties(gauche, droite)
+    a_gauche = moitie == "gauche"
+    sens = 1 if a_gauche else -1
+    total = gauche if a_gauche else droite
+    fig, ax = plt.subplots(figsize=(10.5, 2.5))
+    for k, (titre, vals) in enumerate((("Calcul symétrique", sym), ("Calcul antisymétrique", anti),
+                                       (f"Moitié {moitie}", total))):
+        x0 = 6 * k
+        _poutre_dalles(ax, list(vals)[::sens], x0, (a_gauche, not a_gauche))
+        plan = x0 + 4 if a_gauche else x0
+        ax.plot([plan, plan], [-0.55, 1.75], ls="--", color="0.3", lw=1)
+        ax.text(x0 + 2, 2.1, titre, ha="center", fontsize=12, weight="bold" if k == 2 else "normal")
+    for x, signe in ((5, "+" if a_gauche else "−"), (11, "=")):
+        ax.text(x, 0.3, signe, ha="center", va="center", fontsize=24)
+    ax.set_xlim(-0.5, 16.5); ax.set_ylim(-0.6, 2.4); ax.axis("off")
     fig.tight_layout()
     plt.show()
 

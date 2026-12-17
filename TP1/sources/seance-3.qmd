@@ -208,18 +208,31 @@ $ Calcul antisymétrique (avec les conditions d'antisymétrie)
 LOAD, 320, 1.0, -0.5, 201
 ```
 
-**3. Combiner les résultats.** Les pondérations sont déjà dans les cartes : il ne reste qu'à additionner et à soustraire.
+**3. Obtenir la moitié gauche : sym. + antisym.** Le modèle représente la moitié gauche. On additionne les deux calculs :
 
-| Résultat | Sym. | Antisym. | Gauche : sym. + antisym. | Droite : sym. − antisym. |
-|---|---|---|---|---|
-| Flèche au nœud 24 (mm) | −48,808 | 1,976 | −48,808 + 1,976 = **−46,832** | −48,808 − 1,976 = **−50,784** |
-| Flèche au nœud 27 (mm) | −57,083 | 0 | **−57,083** | **−57,083** |
-| Poutre 15, moment au nœud 21 (kN·m) | 264,01 | −26,48 | 264,01 − 26,48 = **237,53** | 264,01 + 26,48 = **290,49** |
-| Poutre 15, effort tranchant (kN) | −186,70 | 17,57 | −186,70 + 17,57 = **−169,13** | −186,70 − 17,57 = **−204,27** |
+```{python}
+#| label: fig-moitie-gauche
+#| fig-cap: "Moitié gauche = calcul symétrique + calcul antisymétrique (trait pointillé : plan de symétrie)"
+figure_combinaison(gauche=(0, 1), droite=(1, 1), moitie="gauche")
+```
 
-: {tbl-colwidths="[24,12,12,26,26]"}
+On retrouve la moitié sans la dalle n° 1. La même addition s'applique à tous les résultats. Par exemple, pour la flèche au nœud 24 :
 
-**4. Interpréter.** La moitié gauche, sans la dalle n° 1, est moins chargée : sa flèche et ses efforts sont plus petits. Au nœud 27, sur le plan de symétrie, les deux moitiés ont la même flèche. Dans la colonne « Droite », le nœud 24 et la poutre 15 désignent leur image dans l'autre moitié de la structure.
+$$-48{,}808 + 1{,}976 = -46{,}832\ \text{mm}$$
+
+**4. Obtenir la moitié droite : sym. − antisym.** La moitié droite est l'image de la moitié gauche dans un miroir. La partie symétrique y est identique, mais la partie antisymétrique y change de signe. On soustrait donc :
+
+```{python}
+#| label: fig-moitie-droite
+#| fig-cap: "Moitié droite = calcul symétrique − calcul antisymétrique. Les deux calculs sont dessinés en miroir. Soustraire une charge vers le haut revient à ajouter une charge vers le bas."
+figure_combinaison(gauche=(0, 1), droite=(1, 1), moitie="droite")
+```
+
+On retrouve la moitié avec ses deux dalles. Pour l'image du nœud 24, à droite :
+
+$$-48{,}808 - 1{,}976 = -50{,}784\ \text{mm}$$
+
+Faites la même chose avec les **efforts** de chaque poutre : une addition pour la moitié gauche, une soustraction pour la moitié droite.
 
 ## Étape 2 – Contraintes dans chaque moitié
 
