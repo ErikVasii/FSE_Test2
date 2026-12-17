@@ -274,7 +274,3 @@ CBAR, EID, PID, GA, GB, X1, X2, X3,
 - la construction du repère local d'une poutre et son usage pour relâcher des degrés de liberté ;
 - l'effet de chaque défaillance (B, C, D) sur la flèche, et ce qu'il révèle du fonctionnement de la zone 12-13-21-20 ;
 - le rôle des paramètres du modèle, comme `AUTOSPC`.
-
-# Crédits
-
-{{< include _credits.qmd >}}

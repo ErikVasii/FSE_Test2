@@ -291,7 +291,3 @@ Pour y remédier, on peut utiliser des `MPC`. Par exemple, imposez que $T_z$ de 
 - ce qu'un panneau de cisaillement reprend, et ce qu'il ne reprend pas, par rapport à une membrane ;
 - la comparaison des solutions de renforcement : rigidité obtenue, contraintes, masse ajoutée ;
 - votre analyse de convergence : ce que l'agent a fait, et comment vous l'avez vérifié.
-
-# Crédits
-
-{{< include _credits.qmd >}}

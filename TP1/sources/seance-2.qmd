@@ -344,7 +344,3 @@ Calculez ensuite les contraintes avec le chiffrier et complétez votre tableau d
 - vos choix d'orientation et d'excentricité pour les HSS, et leur justification ;
 - les hypothèses de votre vérification au flambement ;
 - le sens physique de l'exercice F, et l'intérêt d'une relation cinématique (`MPC`) pour le modéliser.
-
-# Crédits
-
-{{< include _credits.qmd >}}

@@ -155,7 +155,3 @@ Additionnez ou soustrayez d'abord les **efforts** des deux calculs, poutre par p
 - les conditions de symétrie et d'antisymétrie, et leur sens physique ;
 - le comportement du plan de symétrie dans chacun des cas ;
 - ce que l'on peut superposer (déplacements, efforts) et ce que l'on ne peut pas superposer (contraintes équivalentes).
-
-# Crédits
-
-{{< include _credits.qmd >}}
