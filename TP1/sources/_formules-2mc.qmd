@@ -1,5 +1,7 @@
 **Membrures 2 MC 460 × 77,2** (éléments 15, 16, 21 à 26 et 31 à 34 ; PBAR 11 et 12). Section fermée formée de deux profilés en C :
 
+![](figures/section_2mc.png){width=36% fig-align="center" fig-alt="Section 2 MC 460 : d, b, t et w"}
+
 $$J = \frac{4 A_m^2}{\oint \frac{ds}{t}}
 = \frac{4\,\big[(d - t)(2b - w)\big]^2}{2\left[\dfrac{d - t}{w} + \dfrac{2b - w}{t}\right]},
 \qquad

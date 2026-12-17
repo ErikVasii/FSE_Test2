@@ -1,7 +1,5 @@
 ::: {.callout-note collapse="true"}
 ## Référence : maillage et numérotation (cliquer pour afficher)
 
-```{python}
-figure_maillage(taille=(9, 5.6))
-```
+![](figures/maillage.png){width=85% fig-align="center" fig-alt="Maillage d'une moitié de la structure : numéros des nœuds et des éléments, dimensions en mm"}
 :::

@@ -1,13 +1,9 @@
 ::: {.callout-note collapse="true"}
 ## Référence : conditions aux limites et chargement (cliquer pour afficher)
 
-```{python}
-figure_conditions_limites()
-```
+![](figures/conditions_limites.png){width=80% fig-align="center" fig-alt="Conditions aux limites aux nœuds 11, 14, 27, 33 et 43"}
 
-```{python}
-figure_chargement()
-```
+![](figures/charges_dalles.png){width=75% fig-align="center" fig-alt="Forces verticales dues aux dalles, en kN, aux nœuds 22 à 27 et 30 à 33"}
 
 Chaque dalle pèse 52 kN, répartis sur 4 points (13 kN par point, ou 2 × 6,5 kN là où il n'y a pas de nœud). Les ensembles de charges du fichier de départ sont : `201` pour la dalle côté bogie, `202` pour la dalle près du centre, `203` pour la gravité (poids propre et béton).
 :::

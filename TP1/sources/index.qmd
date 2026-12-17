@@ -18,11 +18,6 @@ format:
     include-after-body: _pied.html
 ---
 
-```{python}
-#| include: false
-from _tp1 import *
-```
-
 ::: {.callout-note}
 ## En bref
 - **Durée** : 4 séances
@@ -64,43 +59,37 @@ La structure utilise quatre types de sections (@fig-sections). Les deux premièr
 
 ![(A) Bogie : deux MC 460 × 86 et deux plaques de recouvrement. (B) 2 MC 460 × 77,2 : deux MC 460 × 77,2 assemblés. (C) HSS, exercice E seulement. (D) Section en I : W 460 × 128 et S 460 × 81.](figures/sections.png){#fig-sections}
 
+La @fig-repere-sections indique la section de chaque poutre, sur la structure complète.
+
+![Section de chaque poutre (vue de dessus de la structure complète). Dans le design étudié, « × ?? » vaut × 77,2 ; « NSM » désigne les poutres remplies de béton.](figures/repere_sections.png){#fig-repere-sections width=80%}
+
 ## Maillage
 
 Grâce au plan de symétrie, on ne modélise que la moitié de la structure. Le maillage est **imposé** (@fig-maillage) : il facilite le déroulement du TP et la correction. Les longueurs $L_1$ et $L_2$ sont données plus bas (données du design étudié).
 
-```{python}
-#| label: fig-maillage
-#| fig-cap: "Maillage imposé d'une moitié de la structure (dimensions en mm). Les numéros d'éléments sont encerclés ; la couleur indique la section (carte PBAR)."
-figure_maillage()
-```
+![Maillage imposé d'une moitié de la structure (dimensions en mm). Les numéros d'éléments sont encerclés. Le nœud 11 est à 480 mm sous l'axe $x$ ($y = -480$ mm).](figures/maillage.png){#fig-maillage width=85%}
 
 ## Conditions aux limites
 
 Les nœuds 11 et 14 sont les appuis de la structure. Les nœuds 27, 33 et 43 sont sur le plan de symétrie (@fig-cl).
 
-```{python}
-#| label: fig-cl
-#| fig-cap: "Conditions aux limites"
-figure_conditions_limites()
-```
+![Conditions aux limites : appuis aux nœuds 11 et 14, symétrie aux nœuds 27, 33 et 43.](figures/conditions_limites.png){#fig-cl width=80%}
 
 ## Chargement
 
 **Dalles de béton.**
 
 - Chaque dalle de béton lourd pèse 52 kN. Ce poids est réparti sur quatre points situés au milieu des côtés de la dalle, soit 13 kN par point.
-- Il n'y a pas de nœud entre les nœuds 25 et 31, ni entre les nœuds 27 et 33. La charge de 13 kN y est donc répartie à parts égales sur les deux nœuds les plus proches (6,5 kN par nœud).
+- Il n'y a pas de nœud entre les nœuds 25 et 31, ni entre les nœuds 27 et 33. La charge de 13 kN y est donc répartie à parts égales sur les deux nœuds les plus proches (6,5 kN par nœud), comme le montre la @fig-chargement.
 - Chaque charge ponctuelle a une excentricité de 157 mm par rapport au centre de la poutre 2 MC 460. On applique donc aussi au nœud un moment équivalent, par exemple $13\ \text{kN} \times 157\ \text{mm} = 2041\ \text{kN·mm}$.
 
 **Masse structurale.** Le poids propre de la structure est calculé par le logiciel à partir de la géométrie des éléments, de la masse volumique du matériau et de l'accélération définie par la carte `GRAV`.
 
-**Masse non structurale.** Les poutres 2 MC 460 de la @fig-chargement sont remplies de béton. En première approximation, ce béton ne participe pas à la rigidité : c'est une charge morte de 2,83 N/mm, transmise par le champ `NSM` de la carte `PBAR`.
+**Masse non structurale.** Les poutres 2 MC 460 grisées sur la @fig-beton sont remplies de béton. En première approximation, ce béton ne participe pas à la rigidité : c'est une charge morte de 2,83 N/mm, transmise par le champ `NSM` de la carte `PBAR`.
 
-```{python}
-#| label: fig-chargement
-#| fig-cap: "Charges dues aux dalles de béton (kN) et poutres remplies de béton"
-figure_chargement()
-```
+![Répartition des charges dues aux dalles de béton (valeurs encadrées, en kN). Les flèches indiquent les nœuds chargés : les forces sont verticales, vers le bas.](figures/charges_dalles.png){#fig-chargement width=75%}
+
+![Poutres remplies de béton (en gris)](figures/poutres_beton.png){#fig-beton width=75%}
 
 ::: {.callout-important}
 ## Valeurs simplifiées imposées

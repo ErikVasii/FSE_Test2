@@ -1,5 +1,7 @@
 **Profilés tubulaires rectangulaires (HSS)** :
 
+![](figures/profil_hss.png){width=24% fig-align="center" fig-alt="Profilé tubulaire rectangulaire et ses axes X et Y"}
+
 | Profilé (mm) | Épaisseur (mm) | Masse (kg/m) | Aire (mm$^2$) | $I_x$ ($10^6$ mm$^4$) | $I_y$ ($10^6$ mm$^4$) | $J$ ($10^3$ mm$^4$) |
 |---|---|---|---|---|---|---|
 | 76 × 51 × 8,0 | 7,95 | 12,6 | 1 600 | 1,02 | 0,527 | 1 270 |

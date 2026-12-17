@@ -1,5 +1,7 @@
 **Profilés en C, MC 460** (hauteur $d$, largeur $b$, épaisseur de semelle $t$, épaisseur d'âme $w$) :
 
+![](figures/profil_mc.png){width=22% fig-align="center" fig-alt="Profilé en C : d, b, t et w"}
+
 | Profilé | Aire (mm$^2$) | $I_x$ ($10^6$ mm$^4$) | $I_y$ ($10^6$ mm$^4$) | $J$ ($10^3$ mm$^4$) | $d$ (mm) | $b$ (mm) | $t$ (mm) | $w$ (mm) |
 |---|---|---|---|---|---|---|---|---|
 | MC 460 × 86 | 11 100 | 283 | 7,45 | 1 190 | 457 | 107 | 15,9 | 17,8 |

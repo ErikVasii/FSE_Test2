@@ -1,8 +1,8 @@
 """Outils pour les pages du TP1 (bouclier anti-radiation).
 
-Les figures du maillage, des conditions limites et du chargement sont tracées
-à partir du fichier distribué aux étudiants : si le fichier change, les figures
-suivent. Les illustrations 3D sont dans figures/ (extraites du syllabus).
+Contient le format des cartes, trois schémas explicatifs et la lecture du .F06
+de démonstration. Les autres figures sont des images, dans figures/ : elles
+viennent du syllabus du TP1 et des diapos « Post-traitement des contraintes ».
 
 Ce fichier est modifiable par l'équipe enseignante. Les pages l'importent avec
 `from _tp1 import *`.
@@ -10,14 +10,11 @@ Ce fichier est modifiable par l'équipe enseignante. Les pages l'importent avec
 import re
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle, Circle, FancyArrowPatch
 
 FICHIER_DEPART = "../fichiers-etudiants/TP1_fichier_depart.dat"
 F06_DEMO = "demo-mystran/TP1_fichier_depart.F06"
-CONSOLE_DEMO = "demo-mystran/console.txt"
 
 ACCENT = "#d95f02"
-GRIS = "0.78"
 BLEU = "#1f5fa8"
 
 # Sections (PID -> libellé, couleur, épaisseur de trait)
@@ -60,249 +57,6 @@ def lire_modele(chemin=FICHIER_DEPART):
 
 
 NOEUDS, BARRES, FORCES = lire_modele()
-X_SYM = max(x for x, _ in NOEUDS.values())          # plan de symétrie
-
-
-# ---------------------------------------------------------------------------
-# Figures du modèle
-# ---------------------------------------------------------------------------
-def _cercle(ax, x, y, txt, couleur="black", taille=8.5):
-    ax.text(x, y, txt, ha="center", va="center", fontsize=taille, color=couleur,
-            bbox=dict(boxstyle="circle,pad=0.25", fc="white", ec=couleur, lw=0.9), zorder=6)
-
-
-def dessiner_maillage(ax=None, taille=(10, 6.2), num_elements=True, num_noeuds=True,
-                      cotes=True, legende=True, noeuds_actifs=(), elements_actifs=(),
-                      gris=False, couleur_active=ACCENT):
-    """Maillage de la demi-structure (vue de dessus), couleurs par section.
-    gris=True : tout en gris, sauf les nœuds et éléments « actifs »."""
-    if ax is None:
-        fig, ax = plt.subplots(figsize=taille)
-    for e, (pid, a, b) in BARRES.items():
-        (x1, y1), (x2, y2) = NOEUDS[a], NOEUDS[b]
-        nom, coul, lw = SECTIONS.get(pid, ("?", "k", 2))
-        actif = e in elements_actifs
-        c = couleur_active if actif else (GRIS if gris else coul)
-        ax.plot([x1, x2], [y1, y2], color=c, lw=lw + (1 if actif else 0),
-                solid_capstyle="butt", zorder=2)
-        if num_elements and (not gris or actif):
-            dx, dy = x2 - x1, y2 - y1
-            L = np.hypot(dx, dy)
-            nx, ny = -dy / L, dx / L
-            _cercle(ax, (x1 + x2) / 2 + 190 * nx, (y1 + y2) / 2 + 190 * ny, str(e),
-                    couleur=c if actif else "black", taille=7.5)
-    for n, (x, y) in NOEUDS.items():
-        actif = n in noeuds_actifs
-        c = couleur_active if actif else (GRIS if gris else "black")
-        ax.plot(x, y, "o", ms=6.5 if actif else 4.5, color=c, zorder=5)
-        if num_noeuds:
-            ax.text(x + 70, y + 90, str(n), fontsize=9, weight="bold", color=c, zorder=6)
-    # ligne de symétrie
-    ymin, ymax = min(y for _, y in NOEUDS.values()), max(y for _, y in NOEUDS.values())
-    ax.plot([X_SYM, X_SYM], [ymin - 300, ymax + 400], ls=(0, (8, 4)), color="0.45", lw=1)
-    ax.text(X_SYM, ymax + 480, "℄", ha="center", fontsize=13, color="0.35")
-    if cotes:
-        yb = ymin - 650
-        xs = sorted({round(x) for x, _ in NOEUDS.values()} - {0})
-        for x in xs:
-            ax.plot([x, x], [yb - 60, yb + 60], color="0.4", lw=0.8)
-            ax.text(x, yb - 230, f"{x}", ha="center", fontsize=8.5, color="0.35")
-        ax.plot([0, X_SYM], [yb, yb], color="0.4", lw=0.8)
-        ax.text(0, yb - 230, "0", ha="center", fontsize=8.5, color="0.35")
-        for y, t in [(NOEUDS[11][1], "−480"), (0, "0"), (NOEUDS[13][1], "915")]:
-            ax.text(-420, y, t, ha="right", va="center", fontsize=8.5, color="0.35")
-        # L1 et L2
-        for (x, n1, n2, t) in [(-250, 13, 14, "$L_1$"), (NOEUDS[21][0] - 330, 21, 23, "$L_2$")]:
-            y1, y2 = NOEUDS[n1][1], NOEUDS[n2][1]
-            ax.annotate("", xy=(x, y2), xytext=(x, y1),
-                        arrowprops=dict(arrowstyle="<->", color="0.35", lw=0.9))
-            ax.text(x - 60, (y1 + y2) / 2, t, ha="right", va="center", fontsize=12, color="0.25")
-    if legende and not gris:
-        vus = {}
-        for pid, a, b in BARRES.values():
-            vus[pid] = SECTIONS[pid]
-        poignees = []
-        for pid, (nom, coul, lw) in sorted(vus.items()):
-            h, = ax.plot([], [], color=coul, lw=lw, label=f"PBAR {pid} : {nom}")
-            poignees.append(h)
-        ax.legend(handles=poignees, loc="upper center", bbox_to_anchor=(0.5, -0.04),
-                  ncol=2, fontsize=8.5, frameon=False)
-    ax.set_aspect("equal")
-    ax.axis("off")
-    ax.set_xlim(-900, X_SYM + 500)
-    return ax
-
-
-def figure_maillage(**kw):
-    dessiner_maillage(**kw)
-    plt.show()
-
-
-def figure_conditions_limites():
-    fig, ax = plt.subplots(figsize=(10, 5.8))
-    dessiner_maillage(ax, num_elements=False, cotes=False, legende=False, gris=True)
-    for n in (11, 14):
-        x, y = NOEUDS[n]
-        ax.plot(x, y, "o", ms=11, mfc="none", mec=ACCENT, mew=2, zorder=7)
-        ax.text(x - 350, y, "$T_z = 0$\n(appui)", ha="right", va="center",
-                color=ACCENT, fontsize=10, weight="bold")
-    for n in (27, 33, 43):
-        x, y = NOEUDS[n]
-        ax.plot(x, y, "s", ms=10, mfc="none", mec=BLEU, mew=2, zorder=7)
-        ax.text(x + 420, y, "$T_x = R_y = R_z = 0$\n(symétrie)", ha="left", va="center",
-                color=BLEU, fontsize=9.5)
-    ax.text(0, NOEUDS[14][1] + 650,
-            "À tous les nœuds : $T_x$, $T_y$ et $R_z$ bloqués (champ PS = 126 des cartes GRID)",
-            fontsize=10, color="0.2")
-    ax.set_xlim(-1900, X_SYM + 2700)
-    plt.show()
-
-
-def figure_chargement():
-    fig, ax = plt.subplots(figsize=(10, 6))
-    dessiner_maillage(ax, num_elements=False, cotes=False, legende=False, gris=True)
-    # poutres avec béton (NSM)
-    for e, (pid, a, b) in BARRES.items():
-        if pid == 12:
-            (x1, y1), (x2, y2) = NOEUDS[a], NOEUDS[b]
-            ax.plot([x1, x2], [y1, y2], color="#9db8d6", lw=9, alpha=0.6, zorder=1,
-                    solid_capstyle="butt")
-    # dalles (contour pointillé) d'après les nœuds chargés
-    ytop, ybot = NOEUDS[24][1], NOEUDS[30][1]
-    for (x0, x1, nom) in [(NOEUDS[22][0], NOEUDS[25][0], "Dalle 1"),
-                          (NOEUDS[25][0], X_SYM, "Dalle 2")]:
-        ax.add_patch(Rectangle((x0 + 60, ybot + 120), x1 - x0 - 120, ytop - ybot - 240,
-                               fill=False, ls="--", ec="0.45", lw=1))
-        ax.text((x0 + x1) / 2, (ytop + ybot) / 2, f"{nom}\n52 kN", ha="center",
-                va="center", fontsize=10, color="0.35")
-    total = {}
-    for sid in (201, 202):
-        for n, f in FORCES.get(sid, {}).items():
-            total[n] = total.get(n, 0) + f
-    for n, f in total.items():
-        x, y = NOEUDS[n]
-        dy = 300 if y > (ytop + ybot) / 2 else -300
-        ax.text(x, y + dy, f"{f/1000:g}", ha="center", va="center", fontsize=9,
-                color=ACCENT, weight="bold",
-                bbox=dict(boxstyle="square,pad=0.25", fc="white", ec=ACCENT, lw=1), zorder=8)
-    ax.plot([], [], color="#9db8d6", lw=9, alpha=0.6, label="Poutres remplies de béton (NSM = 2,83 N/mm)")
-    ax.plot([], [], ls="", marker="s", mfc="white", mec=ACCENT, label="Force verticale au nœud (kN, vers le bas)")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=1, frameon=False, fontsize=9)
-    plt.show()
-
-
-# ---------------------------------------------------------------------------
-# Anatomie du fichier d'instructions du TP1
-# ---------------------------------------------------------------------------
-BLOCS = [  # (titre, marqueur de début dans le fichier, éléments de la figure)
-    ("Executive control", None, "exec"),
-    ("Case control", None, "case"),
-    ("Nœuds", "$ ### NOEUDS ###", "noeuds"),
-    ("Matériau", "$ ### MATERIAUX ###", "tout"),
-    ("Propriétés de section", "$ ### PROPRIETES DE SECTION ###", "tout"),
-    ("Éléments", "$ ### ELEMENTS ###", "tout"),
-    ("Chargement", "$ ### CHARGEMENT ###", "charges"),
-    ("Conditions aux limites", "$ ### CONDITIONS AUX LIMITES ###", "cl"),
-]
-
-
-def _decouper_fichier(chemin=FICHIER_DEPART):
-    lignes = [l.rstrip("\n") for l in open(chemin)]
-    i_cend = next(i for i, l in enumerate(lignes) if l.strip().upper() == "CEND")
-    i_bulk = next(i for i, l in enumerate(lignes) if l.strip().upper().startswith("BEGIN BULK"))
-    i_end = next(i for i, l in enumerate(lignes) if l.strip().upper().startswith("ENDDATA"))
-    debuts = [next(i for i, l in enumerate(lignes) if l.strip() == m) for _, m, _ in BLOCS[2:]]
-    bornes = {0: (0, i_cend + 1), 1: (i_cend + 1, i_bulk)}
-    for k, d in enumerate(debuts):
-        fin = debuts[k + 1] if k + 1 < len(debuts) else i_end
-        bornes[k + 2] = (d, fin)
-    return lignes, bornes, i_bulk, i_end
-
-
-def bloc_fichier(k):
-    """Lignes du bloc k du fichier distribué."""
-    lignes, bornes, _, _ = _decouper_fichier()
-    a, b = bornes[k]
-    return "\n".join(lignes[a:b]).strip("\n")
-
-
-def figure_fichier_tp1(k):
-    """Le fichier entier, replié : le bloc k est déplié et surligné, les autres
-    blocs sont résumés sur une ligne ; à droite, ce que le bloc décrit."""
-    lignes, bornes, i_bulk, i_end = _decouper_fichier()
-    POL = 8.6
-    lc, hl = 0.602 * POL / 72, 1.3 * POL / 72
-    larg = 64
-    a, b = bornes[k]
-    actif = [l for l in lignes[a:b]][:30]
-    rang = []   # (zone, texte, style)
-    for j, (titre, _, _) in enumerate(BLOCS):
-        zone = "exec" if j == 0 else "case" if j == 1 else "bulk"
-        if j == 2:
-            rang.append(("bulk", "BEGIN BULK", "fixe"))
-        if j == k:
-            for l in actif:
-                rang.append((zone, l[:larg], "actif"))
-        else:
-            n = bornes[j][1] - bornes[j][0]
-            rang.append((zone, f"⋯ {titre} ({n} lignes)", "replie"))
-    rang.append(("bulk", "ENDDATA", "fixe"))
-    n_lignes_max = 8 + 30
-    haut = (n_lignes_max + 4) * hl
-    fig = plt.figure(figsize=(larg * lc + 4.6, haut))
-    wf = larg * lc / (larg * lc + 4.6)
-    ax = fig.add_axes([0, 0, wf, 1])
-    ax.set_xlim(0, larg)
-    ax.set_ylim(n_lignes_max + 4, 0)
-    ax.axis("off")
-    fonds = {"exec": "#dbe7f6", "case": "#fbe3d2", "bulk": "#ececec"}
-    y = 0.6
-    zone_prec = None
-    for zone, texte, style in rang:
-        if zone != zone_prec:
-            if zone_prec is not None:
-                y += 0.35
-            zone_prec = zone
-            debut_zone = y
-            # rectangle de zone : on le dessine après coup
-        if style == "actif":
-            ax.add_patch(Rectangle((0.2, y - 0.5), larg - 0.4, 1, fc="#ffd9b8", ec="none", zorder=0.5))
-        ax.text(0.6, y, texte, family="DejaVu Sans Mono", fontsize=POL, va="center",
-                color=ACCENT if style == "actif" else ("0.45" if style == "replie" else "black"),
-                style="italic" if style == "replie" else "normal",
-                weight="bold" if style == "fixe" else "normal")
-        rang_zone = zone
-        y += 1
-        # mémorise l'étendue de la zone
-        fig._zones = getattr(fig, "_zones", {})
-        z0, z1 = fig._zones.get(zone, (debut_zone, y))
-        fig._zones[zone] = (min(z0, debut_zone), y)
-    for zone, (z0, z1) in fig._zones.items():
-        ax.add_patch(Rectangle((0, z0 - 0.6), larg, z1 - z0 + 0.2, fc=fonds[zone], ec="none", zorder=0))
-        ax.text(larg - 0.5, z0 - 0.45, {"exec": "Executive control", "case": "Case control",
-                                         "bulk": "Bulk data"}[zone],
-                ha="right", va="top", fontsize=7.5, style="italic", color="0.4")
-    # croquis à droite
-    ax2 = fig.add_axes([wf + 0.01, 0.12, 1 - wf - 0.02, 0.76])
-    cible = BLOCS[k][2]
-    if cible == "noeuds":
-        dessiner_maillage(ax2, num_elements=False, cotes=False, legende=False, gris=True,
-                          noeuds_actifs=set(NOEUDS))
-    elif cible == "charges":
-        charges = set()
-        for d in FORCES.values():
-            charges |= set(d)
-        dessiner_maillage(ax2, num_elements=False, cotes=False, legende=False, gris=True,
-                          noeuds_actifs=charges, num_noeuds=False)
-    elif cible == "cl":
-        dessiner_maillage(ax2, num_elements=False, cotes=False, legende=False, gris=True,
-                          noeuds_actifs={11, 14, 27, 33, 43})
-    elif cible == "tout":
-        dessiner_maillage(ax2, num_elements=False, num_noeuds=False, cotes=False, legende=False)
-    else:
-        dessiner_maillage(ax2, num_elements=False, num_noeuds=False, cotes=False,
-                          legende=False, gris=True)
-    plt.show()
 
 
 # ---------------------------------------------------------------------------

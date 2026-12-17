@@ -14,7 +14,7 @@ Chaque dossier `TPx/` contient :
 
 - `sources/` : les fichiers Quarto (`.qmd`). **C'est ici qu'on modifie l'énoncé.**
 - `enonce/` : les pages HTML et le PDF générés. Ne les modifiez pas à la main : ils sont remplacés à chaque génération.
-- `fichiers-etudiants/` : les fichiers de départ. `seance-1.qmd` et les suivants affichent des extraits du `.dat` : régénérez l'énoncé si vous le changez.
+- `fichiers-etudiants/` : les fichiers de départ.
 
 ## Lire l'énoncé
 
@@ -44,7 +44,8 @@ Téléchargez le dépôt (**Code → Download ZIP**), extrayez tout le dossier, 
    | `index.qmd` | Présentation et annexes |
    | `seance-1.qmd` à `seance-4.qmd` | Une page par séance |
    | `_profils-*.qmd`, `_formules-*.qmd`, `_ref-*.qmd` | Tableaux, formules et rappels repris dans plusieurs pages |
-   | `_tp1.py` | Code des figures et des extraits de fichiers |
+   | `_tp1.py` | Format des cartes, schémas explicatifs et extraits du `.F06` |
+   | `figures/` | Images tirées du syllabus et des diapos |
    | `_menu.html`, `_pied.html` | Menu et liens « précédent / suivant » |
 
 3. Régénérez l'énoncé :

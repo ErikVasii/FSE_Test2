@@ -76,21 +76,15 @@ Valeurs du design étudié :
 
 ## Étape 1 – Découvrir le fichier de départ
 
-Le fichier de départ modélise le **design original** de la structure. Chaque onglet déplie une partie du fichier ; les autres parties restent repliées sur une ligne. Le croquis montre ce que décrit la partie dépliée.
+Le fichier de départ modélise le **design original** de la structure. Ouvrez-le dans un éditeur de texte et repérez-y chacune des parties ci-dessous. Chaque onglet explique une partie et rappelle le format de ses cartes.
 
 ::: {.panel-tabset}
 
-### Executive control
+### Contrôle
 
 `SOL 101` demande une analyse statique linéaire. `ID` et `TIME` sont des cartes héritées de Nastran ; elles n'ont pas d'effet ici.
 
-```{python}
-figure_fichier_tp1(0)
-```
-
-### Case control
-
-`SPC = 100` et `LOAD = 200` activent les conditions aux limites et le chargement. Les cinq lignes suivantes demandent les résultats à écrire dans le `.F06` :
+Dans le *Case control*, `SPC = 100` et `LOAD = 200` activent les conditions aux limites et le chargement. Les cinq lignes suivantes demandent les résultats à écrire dans le `.F06` :
 
 | Demande | Résultat | En-tête dans le `.F06` de MYSTRAN |
 |---------|----------|-----------------------------------|
@@ -100,17 +94,9 @@ figure_fichier_tp1(0)
 | `ELFORCE = ALL` | Efforts dans les poutres | `ELEMENT ENGINEERING FORCES … BAR` |
 | `STRESS = ALL` | Contraintes dans les poutres | `ELEMENT STRESSES … BAR` |
 
-```{python}
-figure_fichier_tp1(1)
-```
-
 ### Nœuds
 
 Les 20 nœuds du maillage imposé. Le champ `PS = 126` bloque $T_x$, $T_y$ et $R_z$ à tous les nœuds : la structure ne travaille qu'en flexion hors plan et en torsion.
-
-```{python}
-figure_fichier_tp1(2)
-```
 
 ```{python}
 #| output: asis
@@ -122,21 +108,15 @@ format_carte("GRID")
 Une seule carte `MAT1`, sur deux lignes. Notez l'écriture abrégée des puissances de 10 : `200.0+3` signifie $200{,}0 \times 10^3$ et `7.85-9` signifie $7{,}85 \times 10^{-9}$.
 
 ```{python}
-figure_fichier_tp1(3)
-```
-
-```{python}
 #| output: asis
 format_carte("MAT1")
 ```
 
 ### Propriétés de section
 
-Six cartes `PBAR`, une par type de section (voir les couleurs du croquis). Chaque carte s'étend sur trois lignes : propriétés, points de calcul des contraintes, facteur de cisaillement. Le champ `I2` est laissé vide : avec $R_z$ bloqué, la flexion dans le plan 2 n'intervient pas.
+Six cartes `PBAR`, une par type de section (voir la figure). Chaque carte s'étend sur trois lignes : propriétés, points de calcul des contraintes, facteur de cisaillement. Le champ `I2` est laissé vide : avec $R_z$ bloqué, la flexion dans le plan 2 n'intervient pas.
 
-```{python}
-figure_fichier_tp1(4)
-```
+![](figures/repere_sections.png){width=75% fig-align="center" fig-alt="Section de chaque poutre de la structure"}
 
 ```{python}
 #| output: asis
@@ -146,10 +126,6 @@ format_carte("PBAR")
 ### Éléments
 
 Une carte `CBAR` par élément. Les trois derniers champs forment le vecteur d'orientation $\vec{v} = (0, 0, 1)$ : la verticale globale. Il fixe le plan de flexion 1 de chaque poutre (voir l'étape 4).
-
-```{python}
-figure_fichier_tp1(5)
-```
 
 ```{python}
 #| output: asis
@@ -165,9 +141,7 @@ Trois ensembles de charges, combinés par la carte `LOAD` :
 - `SID = 203` : la gravité (`GRAV`), appliquée à la masse des poutres et au béton (`NSM`) ;
 - `LOAD, 200, …` : l'ensemble 200 active les trois à la fois. C'est lui qu'appelle `LOAD = 200`.
 
-```{python}
-figure_fichier_tp1(6)
-```
+![](figures/charges_dalles.png){width=70% fig-align="center" fig-alt="Forces verticales dues aux dalles, en kN"}
 
 ```{python}
 #| output: asis
@@ -181,9 +155,7 @@ format_carte("LOAD")
 
 `SPC1, 100, 156, …` impose la symétrie aux nœuds 27, 33 et 43 ; `SPC1, 100, 3, …` bloque la translation verticale des appuis 11 et 14. `PARAM, AUTOSPC, YES` demande au logiciel de bloquer automatiquement les degrés de liberté sans rigidité.
 
-```{python}
-figure_fichier_tp1(7)
-```
+![](figures/conditions_limites.png){width=75% fig-align="center" fig-alt="Conditions aux limites"}
 
 ```{python}
 #| output: asis
@@ -233,7 +205,15 @@ Les extraits ci-dessous proviennent d'une exécution de MYSTRAN sur le fichier d
 bloc(extrait_deplacements(20))
 ```
 
-**Efforts dans les poutres.** Moments de flexion aux extrémités A et B, effort tranchant et couple de torsion, dans le repère local de chaque élément.
+**Efforts dans les poutres.** Moments de flexion aux extrémités A et B, effort tranchant et couple de torsion, dans le repère local de chaque élément (@fig-efforts).
+
+::: {#fig-efforts layout-ncol=2}
+![Plan 1](figures/efforts_plan1.png){#fig-efforts-1}
+
+![Plan 2](figures/efforts_plan2.png){#fig-efforts-2}
+
+Convention de signe des efforts aux extrémités d'un élément `CBAR`
+:::
 
 ```{python}
 #| output: asis

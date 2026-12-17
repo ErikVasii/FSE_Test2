@@ -90,9 +90,17 @@ Valeurs du design étudié :
 
 Le calcul éléments finis donne les déplacements aux nœuds. Pour remonter aux contraintes, le logiciel fait une étape de post-traitement (*stress recovery*). Pour chaque élément `CBAR`, il calcule les efforts aux extrémités, puis applique les formules de la résistance des matériaux :
 
-- **Contraintes normales** (effort axial et flexion) : calculées aux 4 points `C`, `D`, `E` et `F` de la carte `PBAR`, et rapportées dans le tableau des contraintes :
+- **Contraintes normales** (effort axial et flexion) : calculées aux 4 points `C`, `D`, `E` et `F` de la carte `PBAR` (@fig-points), et rapportées dans le tableau des contraintes :
   $$\sigma_{xx} = \frac{F_x}{A} - \frac{M_z\,y}{I_z} - \frac{M_y\,z}{I_y}$$
 - **Torsion et effort tranchant** : **pas calculés**. Ces contraintes dépendent de la forme exacte de la section, que le logiciel ne connaît pas : il ne dispose que de `A`, `I1`, `I2` et `J`. C'est à vous de les calculer à partir des efforts du `.F06`.
+
+::: {#fig-points layout="[78,22]"}
+![Élément et repère local](figures/poutre_points.png){#fig-points-a}
+
+![Section](figures/points_section.png){#fig-points-b}
+
+Points de calcul des contraintes (en rouge). Aux quatre coins de la section, ils captent le maximum de la flexion.
+:::
 
 Le tableau des contraintes du `.F06` a la forme suivante (extrait pour le design original). Il donne les contraintes normales aux points `C` (`SA1`, `SB1`) et `D` (`SA2`, `SB2`) définis dans la carte `PBAR`, aux extrémités A et B.
 
@@ -108,7 +116,9 @@ L'aide au calcul et le chiffrier des contraintes utilisent les noms de Nastran. 
 
 ### Où chercher le maximum
 
-Dans notre modèle, $T_x$, $T_y$ et $R_z$ sont bloqués partout. Les poutres ne subissent donc qu'un moment de flexion (deux pour les HSS de l'exercice E), un effort tranchant et un couple de torsion. Pour ce chargement, les contraintes sont maximales soit sur les **fibres extérieures** (semelles), soit sur la **fibre neutre** (âme). Il suffit d'évaluer ces deux familles de points.
+Dans notre modèle, $T_x$, $T_y$ et $R_z$ sont bloqués partout. Les poutres ne subissent donc qu'un moment de flexion (deux pour les HSS de l'exercice E), un effort tranchant et un couple de torsion. Pour ce chargement, les contraintes sont maximales soit sur les **fibres extérieures** (semelles), soit sur la **fibre neutre** (âme). Il suffit d'évaluer ces deux familles de points (@fig-critiques).
+
+![Points les plus sollicités (étoiles) : sur la fibre extérieure et sur la fibre neutre](figures/points_critiques.png){#fig-critiques width=45%}
 
 ### Les formules utiles
 
@@ -118,9 +128,33 @@ Dans notre modèle, $T_x$, $T_y$ et $R_z$ sont bloqués partout. Les poutres ne 
 |---|---|
 | $\tau_{x\theta} = \dfrac{T}{2\,A_m\,t}$, avec $A_m$ l'aire enfermée par la ligne moyenne | $\tau_{x\theta} = \dfrac{T\,t}{J}$ |
 
-où $t$ est l'épaisseur à l'endroit où l'on évalue la contrainte.
+où $t$ est l'épaisseur à l'endroit où l'on évalue la contrainte : $t_s$ dans la semelle, $t_a$ dans l'âme (@fig-torsion).
 
-**Effort tranchant**, dans la semelle ($\tau_{xz}$) et dans l'âme ($\tau_{xy}$) : $\tau = \dfrac{V\,Q}{I_z\,t}$, avec $Q$ le premier moment de section et $t$ l'épaisseur totale coupée.
+::: {#fig-torsion layout-ncol=2}
+![Section fermée](figures/torsion_fermee.png){#fig-torsion-f}
+
+![Section ouverte](figures/torsion_ouverte.png){#fig-torsion-o}
+
+Flux de cisaillement dû au couple de torsion. L'aire $\bar{A}$ de la figure est notée $A_m$ dans le texte.
+:::
+
+**Effort tranchant**, dans la semelle ($\tau_{xz}$) et dans l'âme ($\tau_{xy}$) : $\tau = \dfrac{V\,Q}{I_z\,t}$, avec $Q$ le premier moment de section et $t$ l'épaisseur totale coupée. La @fig-q montre les aires qui entrent dans le calcul de $Q$.
+
+::: {#fig-q layout-ncol=3}
+![Bogie, semelle](figures/q_bogie_semelle.png){#fig-q-bs}
+
+![2 MC 460 et HSS, semelle](figures/q_2mc_semelle.png){#fig-q-ms}
+
+![S 460 et W 460, semelle](figures/q_i_semelle.png){#fig-q-is}
+
+![Bogie, âme](figures/q_bogie_ame.png){#fig-q-ba}
+
+![2 MC 460 et HSS, âme](figures/q_2mc_ame.png){#fig-q-ma}
+
+![S 460 et W 460, âme](figures/q_i_ame.png){#fig-q-ia}
+
+Aires (en couleur) utilisées pour calculer $Q$ dans la semelle et dans l'âme
+:::
 
 | Section | $Q_\text{semelle}$ | $t_\text{semelle}$ | $Q_\text{âme}$ | $t_\text{âme}$ |
 |---|---|---|---|---|
@@ -181,7 +215,7 @@ Tenez à jour un tableau, une ligne par exercice, jusqu'à la fin du TP1. Il vou
 
 L'idée est de créer l'équivalent d'une section « fermée », qui devrait offrir une grande rigidité en torsion (@fig-hss).
 
-![Ajout de HSS pour augmenter la rigidité en torsion de la zone délimitée par les nœuds 12, 13, 20 et 21.](figures/hss.png){#fig-hss width=80%}
+![Ajout de HSS pour augmenter la rigidité en torsion de la zone délimitée par les nœuds 12, 13, 20 et 21. Ici, « X ?? » vaut × 77,2.](figures/hss.png){#fig-hss width=80%}
 
 Repartez de la configuration initiale et apportez les modifications suivantes :
 
