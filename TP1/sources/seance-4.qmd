@@ -186,8 +186,6 @@ Partez de votre exercice J, une fois validé. On compare trois maillages. À cha
 | M2 | 2 | 6 × 4 |
 | M3 | 4 | 12 × 8 |
 
-Avant de commencer, **prédisez** : la flèche au nœud 27 va-t-elle augmenter, diminuer ou rester stable ?
-
 ### Procédure avec l'agent
 
 **1. Donnez le contexte.** Placez `TP1_J.dat` dans un nouveau dossier. Ajoutez-y un fichier `AGENTS.md` qui contient :
@@ -258,6 +256,7 @@ où $u_i$ est la flèche au nœud 27 obtenue avec le maillage $i$. Remplissez le
 
 Tracez la flèche en fonction du nombre de nœuds, puis concluez :
 
+- Notez dans quel sens la flèche varie quand on raffine le maillage.
 - Pour ce TP, on considère que la flèche a convergé si l'écart entre M2 et M3 est inférieur à **1 %**.
 - Si l'écart ne diminue pas, ou s'il reste élevé, cherchez d'abord une erreur dans les modèles raffinés avant de raffiner davantage.
 
