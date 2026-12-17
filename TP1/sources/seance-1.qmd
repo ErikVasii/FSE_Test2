@@ -46,7 +46,7 @@ from _tp1 import *
 
 On étudie le bouclier anti-radiation présenté dans la [page du TP1](index.html) : géométrie, sections, conditions aux limites et chargement. Cette séance commence par le modèle du design étudié (exercice A), appelé ensuite « configuration initiale ».
 
-On étudie ensuite trois défaillances de la jonction entre les poutres 15 et 2, au nœud 13 (exercices B à D). Ces situations pourraient survenir si les deux poutres étaient boulonnées et que le joint perdait de son efficacité (@fig-photos et @fig-joint). Ce sont parmi les pires scénarios : cette zone est la plus sollicitée de la structure, à la fois en flexion et en torsion.
+On étudie ensuite trois défaillances de la jonction entre les poutres 15 et 2, au nœud 13 (exercices B à D). Ces situations pourraient survenir si les deux poutres étaient boulonnées et que le joint perdait de son efficacité (@fig-photos et @fig-joint).
 
 Cette séance porte sur les déplacements. Les contraintes seront calculées à la [séance 2](seance-2.html), une fois la théorie vue en cours.
 

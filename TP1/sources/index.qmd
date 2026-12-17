@@ -138,7 +138,7 @@ Le TP se déroule sur 4 séances. Chaque séance répond à une question et a sa
 Pour tous les exercices, contrôlez au minimum :
 
 - **L'équilibre global** : la somme des réactions verticales (`SPC FORCES`) doit équilibrer le poids total appliqué à la demi-structure. Les charges appliquées sont listées dans le tableau `APPLIED FORCES` (demandé par `OLOAD = ALL`).
-- **La déformée** : le déplacement vertical maximal doit être au nœud 27, le plus éloigné des appuis. Son ordre de grandeur doit rester plausible pour une structure de 13 m.
+- **La déformée** : son allure doit être cohérente avec les appuis et le chargement, et son ordre de grandeur plausible pour une structure de 13 m.
 - **La cohérence entre exercices** : une structure défaillante doit se déformer davantage que la structure saine, une structure renforcée moins.
 
 # Préparer l'oral
