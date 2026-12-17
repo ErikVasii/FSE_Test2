@@ -95,25 +95,47 @@ Pour un plan de symétrie perpendiculaire à l'axe $x$ :
 
 Rappel : dans notre modèle, $T_x$, $T_y$ et $R_z$ sont déjà bloqués partout (champ `PS = 126`).
 
-### La démarche systématique
+### Vue d'ensemble
 
-1. Identifiez **toutes** les charges qui agissent sur **toute** la structure, dans le cas de l'exercice G : dalles, gravité, béton.
-2. Décomposez chaque charge en une partie symétrique et une partie antisymétrique, applicables sur votre demi-maillage. Les ensembles de charges du fichier (`201`, `202`, `203`) sont vos briques de base. La @fig-decomposition-g et la @fig-decomposition-d montrent cette décomposition.
-3. Calculez la réponse de la demi-structure pour chaque cas.
-4. Additionnez les résultats, avec les pondérations appropriées, pour obtenir la réponse dans chaque moitié de la structure.
+1. **Compter** les charges à gauche et à droite du plan de symétrie.
+2. **Séparer** chaque charge en une partie symétrique et une partie antisymétrique : on obtient les pondérations.
+3. **Écrire** une carte `LOAD` par partie, et lancer **deux calculs**.
+4. **Combiner** les résultats des deux calculs : leur somme donne une moitié de la structure, leur différence donne l'autre.
+
+### Trouver les pondérations
+
+**Compter.** Le fichier de départ ne contient que la moitié gauche de la structure. Chaque ensemble de charges correspond à une position dans cette moitié : `201` pour la dalle côté bogie, `202` pour la dalle près du centre, `203` pour la gravité (poids propre et béton). Chaque position a son image de l'autre côté du plan de symétrie.
+
+Pour chaque ensemble, comptez combien de fois la charge est présente à gauche ($n_G$) et à droite ($n_D$), dans le chargement de l'exercice G. Une position sans dalle compte pour 0 ; deux dalles empilées comptent pour 2.
+
+**Séparer.** Les pondérations de chaque ensemble sont alors :
+
+$$a_\text{sym} = \frac{n_G + n_D}{2} \qquad\qquad a_\text{antisym} = \frac{n_G - n_D}{2}$$
+
+La partie symétrique est la moyenne des deux côtés. La partie antisymétrique est l'écart à cette moyenne. Remplissez ce tableau :
+
+| Ensemble | $n_G$ | $n_D$ | $a_\text{sym}$ | $a_\text{antisym}$ |
+|---|---|---|---|---|
+| `201` : dalle côté bogie | | | | |
+| `202` : dalle près du centre | | | | |
+| `203` : gravité | | | | |
+
+: {tbl-colwidths="[40,15,15,15,15]"}
+
+**Vérifier.** Pour chaque ensemble, $a_\text{sym} + a_\text{antisym}$ doit redonner $n_G$, et $a_\text{sym} - a_\text{antisym}$ doit redonner $n_D$. Sinon, corrigez avant de lancer un calcul.
+
+La @fig-decomposition-g et la @fig-decomposition-d montrent la même décomposition, dalle par dalle. Les cas symétriques (« Sym. ») vont tous dans le premier calcul, et les cas antisymétriques (« ASym. ») dans le second.
 
 ![Décomposition pour la moitié à trois dalles (accolade, à gauche). « Sym. » : cas symétrique ; « ASym. » : cas antisymétrique.](figures/decomposition_gauche.png){#fig-decomposition-g width=95%}
 
 ![Décomposition pour la moitié à une dalle : on regarde la structure de l'autre côté, pour que cette moitié coïncide avec la moitié maillée](figures/decomposition_droite.png){#fig-decomposition-d width=95%}
 
-Chaque dalle isolée est la demi-somme d'un cas symétrique et d'un cas antisymétrique, comme $0{,}5 \times \text{LC1} + 0{,}5 \times \text{LC2}$ sur la @fig-decomposition-g. À vous de trouver la combinaison complète pour chaque moitié.
-
 ### Deux calculs
 
 L'exercice demande deux ensembles de conditions aux limites : symétrie et antisymétrie. Or MYSTRAN n'en accepte qu'**un seul par calcul**. On fait donc deux calculs, puis on combine leurs résultats dans un tableur :
 
-1. **Calcul symétrique** : conditions de symétrie (`SPC = 100`), et une carte `LOAD` qui combine, avec vos pondérations, la partie symétrique de toutes les charges.
-2. **Calcul antisymétrique** : un nouvel ensemble de conditions aux limites qui impose l'antisymétrie sur le plan (et garde les appuis 11 et 14), et une carte `LOAD` qui combine la partie antisymétrique des charges.
+1. **Calcul symétrique** : conditions de symétrie (`SPC = 100`), et une carte `LOAD` avec vos pondérations $a_\text{sym}$.
+2. **Calcul antisymétrique** : un nouvel ensemble de conditions aux limites qui impose l'antisymétrie sur le plan (et garde les appuis 11 et 14), et une carte `LOAD` avec vos pondérations $a_\text{antisym}$.
 
 La carte `LOAD` permet de pondérer les ensembles de charges existants sans les réécrire.
 
@@ -122,13 +144,14 @@ La carte `LOAD` permet de pondérer les ensembles de charges existants sans les 
 format_carte("LOAD")
 ```
 
-Par exemple, la carte suivante crée l'ensemble 210, égal à $a$ fois l'ensemble 201 plus $b$ fois l'ensemble 202. Les pondérations $a$ et $b$, à remplacer par des réels, viennent de votre décomposition :
+Dans chaque carte, `Li` est le numéro d'un ensemble (`201`, `202`, `203`) et `Si` sa pondération, écrite avec un point décimal. Prenez `S = 1.0`, et omettez les ensembles dont la pondération est nulle. Choisissez un nouveau numéro `SID` pour chaque carte.
 
-```default
-LOAD, 210, 1.0, a, 201, b, 202
-```
+Dans le *case control* de chaque fichier, activez le bon couple :
 
-N'oubliez pas d'activer cet ensemble dans le *case control* (`LOAD = 210`), ainsi que les bonnes conditions aux limites (`SPC`).
+| Fichier | `LOAD` | `SPC` |
+|---|---|---|
+| Calcul symétrique | Carte `LOAD` avec les $a_\text{sym}$ | Symétrie |
+| Calcul antisymétrique | Carte `LOAD` avec les $a_\text{antisym}$ | Antisymétrie |
 
 ### Combiner les résultats
 
@@ -136,9 +159,9 @@ N'oubliez pas d'activer cet ensemble dans le *case control* (`LOAD = 210`), ains
 
 $$R = \sum_i a_i\,R_i$$
 
-où $R_i$ est un résultat du cas $i$ (déplacement, réaction ou effort) et $a_i$ sa pondération. Certains logiciels font cette somme eux-mêmes : c'est le rôle de la commande `SUBCOM` de Nastran. MYSTRAN ne l'a pas, donc vous la faites vous-mêmes.
+où $R_i$ est un résultat du cas $i$ (déplacement, réaction ou effort) et $a_i$ sa pondération. Ce qui est vrai pour les charges l'est donc aussi pour les résultats. Certains logiciels font cette somme eux-mêmes : c'est le rôle de la commande `SUBCOM` de Nastran. MYSTRAN ne l'a pas, donc vous la faites vous-mêmes.
 
-**Dans notre cas.** Vos pondérations sont déjà dans les cartes `LOAD`. Il ne reste que deux résultats à combiner, avec les coefficients $+1$ et $-1$ :
+**Dans notre cas.** Vos pondérations sont déjà dans les cartes `LOAD` : ne les appliquez pas une deuxième fois. Il ne reste que deux résultats à combiner, avec les coefficients $+1$ et $-1$. Ce sont les mêmes relations que pour $n_G$ et $n_D$ :
 
 $$R_\text{3 dalles} = R_\text{sym} + R_\text{antisym} \qquad\qquad R_\text{1 dalle} = R_\text{sym} - R_\text{antisym}$$
 
