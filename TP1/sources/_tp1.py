@@ -1,6 +1,7 @@
 """Outils pour les pages du TP1 (bouclier anti-radiation).
 
-Contient le format des cartes, le schéma du repère local et la lecture du .F06
+Contient le format des cartes, deux schémas (repère local, décomposition d'un
+chargement) et la lecture du .F06
 de démonstration. Les autres figures sont des images, dans figures/ : elles
 viennent du syllabus, des présentations des séances 1 à 4 et des diapos
 « Post-traitement des contraintes » du TP1.
@@ -123,6 +124,40 @@ def figure_repere_cbar():
     ax.text(O[0] - 0.1, O[1] - 0.35, "repère global", fontsize=9, color="0.4")
     ax.set_xlim(-2.2, 4.8); ax.set_ylim(-1.5, 2.3)
     ax.set_aspect("equal"); ax.axis("off")
+    plt.show()
+
+
+def figure_decomposition(gauche, droite):
+    """Décompose un chargement de dalles, vu de côté, en parties symétrique et antisymétrique.
+
+    gauche et droite : nombre de dalles (côté bogie, près du centre) dans chaque moitié.
+    """
+    reel = [gauche[0], gauche[1], droite[1], droite[0]]
+    sym = [(a + b) / 2 for a, b in zip(reel, reel[::-1])]
+    anti = [(a - b) / 2 for a, b in zip(reel, reel[::-1])]
+    nombre = lambda v: f"{abs(v):g}".replace(".", ",")
+    fig, axes = plt.subplots(3, 1, figsize=(8, 6))
+    for ax, titre, vals in zip(axes, ("Chargement réel", "= partie symétrique", "+ partie antisymétrique"),
+                               (reel, sym, anti)):
+        ax.add_patch(plt.Rectangle((0, -0.12), 8, 0.12, fc="0.75", ec="0.2"))
+        ax.plot([4, 4], [-0.55, 2.1], ls="--", color="0.3", lw=1)
+        for x in (0, 8):
+            ax.fill([x, x - 0.16, x + 0.16], [-0.12, -0.42, -0.42], fc="#f0b400", ec="0.2")
+        for k, v in enumerate(vals):
+            x = 1 + 2 * k
+            if v == 0:
+                ax.text(x, 0.3, "0", ha="center", va="center", color="0.5", fontsize=12)
+                continue
+            c = "#c00000" if v > 0 else "#1a8f3c"
+            ax.add_patch(plt.Rectangle((x - 0.92, 0), 1.84, 0.6, fc="#9dc3e6", ec="0.2"))
+            ax.text(x, 0.3, nombre(v), ha="center", va="center", fontsize=12)
+            y = (1.5, 0.68) if v > 0 else (0.68, 1.5)
+            ax.annotate("", xy=(x, y[1]), xytext=(x, y[0]), arrowprops=dict(arrowstyle="-|>", color=c, lw=3))
+        ax.text(-0.5, 0.3, titre, ha="right", va="center", fontsize=12)
+        ax.set_xlim(-3.6, 8.4); ax.set_ylim(-0.6, 2.2); ax.axis("off")
+    axes[0].text(2, 2.0, "gauche", ha="center", fontsize=11, color="0.3")
+    axes[0].text(6, 2.0, "droite", ha="center", fontsize=11, color="0.3")
+    fig.tight_layout()
     plt.show()
 
 

@@ -102,6 +102,8 @@ Rappel : dans notre modèle, $T_x$, $T_y$ et $R_z$ sont déjà bloqués partout 
 3. **Écrire** une carte `LOAD` par partie, et lancer **deux calculs**.
 4. **Combiner** les résultats des deux calculs : leur somme donne une moitié de la structure, leur différence donne l'autre.
 
+Chaque étape est détaillée ci-dessous, puis appliquée à un [exemple complet](#exemple-complet).
+
 ### Trouver les pondérations
 
 **Compter.** Le fichier de départ ne contient que la moitié gauche de la structure. Chaque ensemble de charges correspond à une position dans cette moitié : `201` pour la dalle côté bogie, `202` pour la dalle près du centre, `203` pour la gravité (poids propre et béton). Chaque position a son image de l'autre côté du plan de symétrie.
@@ -174,18 +176,50 @@ La partie symétrique est la même dans les deux moitiés. La partie antisymétr
 3. Dans une quatrième feuille, soustrayez-les : c'est la moitié à une dalle.
 4. Faites de même avec les déplacements.
 
-Voici un exemple pour une poutre, avec des **valeurs fictives** :
+### Exemple complet : la dalle n° 1 est retirée {#exemple-complet}
 
-| Résultat | Symétrique | Antisymétrique | 3 dalles (somme) | 1 dalle (différence) |
+Voici toute la méthode sur un **autre chargement** que celui de l'exercice G : on enlève la dalle n° 1, et les trois autres dalles restent en place. Les résultats sont ceux de MYSTRAN pour le **design original** ; les vôtres seront différents.
+
+**1. Compter et séparer.** À gauche, la position côté bogie est vide. Toutes les autres positions portent une dalle.
+
+| Ensemble | $n_G$ | $n_D$ | $a_\text{sym} = \frac{n_G + n_D}{2}$ | $a_\text{antisym} = \frac{n_G - n_D}{2}$ |
 |---|---|---|---|---|
-| Moment à l'extrémité A (kN·m) | −100 | −20 | −120 | −80 |
-| Moment à l'extrémité B (kN·m) | 150 | 30 | 180 | 120 |
-| Effort tranchant (kN) | −80 | 10 | −70 | −90 |
-| Couple de torsion (kN·m) | −60 | −15 | −75 | −45 |
+| `201` : dalle côté bogie | 0 | 1 | (0 + 1)/2 = **0,5** | (0 − 1)/2 = **−0,5** |
+| `202` : dalle près du centre | 1 | 1 | (1 + 1)/2 = **1** | (1 − 1)/2 = **0** |
+| `203` : gravité | 1 | 1 | (1 + 1)/2 = **1** | (1 − 1)/2 = **0** |
 
-: {tbl-colwidths="[32,17,17,17,17]"}
+: {tbl-colwidths="[32,8,8,26,26]"}
 
-La moitié la plus chargée n'a donc pas forcément le plus grand effort partout : dans cet exemple, l'effort tranchant est plus grand du côté à une dalle. Calculez les contraintes dans les deux moitiés.
+```{python}
+#| label: fig-exemple
+#| fig-cap: "Exemple : dalle n° 1 retirée. Chaque nombre est la fraction de dalle appliquée à cette position. Flèche rouge : charge vers le bas ; flèche verte : charge vers le haut (pondération négative)."
+figure_decomposition(gauche=(0, 1), droite=(1, 1))
+```
+
+Additionnez les deux parties, position par position, sur la @fig-exemple : on retrouve bien 0, 1, 1, 1. Par exemple, côté bogie : $0{,}5 - 0{,}5 = 0$ à gauche, et $0{,}5 + 0{,}5 = 1$ à droite.
+
+**2. Écrire les deux calculs.** La gravité et la dalle près du centre n'ont pas de partie antisymétrique : elles n'apparaissent que dans la première carte.
+
+```default
+$ Calcul symétrique (avec les conditions de symétrie)
+LOAD, 310, 1.0, 0.5, 201, 1.0, 202, 1.0, 203
+
+$ Calcul antisymétrique (avec les conditions d'antisymétrie)
+LOAD, 320, 1.0, -0.5, 201
+```
+
+**3. Combiner les résultats.** Les pondérations sont déjà dans les cartes : il ne reste qu'à additionner et à soustraire.
+
+| Résultat | Sym. | Antisym. | Gauche : sym. + antisym. | Droite : sym. − antisym. |
+|---|---|---|---|---|
+| Flèche au nœud 24 (mm) | −48,808 | 1,976 | −48,808 + 1,976 = **−46,832** | −48,808 − 1,976 = **−50,784** |
+| Flèche au nœud 27 (mm) | −57,083 | 0 | **−57,083** | **−57,083** |
+| Poutre 15, moment au nœud 21 (kN·m) | 264,01 | −26,48 | 264,01 − 26,48 = **237,53** | 264,01 + 26,48 = **290,49** |
+| Poutre 15, effort tranchant (kN) | −186,70 | 17,57 | −186,70 + 17,57 = **−169,13** | −186,70 − 17,57 = **−204,27** |
+
+: {tbl-colwidths="[24,12,12,26,26]"}
+
+**4. Interpréter.** La moitié gauche, sans la dalle n° 1, est moins chargée : sa flèche et ses efforts sont plus petits. Au nœud 27, sur le plan de symétrie, les deux moitiés ont la même flèche. Dans la colonne « Droite », le nœud 24 et la poutre 15 désignent leur image dans l'autre moitié de la structure.
 
 ## Étape 2 – Contraintes dans chaque moitié
 
