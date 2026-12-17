@@ -65,14 +65,14 @@ def abaisser_titres(texte):
 
 
 def pdf():
-    """Réunit les cinq pages dans un fichier temporaire, puis le convertit en PDF."""
+    """Réunit les pages dans un fichier temporaire, puis le convertit en PDF."""
     morceaux = [ENTETE_PDF]
     for nom in PAGES:
         _, entete, corps = (ICI / f"{nom}.qmd").read_text(encoding="utf-8").split("---\n", 2)
-        titre = re.search(r'(?m)^title: "(.*)"', entete).group(1).replace("TP1 – ", "")
+        titre = re.search(r'(?m)^title: "(.*)"', entete).group(1).split(" – ", 1)[-1]
         if nom == "index":
             titre = "Présentation"
-        corps = re.sub(r"\((index|seance-\d)\.html\)", r"(#sec-\1)", corps)
+        corps = re.sub(rf"\(({'|'.join(PAGES)})\.html\)", r"(#sec-\1)", corps)
         corps = re.sub(r'(?ms)^# Crédits\n.*', "", corps)
         morceaux.append(f"\n\n{{{{< pagebreak >}}}}\n\n# {titre} {{#sec-{nom}}}\n\n" + abaisser_titres(corps))
     morceaux.append("\n\n# Crédits {.unnumbered}\n\n{{< include _credits.qmd >}}\n")

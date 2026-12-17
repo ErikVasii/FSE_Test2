@@ -1,0 +1,94 @@
+---
+title: "TP0 – Exercice : treillis à six barreaux"
+subtitle: "MEC8470 – Éléments finis en mécanique du solide"
+lang: fr
+date: last-modified
+date-format: "YYYY/MM/DD"
+number-sections: true
+toc: true
+execute:
+  echo: false
+format:
+  html:
+    embed-resources: true
+    html-math-method: mathml
+    code-copy: true
+    include-before-body: _menu.html
+    include-after-body: _pied.html
+---
+
+```{python}
+#| include: false
+from _tp0 import *
+```
+
+::: {.callout-note}
+## En bref
+- **But** : écrire votre premier fichier d'instructions, le calculer et vérifier les résultats
+- **Point de départ** : `TP0_fichier_depart.dat`, expliqué dans la [démonstration](demonstration.html)
+- **Logiciel** : MYSTRAN
+:::
+
+# Données
+
+Treillis étudié, présenté dans la [mise en situation](index.html) :
+
+```{python}
+figure_exercice(taille=(5.5, 3.3))
+```
+
+{{< include _exercice-donnees.qmd >}}
+
+# Démarche
+
+## Étape 1 – Écrire le fichier d'instructions de l'exercice
+
+En partant de `TP0_fichier_depart.dat`, écrivez le fichier d'instructions du treillis étudié. Convertissez toutes les données dans le système {N, mm, s} avant de les saisir.
+
+Respectez les règles de syntaxe suivantes :
+
+- Respectez scrupuleusement la syntaxe de la documentation (virgules, passages à la ligne, etc.).
+- Si un champ n'est pas nécessaire, laissez l'espace entre les virgules vide : MYSTRAN prend alors la valeur par défaut.
+- Chaque champ attend un entier, un réel ou une chaîne de caractères. **Les réels doivent contenir un point décimal** : écrivez `10.0` et non `10`.
+- Pas d'espace au milieu d'un champ, pas de tabulation.
+- Chaque nœud (élément, propriété…) doit avoir un identifiant unique.
+- Si MYSTRAN refuse votre fichier, lisez les messages d'erreur dans le `.F06` et le `.ERR` : ils indiquent la carte en cause.
+
+## Étape 2 – Calculer et relever les résultats
+
+Exécutez votre fichier avec MYSTRAN, puis relevez :
+
+a. les déplacements de tous les nœuds ;
+b. les réactions aux appuis ;
+c. l'allongement de chaque barreau ;
+d. l'effort axial dans chaque barreau.
+
+## Étape 3 – Tracer la déformée (bonus)
+
+Tracez l'allure des configurations initiale et déformée (à la main, dans Excel, Matlab, Python…). Pour mieux visualiser la déformée, amplifiez les déplacements avec un facteur d'échelle.
+
+## Étape 4 – Renforcer la structure (bonus)
+
+On souhaite réduire le déplacement en $y$ du nœud 5. Pour cela, on envisage de renforcer la structure en ajoutant un barreau supplémentaire, soit entre les nœuds 1 et 3, soit entre les nœuds 2 et 3. Les nouveaux barreaux ont les mêmes caractéristiques que les barreaux existants.
+
+Quelle est la solution la plus efficace ? La solution la plus économique ? Commentez vos résultats.
+
+# Vérifier vos résultats
+
+Un résultat éléments finis n'est pas correct parce que le calcul s'est terminé sans erreur. Faites au moins les vérifications suivantes :
+
+- **Équilibre global.** La somme des réactions et de la force appliquée doit être nulle en $x$ et en $y$. Vérifiez aussi l'équilibre des moments, par exemple autour du nœud 2.
+- **Calcul à la main.** Le treillis initial est isostatique : les efforts dans les barreaux se calculent par la méthode des nœuds. Commencez par un nœud qui ne relie que deux barreaux, et comparez au moins deux efforts avec le `.F06`.
+- **Cohérence entre efforts et déplacements.** Pour chaque barreau, l'allongement calculé à partir de l'effort, $\Delta L = NL/(EA)$, doit être égal à celui obtenu à partir des déplacements des deux nœuds projetés sur l'axe du barreau.
+- **Ordre de grandeur.** Calculez la contrainte $\sigma = N/A$ dans le barreau le plus chargé et comparez-la à la limite élastique d'un acier courant. Les déplacements obtenus vous semblent-ils plausibles pour une structure de 2 m ?
+- **Signes.** Les barreaux que vous attendiez en traction le sont-ils ? Ceux en compression ?
+
+# Préparer l'oral
+
+À l'oral, on vous demandera d'expliquer vos choix de modélisation et vos résultats. Soyez prêts à discuter des points suivants :
+
+- le rôle de chaque champ des cartes utilisées, en particulier ceux laissés vides ou bloqués en permanence ;
+- le lien entre la structure (nombre de barreaux et d'appuis) et ce qui détermine les efforts dans les barreaux ;
+- les hypothèses de l'élément de barreau et leurs conséquences sur la précision de la solution ;
+- la cohérence des unités dans le système {N, mm, s} ;
+- l'hypothèse des petits déplacements et la façon de représenter la déformée.

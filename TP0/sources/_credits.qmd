@@ -1,0 +1,3 @@
+Sujet original : équipe enseignante de MEC8470. Refonte 2026 : Erik Alexander Vasii.
+
+Logiciel : [MYSTRAN](https://github.com/MystranSolver/MYSTRANSolver), solveur éléments finis libre développé par Bill Case et sa communauté.

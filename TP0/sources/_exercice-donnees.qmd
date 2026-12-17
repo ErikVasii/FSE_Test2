@@ -1,0 +1,11 @@
+| Donnée | Valeur |
+|--------|--------|
+| Module d'Young (tous les barreaux) | $E = 200\ \text{GPa}$ |
+| Aire des barreaux inclinés (5 et 6) | $A = 10\sqrt{2}\ \text{cm}^2$ |
+| Aire des autres barreaux | $A = 5\ \text{cm}^2$ |
+| Force appliquée au nœud 5 | $\lVert \vec F \rVert = 10^4\ \text{N}$, vers le bas |
+
+::: {.callout-important}
+## Convention à respecter
+Fixez l'origine $(0.0,\ 0.0)$ au **nœud 2** et travaillez dans le système d'unités **{N, mm, s}**.
+:::

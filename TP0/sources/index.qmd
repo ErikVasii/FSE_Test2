@@ -1,0 +1,93 @@
+---
+title: "TP0 – Introduction : treillis plan"
+subtitle: "MEC8470 – Éléments finis en mécanique du solide"
+lang: fr
+date: last-modified
+date-format: "YYYY/MM/DD"
+number-sections: true
+toc: true
+execute:
+  echo: false
+format:
+  html:
+    embed-resources: true
+    html-math-method: mathml
+    code-copy: true
+    include-before-body: _menu.html
+    include-after-body: _pied.html
+---
+
+```{python}
+#| include: false
+from _tp0 import *
+```
+
+::: {.callout-note}
+## En bref
+- **Durée** : 1 séance
+- **Travail** : en équipe
+- **Logiciel** : MYSTRAN
+- **Évaluation** : non évalué
+:::
+
+# Objectifs
+
+À la fin de ce TP, vous serez capable de :
+
+- écrire un fichier d'instructions complet (*executive control*, *case control*, *bulk data*) ;
+- modéliser un treillis plan avec des éléments de barreau (`GRID`, `CROD`, `PROD`, `MAT1`) ;
+- définir un chargement et des conditions limites (`FORCE`, `SPC1`) ;
+- exécuter un calcul avec MYSTRAN et lire le fichier de résultats `.F06` ;
+- vérifier un résultat éléments finis par l'équilibre et par un calcul à la main.
+
+# Mise en situation
+
+On étudie le treillis plan de la @fig-exercice, articulé au mur aux nœuds 1 et 2 et chargé verticalement au nœud 5.
+
+```{python}
+#| label: fig-exercice
+#| fig-cap: "Treillis étudié (nœuds 1 et 2 articulés au mur)"
+figure_exercice()
+```
+
+{{< include _exercice-donnees.qmd >}}
+
+# Préparation
+
+## Notions à revoir
+
+- L'élément de barreau : rigidité axiale $EA/L$ et matrice de rigidité en repère global.
+- Les treillis : hypothèses (articulations parfaites, efforts uniquement axiaux) et méthode des nœuds.
+- Les systèmes d'unités cohérents : avec des longueurs en mm et des forces en N, les contraintes et les modules sont en MPa.
+
+## Fichiers à télécharger
+
+[Télécharger TP0_fichier_depart.dat](../fichiers-etudiants/TP0_fichier_depart.dat){.btn .btn-primary download="TP0_fichier_depart.dat"}
+
+Ce fichier contient le problème modèle de la [démonstration](demonstration.html). Il vous servira de point de départ pour l'exercice.
+
+## Installer MYSTRAN
+
+1. Téléchargez MYSTRAN depuis la [page des versions du projet](https://github.com/MystranSolver/MYSTRANSolver/releases) et décompressez-le dans un dossier de votre choix.
+2. Placez `TP0_fichier_depart.dat` dans un dossier de travail.
+3. Dans un terminal ouvert dans ce dossier, lancez :
+
+   ```bash
+   mystran TP0_fichier_depart.dat
+   ```
+
+   Sous Windows, indiquez le chemin complet de `mystran.exe` s'il n'est pas dans votre `PATH`.
+4. Le message `MYSTRAN terminated normally` indique que le calcul s'est bien déroulé. La [démonstration](demonstration.html) détaille la suite.
+
+# Démarche
+
+| Page | Contenu | Notions |
+|---|---|---|
+| [Démonstration](demonstration.html) | Problème modèle à trois barreaux : construire le fichier pas à pas, l'exécuter, lire le `.F06` | `GRID`, `CROD`, `PROD`, `MAT1`, `FORCE`, `SPC1`, *case control* |
+| [Exercice](exercice.html) | Treillis étudié : écrire le fichier, calculer, vérifier | Unités cohérentes, équilibre, calcul à la main, déformée |
+
+: {tbl-colwidths="[18,46,36]"}
+
+# Crédits
+
+{{< include _credits.qmd >}}

@@ -5,5 +5,7 @@ __pycache__/
 /TP*/sources/enonce.*
 /TP*/sources/index.html
 /TP*/sources/seance-*.html
+/TP*/sources/demonstration.html
+/TP*/sources/exercice.html
 *.aux
 *.log
