@@ -96,7 +96,7 @@ Les nœuds 11 et 14 sont les appuis de la structure. Les nœuds 27, 33 et 43 son
 
 ## Données du design étudié
 
-Le TP porte sur une version modifiée du design original. Tous les étudiants utilisent les mêmes valeurs :
+Le TP porte sur une version modifiée du design original, avec les valeurs suivantes :
 
 {{< include _ref-donnees.qmd >}}
 
