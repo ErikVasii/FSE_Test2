@@ -45,9 +45,11 @@ from _tp1 import *
 
 On veut calculer la réponse de la structure lorsque la **dalle n° 4 est placée au-dessus de la dalle n° 2** (@fig-dalles). C'est un cas de chargement plus sévère que celui utilisé jusqu'ici. On pourrait le rencontrer, par exemple, lors d'opérations de maintenance.
 
-Ce chargement n'est plus symétrique : une moitié de la structure porte trois dalles, l'autre une seule. Or nous n'avons maillé qu'une moitié de la structure, avec des conditions de symétrie. Il va donc falloir combiner plusieurs cas de chargement.
+Ce chargement n'est plus symétrique : une moitié de la structure porte trois dalles, l'autre une seule (@fig-moities). Or nous n'avons maillé qu'une moitié de la structure, avec des conditions de symétrie. Il va donc falloir combiner plusieurs cas de chargement.
 
-![Disposition des quatre dalles sur la structure complète. Dans l'exercice G, la dalle n° 4 est posée sur la dalle n° 2.](figures/iso_avec_dalles.png){#fig-dalles width=70%}
+![Dans l'exercice G, la dalle n° 4 est posée sur la dalle n° 2](figures/deplacement_dalle.png){#fig-dalles width=65%}
+
+![Vue de côté : les quatre dalles en place (en haut), puis la dalle n° 4 déplacée (en bas)](figures/dalles_gauche_droite.png){#fig-moities width=60%}
 
 La question de la séance : **la structure respecte-t-elle encore la contrainte en service maximale autorisée de 180 MPa ?**
 
@@ -83,13 +85,9 @@ En élasticité linéaire, la réponse à une somme de charges est la somme des 
 - la **partie symétrique** du chargement, appliquée avec des conditions de symétrie sur le plan ;
 - la **partie antisymétrique**, appliquée avec des conditions d'antisymétrie.
 
-La réponse de la moitié modélisée est la somme des deux. Celle de l'autre moitié, la différence (@fig-symetrie).
+La réponse de la moitié modélisée est la somme des deux. Celle de l'autre moitié, la différence. Les conditions à imposer sur le plan ne sont pas les mêmes dans les deux cas (@fig-symetrie).
 
-```{python}
-#| label: fig-symetrie
-#| fig-cap: "Tout chargement d'une structure symétrique se décompose en une partie symétrique et une partie antisymétrique"
-figure_symetrie()
-```
+![Conditions sur le plan pour un chargement symétrique et pour un chargement antisymétrique](figures/symetrie_antisymetrie.png){#fig-symetrie width=85%}
 
 Pour un plan de symétrie perpendiculaire à l'axe $x$ :
 
@@ -103,9 +101,15 @@ Rappel : dans notre modèle, $T_x$, $T_y$ et $R_z$ sont déjà bloqués partout 
 ### La démarche systématique
 
 1. Identifiez **toutes** les charges qui agissent sur **toute** la structure, dans le cas de l'exercice G : dalles, gravité, béton.
-2. Décomposez chaque charge en une partie symétrique et une partie antisymétrique, applicables sur votre demi-maillage. Les ensembles de charges du fichier (`201`, `202`, `203`) sont vos briques de base.
+2. Décomposez chaque charge en une partie symétrique et une partie antisymétrique, applicables sur votre demi-maillage. Les ensembles de charges du fichier (`201`, `202`, `203`) sont vos briques de base. La @fig-decomposition-g et la @fig-decomposition-d montrent cette décomposition.
 3. Calculez la réponse de la demi-structure pour chaque cas.
 4. Additionnez les résultats, avec les pondérations appropriées, pour obtenir la réponse dans chaque moitié de la structure.
+
+![Décomposition pour la moitié à trois dalles (accolade, à gauche). « Sym. » : cas symétrique ; « ASym. » : cas antisymétrique.](figures/decomposition_gauche.png){#fig-decomposition-g width=95%}
+
+![Décomposition pour la moitié à une dalle : on regarde la structure de l'autre côté, pour que cette moitié coïncide avec la moitié maillée](figures/decomposition_droite.png){#fig-decomposition-d width=95%}
+
+Chaque dalle isolée est la demi-somme d'un cas symétrique et d'un cas antisymétrique, comme $0{,}5 \times \text{LC1} + 0{,}5 \times \text{LC2}$ sur la @fig-decomposition-g. À vous de trouver la combinaison complète pour chaque moitié.
 
 ### Avec MYSTRAN : deux calculs
 

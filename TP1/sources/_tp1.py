@@ -1,8 +1,9 @@
 """Outils pour les pages du TP1 (bouclier anti-radiation).
 
-Contient le format des cartes, trois schémas explicatifs et la lecture du .F06
+Contient le format des cartes, le schéma du repère local et la lecture du .F06
 de démonstration. Les autres figures sont des images, dans figures/ : elles
-viennent du syllabus du TP1 et des diapos « Post-traitement des contraintes ».
+viennent du syllabus, des présentations des séances 1 à 4 et des diapos
+« Post-traitement des contraintes » du TP1.
 
 Ce fichier est modifiable par l'équipe enseignante. Les pages l'importent avec
 `from _tp1 import *`.
@@ -11,52 +12,10 @@ import re
 import numpy as np
 import matplotlib.pyplot as plt
 
-FICHIER_DEPART = "../fichiers-etudiants/TP1_fichier_depart.dat"
 F06_DEMO = "demo-mystran/TP1_fichier_depart.F06"
 
 ACCENT = "#d95f02"
 BLEU = "#1f5fa8"
-
-# Sections (PID -> libellé, couleur, épaisseur de trait)
-SECTIONS = {
-    10: ("Bogie", "#222222", 4.5),
-    11: ("2 MC 460 × 77,2 (sans NSM)", "#1f77b4", 3.2),
-    12: ("2 MC 460 × 77,2 (avec NSM, béton)", "#6baed6", 3.2),
-    13: ("W 460 × 128", "#2ca02c", 2.6),
-    14: ("S 460 × 81", "#9467bd", 1.8),
-    15: ("S 460 × 81 sur le plan de symétrie", "#9467bd", 1.8),
-}
-
-# ---------------------------------------------------------------------------
-# Lecture du fichier d'instructions
-# ---------------------------------------------------------------------------
-def _champs(ligne):
-    return [c.strip() for c in ligne.split("$")[0].split(",")]
-
-
-def _reel(txt):
-    """Réel au format Nastran, y compris la notation abrégée 200.0+3."""
-    txt = txt.strip()
-    m = re.match(r"^([-+]?\d*\.\d*)([-+]\d+)$", txt)
-    return float(f"{m.group(1)}e{m.group(2)}") if m else float(txt)
-
-
-def lire_modele(chemin=FICHIER_DEPART):
-    """Nœuds {id: (x, y)}, barres {eid: (pid, ga, gb)}, forces {sid: {nœud: Fz}}."""
-    noeuds, barres, forces = {}, {}, {}
-    for l in open(chemin):
-        c = _champs(l)
-        if c[0] == "GRID":
-            noeuds[int(c[1])] = (_reel(c[3]), _reel(c[4]))
-        elif c[0] == "CBAR":
-            barres[int(c[1])] = (int(c[2]), int(c[3]), int(c[4]))
-        elif c[0] == "FORCE":
-            sid, n, f = int(c[1]), int(c[2]), _reel(c[4])
-            forces.setdefault(sid, {})[n] = forces.get(sid, {}).get(n, 0) + f
-    return noeuds, barres, forces
-
-
-NOEUDS, BARRES, FORCES = lire_modele()
 
 
 # ---------------------------------------------------------------------------
@@ -171,63 +130,6 @@ def figure_repere_cbar():
     ax.text(O[0] - 0.1, O[1] - 0.35, "repère global", fontsize=9, color="0.4")
     ax.set_xlim(-2.2, 4.8); ax.set_ylim(-1.5, 2.3)
     ax.set_aspect("equal"); ax.axis("off")
-    plt.show()
-
-
-def figure_symetrie():
-    """Principe : chargement quelconque = partie symétrique + partie antisymétrique."""
-    fig, axes = plt.subplots(1, 3, figsize=(10.5, 2.6))
-    cas = [("Chargement réel", (1.0, 0.4)), ("Partie symétrique", (0.7, 0.7)),
-           ("Partie antisymétrique", (0.3, -0.3))]
-    for ax, (titre, (p1, p2)) in zip(axes, cas):
-        ax.plot([0, 10], [0, 0], color="0.2", lw=4)
-        ax.plot([5, 5], [-0.8, 1.6], ls=(0, (5, 3)), color="0.5", lw=1)
-        for x in (0, 10):
-            ax.fill([x, x - 0.45, x + 0.45], [0, -0.6, -0.6], fc="white", ec="0.2")
-        for x, p, lab in [(2.5, p1, "$P_1$"), (7.5, p2, "$P_2$")]:
-            if abs(p) > 1e-9:
-                y0 = 1.3 * abs(p) + 0.15
-                ax.annotate("", xy=(x, 0.12 if p > 0 else -0.12),
-                            xytext=(x, y0 if p > 0 else -y0),
-                            arrowprops=dict(arrowstyle="-|>", color=ACCENT, lw=2.2))
-        ax.set_title(titre, fontsize=10.5)
-        ax.set_xlim(-1, 11); ax.set_ylim(-1.8, 1.8); ax.axis("off")
-    axes[0].text(2.5, 1.65, "$P_1$", ha="center", color=ACCENT)
-    axes[0].text(7.5, 0.85, "$P_2$", ha="center", color=ACCENT)
-    axes[1].text(5, -1.55, r"$\frac{P_1+P_2}{2}$ de chaque côté", ha="center", fontsize=10)
-    axes[2].text(5, -1.55, r"$\pm\frac{P_1-P_2}{2}$", ha="center", fontsize=10)
-    fig.text(0.355, 0.5, "=", fontsize=20, ha="center", va="center")
-    fig.text(0.675, 0.5, "+", fontsize=20, ha="center", va="center")
-    plt.show()
-
-
-def figure_zone_plaques():
-    """Vue de dessus de la zone 12-13-20-21 avec la grille des plaques (exercices H à J)."""
-    fig, ax = plt.subplots(figsize=(7.5, 4.3))
-    (x12, y12), (x13, y13) = NOEUDS[12], NOEUDS[13]
-    (x20, y20), (x21, y21) = NOEUDS[20], NOEUDS[21]
-    xs = np.linspace(x12, x20, 4)
-    ys = np.linspace(y12, y13, 3)
-    for x in xs:
-        ax.plot([x, x], [ys[0], ys[-1]], color="0.55", lw=1, ls="--")
-    for y in ys:
-        ax.plot([xs[0], xs[-1]], [y, y], color="0.55", lw=1, ls="--")
-    for e in (2, 15, 16, 40):
-        pid, a, b = BARRES[e]
-        (xa, ya), (xb, yb) = NOEUDS[a], NOEUDS[b]
-        ax.plot([xa, xb], [ya, yb], color=SECTIONS[pid][1], lw=SECTIONS[pid][2] + 1)
-    for x in xs:
-        for y in ys:
-            bord = x in (xs[0], xs[-1]) or y in (ys[0], ys[-1])
-            ax.plot(x, y, "o", ms=7, mfc=ACCENT if bord else "white", mec=ACCENT, zorder=5)
-    for n in (12, 13, 20, 21):
-        x, y = NOEUDS[n]
-        ax.text(x + 40, y + 50, str(n), fontsize=11, weight="bold")
-    ax.plot([], [], "o", mfc=ACCENT, mec=ACCENT, label="Nœud de bord : relié à la poutre par un RBE2")
-    ax.plot([], [], "o", mfc="white", mec=ACCENT, label="Nœud intérieur : relié aux plaques seulement")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.02), frameon=False, fontsize=9)
-    ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(-300, 2300)
     plt.show()
 
 

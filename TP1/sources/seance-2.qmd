@@ -48,16 +48,20 @@ from _tp1 import *
 
 La question de la séance : **la structure tient-elle, et que gagne-t-on à la renforcer ?** On calcule d'abord les contraintes dans la structure saine et dans la structure défaillante. Elles ne doivent pas dépasser la contrainte en service maximale autorisée, **180 MPa**. On renforce ensuite la zone critique.
 
-La séance 1 l'a montré : la zone délimitée par les nœuds 12, 13, 21 et 20 est critique. Les forces appliquées y créent un couple de torsion autour de l'axe $x$, et la flèche au nœud 27 dépend fortement de la rigidité en torsion de cette zone.
+La séance 1 l'a montré : la zone délimitée par les nœuds 12, 13, 21 et 20 est critique. Les forces appliquées y créent un couple de torsion autour de l'axe $x$, et la flèche au nœud 27 dépend fortement de la rigidité en torsion de cette zone (@fig-torsion-zone).
+
+![Les charges créent un couple de torsion dans la zone critique](figures/torsion_zone.png){#fig-torsion-zone width=70%}
 
 Or cette rigidité est faible. Les poutres 2, 15 et 16 sont des tubes fermés ($J$ de plusieurs centaines de millions de $\text{mm}^4$), mais la poutre 40 est une poutre en I ouverte ($J = 1{,}72 \times 10^6\ \text{mm}^4$). En torsion, tout se passe presque comme si la poutre 40 n'existait pas.
 
-Deux solutions permettent de rigidifier cette zone :
+Deux solutions permettent de rigidifier cette zone (@fig-renforcements) :
 
 - ajouter des **HSS** (profilés tubulaires rectangulaires), qui bloquent la déformation en cisaillement du quadrilatère (exercice E, cette séance) ;
 - souder des **plaques** dessus et dessous (exercices H à J, séance 4).
 
 L'exercice F représente un cas idéal : une zone **infiniment rigide** en torsion. Ce résultat sert de référence pour juger l'efficacité des deux solutions.
+
+![Rigidifier la zone critique : (a) ajouter des HSS ; (b) imposer une rigidité infinie en torsion ; (c) souder des plaques](figures/renforcements.png){#fig-renforcements width=90%}
 
 # Préparation
 
@@ -215,7 +219,7 @@ Tenez à jour un tableau, une ligne par exercice, jusqu'à la fin du TP1. Il vou
 
 L'idée est de créer l'équivalent d'une section « fermée », qui devrait offrir une grande rigidité en torsion (@fig-hss).
 
-![Ajout de HSS pour augmenter la rigidité en torsion de la zone délimitée par les nœuds 12, 13, 20 et 21. Ici, « X ?? » vaut × 77,2.](figures/hss.png){#fig-hss width=80%}
+![Ajout de HSS pour augmenter la rigidité en torsion de la zone délimitée par les nœuds 12, 13, 20 et 21, et numéros des éléments. Ici, « X ?? » vaut × 77,2.](figures/hss_elements.png){#fig-hss width=75%}
 
 Repartez de la configuration initiale et apportez les modifications suivantes :
 
@@ -227,6 +231,14 @@ Repartez de la configuration initiale et apportez les modifications suivantes :
    b. entre les nœuds 60 et 12 : un élément au-dessus (ID : 82) et un élément au-dessous (ID : 83).
 5. **Choisissez l'orientation des poutres** de sorte que la rigidité de l'assemblage soit la plus grande possible.
 6. Une fois l'orientation choisie, jouez sur l'excentricité dans la direction $z$ pour amener les HSS au contact de la plus haute poutre sur laquelle ils reposent. Utilisez la même excentricité aux deux extrémités, pour que les HSS soient parfaitement horizontaux. Ne vous préoccupez pas des jeux qui pourraient apparaître à l'autre extrémité. En cas de doute, demandez à vos chargés de TP.
+
+::: {#fig-etapes-hss layout-ncol=2}
+![Étapes 1 et 2 : nœud 60, éléments 70 et 71](figures/hss_etape_a.png){#fig-etapes-hss-a}
+
+![Étapes 3 et 4 : éléments HSS 80 à 83](figures/hss_etape_b.png){#fig-etapes-hss-b}
+
+Modifications du maillage pour l'exercice E
+:::
 
 ::: {.callout-tip}
 ## Données pour la carte PBAR 20 (poutres HSS)
@@ -251,7 +263,23 @@ CBAR, EID, PID, GA, GB, X1, X2, X3,
     , PA, PB, W1A, W2A, W3A, W1B, W2B, W3B
 ```
 
-Par exemple, pour une poutre dont l'axe neutre est 40 mm au-dessus de ses deux nœuds : `W3A = W3B = 40.0`, les autres composantes étant nulles. Pour trouver votre décalage, comparez les hauteurs des poutres sur lesquelles reposent les HSS, puis ajoutez la demi-hauteur du tube dans l'orientation choisie.
+**Exemple.** Deux poutres en I identiques, de 40 mm de haut, se rejoignent au nœud 1. On veut poser la poutre 2 sur la poutre 1 (@fig-exc-poutres).
+
+![Exemple : la poutre (2) est posée sur la poutre (1)](figures/excentricite_poutres.png){#fig-exc-poutres width=70%}
+
+Par rapport à son nœud, l'axe neutre de la poutre 2 est décalé du vecteur $(10, -10, 40)$ mm, en vert sur la @fig-exc-vecteur : 40 mm vers le haut, soit deux demi-hauteurs, et 10 mm, soit une demi-largeur de semelle, dans chaque direction horizontale.
+
+![Vecteur d'excentricité de la poutre 2 (en vert) et dimensions de la section (mm)](figures/excentricite_vecteur.png){#fig-exc-vecteur width=85%}
+
+On donne le même vecteur aux deux extrémités de la poutre 2 pour qu'elle reste horizontale :
+
+```default
+CBAR, 1, 1, 1, 2, 0.0, 0.0, 1.0
+CBAR, 2, 1, 1, 3, 0.0, 0.0, 1.0
+    , , , 10.0, -10.0, 40.0, 10.0, -10.0, 40.0
+```
+
+Dans l'exercice E, seule la composante verticale est utile. Pour trouver votre décalage, comparez les hauteurs des poutres sur lesquelles reposent les HSS, puis ajoutez la demi-hauteur du tube dans l'orientation choisie.
 
 ### Calculer les contraintes
 
@@ -259,9 +287,11 @@ Ajoutez les éléments 70, 71 et 80 à 83 au chiffrier, avec les propriétés et
 
 ### Vérifier le flambement
 
-Parmi les HSS, certains travaillent en compression. Il faut s'assurer qu'ils ne flambent pas. Cette vérification ne demande aucun nouveau calcul dans MYSTRAN : faites-la pour préparer l'oral. En première approximation, utilisez la formule d'Euler avec des conditions rotule-rotule ($K = 1$), très conservatrice :
+Parmi les HSS, certains travaillent en compression. Il faut s'assurer qu'ils ne flambent pas. Cette vérification ne demande aucun nouveau calcul dans MYSTRAN : faites-la pour préparer l'oral. En première approximation, utilisez la formule d'Euler avec des conditions rotule-rotule ($K = 1$), très conservatrice (@fig-flambement) :
 
 $$P_{cr} = \frac{\pi^2 E I_\text{min}}{(K L)^2}$$
+
+![Un HSS comprimé peut flamber](figures/flambement.png){#fig-flambement width=42%}
 
 Comparez $P_{cr}$ à l'effort axial de compression lu dans le tableau des efforts. Vérifiez aussi que la contrainte de 180 MPa n'est pas dépassée dans les HSS.
 
@@ -274,9 +304,11 @@ On veut simuler une zone 12-13-21-20 infiniment rigide en torsion.
 On pourrait être tenté d'entrer une constante de torsion énorme dans la carte `PBAR`. **Il ne faut jamais faire ça** : des rigidités très différentes dans un même modèle dégradent le conditionnement du système, et donc la précision de la solution. On impose plutôt une **relation cinématique** entre les degrés de liberté.
 :::
 
-Une zone infiniment rigide en torsion reste plane : les nœuds 12, 13, 20 et 21 restent coplanaires. On l'impose en écrivant que les segments 12–13 et 20–21 tournent du même angle autour de $x$ :
+Une zone infiniment rigide en torsion reste plane : les nœuds 12, 13, 20 et 21 restent coplanaires (@fig-coplanaire). On l'impose en écrivant que les segments 12–13 et 20–21 tournent du même angle autour de $x$ :
 
 $$\theta_x = \frac{T_{13,z} - T_{12,z}}{L_{12\text{–}13}} = \frac{T_{21,z} - T_{20,z}}{L_{20\text{–}21}}$$
+
+![Effet de la relation `MPC` : à gauche, la zone se gauchit ; à droite, les quatre nœuds restent coplanaires](figures/mpc_coplanaire.png){#fig-coplanaire width=85%}
 
 Repartez de la configuration initiale et traduisez cette relation par **une seule** carte `MPC` faisant intervenir les translations $T_z$ des nœuds 12, 13, 20 et 21.
 

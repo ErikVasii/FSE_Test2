@@ -46,17 +46,15 @@ from _tp1 import *
 
 La question de la séance : **plaques ou HSS, quelle solution retenir ?**
 
-À la séance 2, on a renforcé la zone délimitée par les nœuds 12, 13, 20 et 21 avec des HSS, pour former l'équivalent d'une section fermée. On suit ici la même logique avec une autre solution : souder deux plaques d'acier de **20 mm d'épaisseur**, l'une au-dessus et l'autre au-dessous de cette zone.
+À la séance 2, on a renforcé la zone délimitée par les nœuds 12, 13, 20 et 21 avec des HSS, pour former l'équivalent d'une section fermée. On suit ici la même logique avec une autre solution : souder deux plaques d'acier de **20 mm d'épaisseur**, l'une au-dessus et l'autre au-dessous de cette zone (@fig-zone).
+
+![Deux façons de renforcer la zone critique : des HSS (séance 2) ou des plaques (cette séance)](figures/zone_critique.png){#fig-zone width=85%}
 
 Comme à l'exercice E, les plaques sont parfaitement horizontales. Leur position est ajustée pour qu'elles touchent la plus haute des poutres sur lesquelles elles reposent ; on ne se préoccupe pas des jeux éventuels avec les autres poutres. Le maillage est imposé (@fig-plaques-iso et @fig-plaques-dessus).
 
 ![Maillage des plaques pour les exercices H à J : les plaques sont reliées aux poutres par des éléments rigides `RBE2`, dont le nœud maître est sur la poutre.](figures/plaques_maillage.png){#fig-plaques-iso width=75%}
 
-```{python}
-#| label: fig-plaques-dessus
-#| fig-cap: "Vue de dessus d'une plaque : 12 nœuds et 6 éléments. Les nœuds de bord sont reliés aux poutres ; les deux nœuds intérieurs ne sont reliés qu'aux plaques."
-figure_zone_plaques()
-```
+![Vue de dessus : les plaques (en bleu) et les 6 nœuds à ajouter sur les poutres (en jaune)](figures/plaques_plan.png){#fig-plaques-dessus width=80%}
 
 # Préparation
 
@@ -80,7 +78,7 @@ Pour l'étape 5, vérifiez **avant la séance** que votre agent IA et Python fon
 
 ## Étape 1 – Construire le modèle des plaques
 
-Repartez de la configuration initiale et apportez les modifications suivantes :
+Repartez de la configuration initiale et apportez les modifications suivantes (@fig-noeuds et @fig-rbe2) :
 
 1. Créez les 12 nouveaux nœuds de la plaque supérieure. Faites de même pour la plaque inférieure.
 2. Créez les 6 éléments de la plaque supérieure. Faites de même pour la plaque inférieure. Le type d'élément dépend de l'exercice (étape 2).
@@ -90,6 +88,10 @@ Repartez de la configuration initiale et apportez les modifications suivantes :
    c. Pour ces 6 nœuds seulement, bloquez $T_x$, $T_y$ et $R_z$, pour rester cohérent avec les hypothèses de travail.
    d. Créez un lien rigide entre chaque nœud du plan $z = 0$ (sur les poutres) et les nœuds situés juste au-dessus et juste au-dessous (sur les plaques). Les nœuds en $z = 0$ sont les nœuds maîtres. Il y a 10 liens rigides à créer au total.
 4. Avant de lancer le calcul, bloquez les degrés de liberté qui ne sont pas utilisés (voir l'étape 3).
+
+![Nœuds à créer : 12 par plaque, et 6 sur les poutres (en noir). Les 4 coins, en gris, existent déjà.](figures/plaques_noeuds.png){#fig-noeuds width=75%}
+
+![Liens rigides entre le plan des poutres (en gris) et les nœuds du bord des plaques. Les deux nœuds intérieurs de chaque plaque ne sont reliés qu'aux plaques.](figures/plaques_rbe2.png){#fig-rbe2 width=55%}
 
 ```{python}
 #| output: asis
@@ -131,6 +133,10 @@ format_carte("PSHEAR")
 
 La même carte `CQUAD4` sert aux deux exercices. Seule la carte `PSHELL` change : sans matériau de flexion (`MID2` vide), l'élément ne travaille qu'en membrane (exercice I) ; avec `MID2`, il travaille aussi en flexion (exercice J).
 
+![](figures/effets_plaque.png){width=45% fig-align="center" fig-alt="Efforts dans une plaque : membrane (MID1), flexion et torsion (MID2), cisaillement transverse (MID3)"}
+
+`MID1` active l'effet de membrane, `MID2` la flexion et la torsion, `MID3` le cisaillement transverse.
+
 ```{python}
 #| output: asis
 format_carte("CQUAD4")
@@ -139,9 +145,11 @@ format_carte("PSHELL")
 
 :::
 
+![Numérotation des nœuds d'un élément à quatre nœuds](figures/cshear_noeuds.png){#fig-ordre width=45%}
+
 ::: {.callout-important}
 ## L'ordre des nœuds compte
-Les nœuds `G1` à `G4` d'un élément `CSHEAR` ou `CQUAD4` doivent être donnés **dans l'ordre de parcours du contour**, toujours dans le même sens. Un ordre croisé donne un élément « papillon » : le résultat est faux, parfois sans message d’erreur.
+Les nœuds `G1` à `G4` d'un élément `CSHEAR` ou `CQUAD4` doivent être donnés **dans l'ordre de parcours du contour**, toujours dans le même sens (@fig-ordre). Un ordre croisé donne un élément « papillon » : le résultat est faux, parfois sans message d’erreur.
 :::
 
 ## Étape 3 – Bloquer les degrés de liberté inutilisés

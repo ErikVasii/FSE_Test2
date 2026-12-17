@@ -11,6 +11,7 @@
 - Révisions : 2015 (T. Klotz), hiver 2017, hiver 2018, automne 2020 (W. Siguerdidjane).
 - Transparents « Rigidité en torsion » : M. Lévesque, éditeurs M. Moeini et O. Lampron (2020).
 - Figures (vues isométriques, maillage, conditions aux limites, chargement, sections, joint, HSS, plaques) : syllabus du TP1.
+- Figures des étapes de chaque séance (bâtiment du réacteur, joints endommagés, charges des dalles, HSS, excentricités, flambement, `MPC`, décomposition du chargement, plaques) : présentations des séances 1 à 4 du TP1.
 - Figures sur le calcul des contraintes (convention des efforts, points de calcul, torsion, aires pour Q) : diapos « Post-traitement des contraintes » du TP1.
 
 ## Logiciels
