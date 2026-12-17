@@ -93,16 +93,21 @@ Valeurs du design étudié :
 
 Le calcul éléments finis donne les déplacements aux nœuds. Pour remonter aux contraintes, le logiciel fait une étape de post-traitement (*stress recovery*). Pour chaque élément `CBAR`, il calcule les efforts aux extrémités, puis applique les formules de la résistance des matériaux :
 
-- **Contraintes normales** (effort axial et flexion) : calculées aux 4 points `C`, `D`, `E` et `F` de la carte `PBAR` (@fig-points), et rapportées dans le tableau des contraintes :
+- **Contraintes normales** (effort axial et flexion) : calculées aux points `C`, `D`, `E` et `F` de la carte `PBAR`, et rapportées dans le tableau des contraintes :
   $$\sigma_{xx} = \frac{F_x}{A} - \frac{M_z\,y}{I_z} - \frac{M_y\,z}{I_y}$$
 - **Torsion et effort tranchant** : **pas calculés**. Ces contraintes dépendent de la forme exacte de la section, que le logiciel ne connaît pas : il ne dispose que de `A`, `I1`, `I2` et `J`. C'est à vous de les calculer à partir des efforts du `.F06`.
 
-::: {#fig-points layout="[78,22]"}
-![Élément et repère local](figures/poutre_points.png){#fig-points-a}
+Placez ces points là où la contrainte normale est la plus grande (@fig-points), avec des coordonnées $(y, z)$ mesurées depuis le centre de la section :
 
-![Section](figures/points_section.png){#fig-points-b}
+- **Poutres qui ne fléchissent que dans un plan** (toutes, sauf les HSS) : deux points suffisent, `C` en haut, à $(d/2,\ 0)$, et `D` en bas, à $(-d/2,\ 0)$. La contrainte est la même sur toute la largeur de la semelle. `E` et `F` restent vides. Pour le bogie, $d$ comprend les plaques de recouvrement.
+- **HSS**, qui fléchissent dans deux plans et portent un effort axial : il faut les 4 coins de la section, car on ne sait pas d'avance lequel est le plus sollicité.
 
-Points de calcul des contraintes (en rouge). Aux quatre coins de la section, ils captent le maximum de la flexion.
+::: {#fig-points layout-ncol=2}
+![2 MC 460 : points `C` et `D`](figures/points_2mc.png){#fig-points-a}
+
+![HSS : points `C`, `D`, `E` et `F`](figures/points_hss.png){#fig-points-b}
+
+Points de calcul des contraintes normales (en rouge)
 :::
 
 Le tableau des contraintes du `.F06` a la forme suivante (extrait pour le design original). Il donne les contraintes normales aux points `C` (`SA1`, `SB1`) et `D` (`SA2`, `SB2`) définis dans la carte `PBAR`, aux extrémités A et B.
@@ -119,7 +124,7 @@ L'aide au calcul et le chiffrier des contraintes utilisent les noms de Nastran. 
 
 ### Où chercher le maximum
 
-Dans notre modèle, $T_x$, $T_y$ et $R_z$ sont bloqués partout. Les poutres ne subissent donc qu'un moment de flexion (deux pour les HSS de l'exercice E), un effort tranchant et un couple de torsion. Pour ce chargement, les contraintes sont maximales soit sur les **fibres extérieures** (semelles), soit sur la **fibre neutre** (âme). Il suffit d'évaluer ces deux familles de points (@fig-critiques).
+Dans notre modèle, $T_x$, $T_y$ et $R_z$ sont bloqués partout. Les poutres ne subissent donc qu'un moment de flexion, un effort tranchant et un couple de torsion. Les HSS de l'exercice E, eux, subissent deux moments de flexion et un effort axial. Pour ce chargement, les contraintes sont maximales soit sur les **fibres extérieures** (semelles), soit sur la **fibre neutre** (âme). Il suffit d'évaluer ces deux familles de points (@fig-critiques).
 
 ![Points les plus sollicités (étoiles) : sur la fibre extérieure et sur la fibre neutre](figures/points_critiques.png){#fig-critiques width=45%}
 

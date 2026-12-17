@@ -37,7 +37,7 @@ FORMATS = {
               "↵", "C1", "C2", "D1", "D2", "E1", "E2", "F1", "F2", "↵", "K1", "K2"],
              {"A, I1, I2, J": "Aire, moments d'inertie (plans 1 et 2) et constante de torsion",
               "NSM": "Masse non structurale par unité de longueur (béton)",
-              "C, D, E, F": "Coordonnées $(y, z)$ des 4 points de calcul des contraintes",
+              "C, D, E, F": "Coordonnées $(y, z)$ des points de calcul des contraintes (2 points en flexion dans un seul plan, 4 dans deux plans)",
               "K1, K2": "Facteurs de cisaillement transverse ($A_{\\text{âme}}/A$)"}),
     "CBAR": (["CBAR", "EID", "PID", "GA", "GB", "X1", "X2", "X3",
               "↵", "PA", "PB", "W1A", "W2A", "W3A", "W1B", "W2B", "W3B"],
