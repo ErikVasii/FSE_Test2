@@ -18,7 +18,6 @@ ENTETE_PDF = """---
 title: "TP1 – Bouclier anti-radiation"
 subtitle: "MEC8470 – Éléments finis en mécanique du solide"
 lang: fr
-author: "Voir CREDITS.md"
 date: last-modified
 date-format: "YYYY/MM/DD"
 number-sections: true
@@ -76,7 +75,7 @@ def pdf():
         corps = re.sub(r"\((index|seance-\d)\.html\)", r"(#sec-\1)", corps)
         corps = re.sub(r'(?ms)^# Crédits\n.*', "", corps)
         morceaux.append(f"\n\n{{{{< pagebreak >}}}}\n\n# {titre} {{#sec-{nom}}}\n\n" + abaisser_titres(corps))
-    morceaux.append("\n\n# Crédits {.unnumbered}\n\nVoir `CREDITS.md`, à la racine du dépôt.\n")
+    morceaux.append("\n\n# Crédits {.unnumbered}\n\n{{< include _credits.qmd >}}\n")
     temporaire = ICI / "enonce.qmd"
     temporaire.write_text("".join(morceaux), encoding="utf-8")
     try:

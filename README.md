@@ -44,6 +44,7 @@ Téléchargez le dépôt (**Code → Download ZIP**), extrayez tout le dossier, 
    | `index.qmd` | Présentation et annexes |
    | `seance-1.qmd` à `seance-4.qmd` | Une page par séance |
    | `_profils-*.qmd`, `_formules-*.qmd`, `_ref-*.qmd` | Tableaux, formules et rappels repris dans plusieurs pages |
+   | `_credits.qmd` | Crédits, repris à la fin de chaque page |
    | `_tp1.py` | Format des cartes, schémas explicatifs et extraits du `.F06` |
    | `figures/` | Images tirées du syllabus et des diapos |
    | `_menu.html`, `_pied.html` | Menu et liens « précédent / suivant » |

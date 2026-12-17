@@ -1,0 +1,5 @@
+Sujet original de M. Lévesque, Ph. D., ing., et L. Marchand, Ph. D., ing. (2009). Révisions : 2015 (T. Klotz), hiver 2017, hiver 2018 et automne 2020 (W. Siguerdidjane). Refonte 2026 : Erik Alexander Vasii.
+
+Figures : syllabus du TP1, présentations des séances 1 à 4 et diapositives « Post-traitement des contraintes ». Diapositives « Rigidité en torsion » : M. Lévesque, éd. M. Moeini et O. Lampron (2020).
+
+Logiciel : [MYSTRAN](https://github.com/MystranSolver/MYSTRANSolver), solveur éléments finis libre développé par Bill Case et sa communauté.

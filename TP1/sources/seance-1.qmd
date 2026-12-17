@@ -2,7 +2,6 @@
 title: "TP1 – Séance 1 : modèle initial et structure défaillante"
 subtitle: "MEC8470 – Éléments finis en mécanique du solide"
 lang: fr
-author: "Voir CREDITS.md"
 date: last-modified
 date-format: "YYYY/MM/DD"
 number-sections: true
@@ -278,4 +277,4 @@ CBAR, EID, PID, GA, GB, X1, X2, X3,
 
 # Crédits
 
-Sujet original : M. Lévesque et L. Marchand (2009), révisions 2015 à 2020. Voir [CREDITS.md](../../CREDITS.md).
+{{< include _credits.qmd >}}

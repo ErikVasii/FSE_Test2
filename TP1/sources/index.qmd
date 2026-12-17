@@ -2,7 +2,6 @@
 title: "TP1 – Bouclier anti-radiation"
 subtitle: "MEC8470 – Éléments finis en mécanique du solide"
 lang: fr
-author: "Voir CREDITS.md"
 date: last-modified
 date-format: "YYYY/MM/DD"
 number-sections: true
@@ -180,4 +179,4 @@ Les formules suivantes donnent les propriétés qui ne figurent pas directement 
 
 # Crédits
 
-Sujet original : M. Lévesque, Ph. D., ing., et L. Marchand, Ph. D., ing. (2009). Révisions : 2015 (T. Klotz), hiver 2017, hiver 2018, automne 2020 (W. Siguerdidjane). Voir [CREDITS.md](../../CREDITS.md).
+{{< include _credits.qmd >}}
