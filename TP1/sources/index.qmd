@@ -117,7 +117,7 @@ Pour chaque exercice, conservez le fichier d'instructions et les fichiers de ré
 
 - Le TP0 : structure d'un fichier d'instructions, exécution de MYSTRAN, lecture du `.F06`.
 - Les éléments de poutre : repère local, flexion dans deux plans, torsion.
-- Les propriétés de section : aire, moments quadratiques, constante de torsion des sections ouvertes et fermées (voir l'annexe).
+- Les propriétés de section : aire, moments d'inertie de section (mm$^4$), constante de torsion des sections ouvertes et fermées (voir l'annexe).
 
 # Démarche
 

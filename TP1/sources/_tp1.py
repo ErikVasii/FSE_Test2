@@ -35,7 +35,7 @@ FORMATS = {
                             "(seconde ligne) : servent au calcul de la marge de sécurité"}),
     "PBAR": (["PBAR", "PID", "MID", "A", "I1", "I2", "J", "NSM",
               "↵", "C1", "C2", "D1", "D2", "E1", "E2", "F1", "F2", "↵", "K1", "K2"],
-             {"A, I1, I2, J": "Aire, moments quadratiques (plans 1 et 2) et constante de torsion",
+             {"A, I1, I2, J": "Aire, moments d'inertie (plans 1 et 2) et constante de torsion",
               "NSM": "Masse non structurale par unité de longueur (béton)",
               "C, D, E, F": "Coordonnées $(y, z)$ des 4 points de calcul des contraintes",
               "K1, K2": "Facteurs de cisaillement transverse ($A_{\\text{âme}}/A$)"}),

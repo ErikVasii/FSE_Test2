@@ -249,7 +249,7 @@ Modifications du maillage pour l'exercice E
 
 ### Orienter une poutre
 
-Le vecteur $\vec{v}$ de la carte `CBAR` fixe le plan 1 de la poutre : le plan $(\bar{x}, \bar{y})$. Le moment quadratique `I1` de la carte `PBAR` est celui de la flexion dans ce plan, et `I2` celui de la flexion dans le plan 2, $(\bar{x}, \bar{z})$. Un tube HSS rectangulaire n'a pas la même rigidité dans ses deux directions : c'est l'association entre $\vec{v}$, `I1` et `I2` qui détermine dans quel sens le tube est posé.
+Le vecteur $\vec{v}$ de la carte `CBAR` fixe le plan 1 de la poutre : le plan $(\bar{x}, \bar{y})$. Le moment d'inertie `I1` de la carte `PBAR` est celui de la flexion dans ce plan, et `I2` celui de la flexion dans le plan 2, $(\bar{x}, \bar{z})$. Un tube HSS rectangulaire n'a pas la même rigidité dans ses deux directions : c'est l'association entre $\vec{v}$, `I1` et `I2` qui détermine dans quel sens le tube est posé.
 
 Contrairement aux poutres de la séance 1, les HSS fléchissent dans les deux plans. Leur carte `PBAR` doit donc renseigner `I1` et `I2`, ainsi que les 4 points de contrainte `C`, `D`, `E` et `F` aux coins de la section (format ci-dessus).
 
