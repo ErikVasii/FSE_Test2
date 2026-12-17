@@ -1,0 +1,5 @@
+* text=auto
+*.dat text eol=crlf
+*.html -diff linguist-generated
+*.pdf binary
+*.xlsx binary
